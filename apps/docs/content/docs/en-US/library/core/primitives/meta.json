@@ -23,6 +23,8 @@
     "float32",
     "float16",
     "float128",
-    "float256"
+    "float256",
+    "tuple",
+    "range"
   ]
 }
