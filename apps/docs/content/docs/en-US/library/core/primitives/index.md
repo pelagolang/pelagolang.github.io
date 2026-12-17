@@ -17,6 +17,8 @@ Each type has its own page: what it is, how a value is written, every operator a
 | `uint8`, `uint16`, `uint32`, `uint64` | Unsigned integers of a given width. | [uint8](./uint8.md), [uint16](./uint16.md), [uint32](./uint32.md), [uint64](./uint64.md) |
 | `byte`, `uint` | Other names for `uint8` and `uint64`. | [byte](./byte.md), [uint](./uint.md) |
 | `int128`, `uint128`, `int256`, `uint256` | Wide integers with the same checked arithmetic. | [int128](./int128.md), [uint128](./uint128.md), [int256](./int256.md), [uint256](./uint256.md) |
+| `tuple` | A fixed group of values of different types. | [tuple](./tuple.md) |
+| `range` | A span such as `0..5` or `'a'..='z'`. | [range](./range.md) |
 | `float` | The default floating point number, 64 bits. | [float](./float.md) |
 | `float32`, `float16`, `float128`, `float256` | Other IEEE 754 binary formats. | [float32](./float32.md), [float16](./float16.md), [float128](./float128.md), [float256](./float256.md) |
 
