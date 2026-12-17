@@ -19,4 +19,4 @@ These words are reserved so that programs written today keep working when the fe
 
 ## Related
 
-- [Keywords](../../reference/keywords.md), [Compile-time code](./index.md)
+- [Keywords](../../reference/keywords/index.md), [Compile-time code](./index.md)

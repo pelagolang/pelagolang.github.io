@@ -104,4 +104,4 @@ true 1
 
 ## Related
 
-- [Structs](./struct.md), [Interfaces](./interface.md), [clone](../../library/core/interfaces/clone.md), [Keywords](../../reference/keywords.md)
+- [Structs](./struct.md), [Interfaces](./interface.md), [clone](../../library/core/interfaces/clone.md), [Keywords](../../reference/keywords/index.md)
