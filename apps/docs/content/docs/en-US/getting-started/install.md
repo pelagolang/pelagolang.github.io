@@ -1,15 +1,33 @@
 ---
 title: Install
-description: Build the pelago tool from source on Windows, Linux or macOS.
+description: Install the pelago tool with a script, a package or from source.
 ---
 
-Pelago ships as a single command-line tool called `pelago`. There are no prebuilt downloads yet, so for now you build it from source. The build has no dependencies beyond the Rust toolchain and takes about half a minute.
+Pelago ships as a single command-line tool called `pelago`. The quickest route is the install script, which downloads a signed build for your system. There is no stable release yet, so the script installs the nightly channel until one exists. Everything about downloads, packages, channels and verifying signatures is under [Releases](../releases/index.md); see [Installing](../releases/installing.md) for all the options.
 
-## 1. Install Rust
+## Quick install
+
+macOS and Linux:
+
+```sh
+curl -fsSL https://pelagolang.github.io/install.sh | sh
+```
+
+Windows (PowerShell):
+
+```powershell
+irm https://pelagolang.github.io/install.ps1 | iex
+```
+
+## Or build from source
+
+The build has no dependencies beyond the Rust toolchain and takes about half a minute.
+
+### 1. Install Rust
 
 Install the stable toolchain from [rustup.rs](https://rustup.rs). On Windows, download and run `rustup-init.exe`.
 
-## 2. Build and install Pelago
+### 2. Build and install Pelago
 
 The commands are the same in PowerShell, bash and zsh.
 
@@ -23,7 +41,7 @@ cargo install --path compiler
 
 If you would rather not install it, `cargo build --release` leaves the tool at `target/release/pelago` (`target\release\pelago.exe` on Windows).
 
-## 3. Check that it works
+### 3. Check that it works
 
 ```sh
 pelago run examples/hello.pel
@@ -36,6 +54,7 @@ You should see `Hello, world`. If the shell cannot find `pelago`, see [Troublesh
 | Target | Architectures |
 | --- | --- |
 | Linux (ELF) | x86-64, AArch64 |
+| macOS (Mach-O) | x86-64, AArch64 |
 | Windows (PE) | x86-64, AArch64 |
 
 Cross-compiling needs no extra tools: `pelago build --target=windows` on Linux produces a Windows executable, and the other way round. See [Run and build](./run-and-build.md).

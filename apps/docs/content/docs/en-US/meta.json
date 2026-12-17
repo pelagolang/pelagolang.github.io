@@ -1,3 +1,15 @@
 {
-  "pages": ["index", "./getting-started", "./tour", "./guide", "./reference", "./library", "./tools", "./examples", "design", "faq"]
+  "pages": [
+    "index",
+    "./getting-started",
+    "./tour",
+    "./guide",
+    "./reference",
+    "./library",
+    "./tools",
+    "./releases",
+    "./examples",
+    "design",
+    "faq"
+  ]
 }
