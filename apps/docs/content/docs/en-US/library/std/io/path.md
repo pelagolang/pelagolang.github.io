@@ -20,6 +20,8 @@ Paths are text, and these functions never touch the disk. Both `/` and `\` separ
 | `path.isAbsolute(p)` | `bool` | Starts at a root: `/x`, `\x` or a drive such as `C:\x`. |
 | `path.components(p)` | `iter<str>` | The non-empty parts in order. |
 | `path.normalise(p)` | `string` | Drop `.` and empty parts and resolve `..` where possible, without following links. The empty result is `.`. |
+| `path.relative(from, to)` | `string?` | The way from directory `from` to `to`, such as `../c/d`; `.` for the same place. `none` when text alone cannot say: one path absolute and one not, different drives, or `..` parts left in `from`. |
+| `path.isUnder(base, p)` | `bool` | Whether `p` is `base` or inside it, component by component (`a/b` holds `a/b/c`, not `a/bc`). Text only. |
 
 ```pelago
 import std.path
