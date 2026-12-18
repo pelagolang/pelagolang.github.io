@@ -1,0 +1,6 @@
+{
+  "title": "Releases",
+  "description": "Versions, channels, installing, updating and verifying Pelago",
+  "root": true,
+  "pages": ["index", "installing", "channels", "versioning", "self-update", "verifying"]
+}
