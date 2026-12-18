@@ -38,7 +38,7 @@ fn main() {
 ```
 
 ```text
-main:1:2: error: unknown attribute `@bogus`; the attributes are `@derive`, `@json`, `@regex`, `@checkfree`, `@inline_always`, `@leaf`, `@meta_limit`
+main:1:2: error: unknown attribute `@bogus`; the attributes are `@link`, `@symbol`, `@derive`, `@json`, `@regex`, `@checkfree`, `@inline_always`, `@leaf`, `@meta_limit`
 ```
 
 ```pelago error
