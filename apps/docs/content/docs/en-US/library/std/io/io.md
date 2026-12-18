@@ -64,6 +64,7 @@ A failed read is an error, never the end of the input: `readLine` gives `none` o
 | `readAll!()` | `string ! io_error` | The rest, as checked text. |
 | `readBytes!()` | `[byte] ! io_error` | The rest, as bytes. |
 | `write!(text)` | `void ! io_error` | Writes all of the text. Not buffered: build the text first, then write it once. |
+| `sync()` | `void ! io_error` | Waits until the system has written the file's content to the storage device (`fsync`). On a target without the call yet (Windows) it is an `io_error` of kind `other` with code 0. |
 
 The module-level `io.readLine`, `io.readAll` and `io.readBytes` are the same methods on standard input.
 
