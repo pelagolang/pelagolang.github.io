@@ -59,7 +59,7 @@ true
 true
 ```
 
-`pid` and `hostname` are built on Linux. On Windows and macOS `hostname` answers with an `io_error` saying it is not supported on this target yet.
+`pid` and `hostname` work on Linux, Windows and macOS (Apple silicon); a target without the call answers `hostname` with an `io_error` of kind `other`.
 
 ## Not available yet
 

@@ -100,7 +100,7 @@ Use the config directory for settings a user edits, and the cache directory for 
 
 ## Platforms
 
-The variables work in the interpreter and on Linux (x86-64 and AArch64), Windows (x86-64 and ARM64) and macOS (AArch64). `currentDir` and `setCurrentDir` are built on Linux; on Windows and macOS they answer with an error until those targets are done.
+The variables work in the interpreter and on Linux (x86-64 and AArch64), Windows (x86-64 and ARM64) and macOS (AArch64). `currentDir` and `setCurrentDir` work on all of them.
 
 ## Related
 
