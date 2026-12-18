@@ -107,10 +107,6 @@ x+y+z
 
 A range `a..b` or `a..=b` of integers is walked with `for` and can be turned into an iterator with `iter()`. `for i of 0..10 step 3` takes a step in the loop head. An open range with no start or end stops when walked (`an open range with no end cannot be iterated`). `x in a..b` tests membership.
 
-## Not finished
-
-- `(a..b step s).iter()` ignores the step; use `for ... step`.
-
 ## Related
 
 [`list`](./list.md), [`map`](./map.md), [`set`](./set.md), [`str`](../text/str.md)

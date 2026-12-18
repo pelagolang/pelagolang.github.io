@@ -41,7 +41,7 @@ fn main() {
 
 ```text
 pow: only whole exponents are supported
-core.numbers:191: stopped: panic
+core.numbers:202: stopped: panic
 ```
 
 It multiplies repeatedly, so a very large exponent takes time and the result can accumulate rounding. For a square root use `sqrt`. There is no general real-exponent power yet.
@@ -78,7 +78,7 @@ fn main() {
 ```
 
 ```text
-core.numbers:100: stopped: arithmetic overflow
+core.numbers:111: stopped: arithmetic overflow
 ```
 
 ## hypot
