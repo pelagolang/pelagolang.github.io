@@ -15,6 +15,8 @@ import std.os
 | `os.exit(code)` | `never` | End the program at once with this status. |
 | `os.pid()` | `int` | The number the system gave this process. It stays the same for the whole run. |
 | `os.hostname()` | `string ! io_error` | The name this machine calls itself, at most 64 bytes as the system keeps it. |
+| `os.trimMemory()` | `int` | Give the pages of freed memory back to the system; returns the bytes given back. |
+| `os.trimStack()` | `int` | Give back the unused stack below the running function; returns the bytes of address space advised. |
 
 ## Arguments
 
@@ -60,6 +62,33 @@ true
 ```
 
 `pid` and `hostname` are built on Linux. On Windows and macOS `hostname` answers with an `io_error` saying it is not supported on this target yet.
+
+## Trimming memory
+
+A program frees memory long before the system takes it back: the allocator keeps freed blocks on lists for reuse, so the process stays as large as its peak. `os.trimMemory()` finds the 64 KiB spans of the allocator whose blocks are all free, tells the system their pages are dead, and returns the size it gave back. The allocator uses those spans again when it needs them, and the memory reads as zero as always.
+
+```pelago
+import std.os
+
+fn main() {
+    var big: [[int]] = []
+    for i of 0..100000 {
+        var row: [int] = []
+        row.push!(i)
+        big.push!(row!!)
+    }
+    big = []
+    print(os.trimMemory() >= 0)
+}
+```
+
+```text
+true
+```
+
+Call it after a burst, not in a loop: reusing a trimmed span costs page faults again, which is why nothing trims by itself. Nothing the program can see changes except how much memory the system counts for it. Only whole spans come back, so blocks that share a span with a live block stay. `os.trimStack()` does the same for the stack below the function that calls it; it returns the bytes of address space it advised, most of which were never touched.
+
+Both are built on Linux x86-64. Elsewhere (AArch64, Windows, macOS) and in the interpreter they return 0 and change nothing.
 
 ## Not available yet
 

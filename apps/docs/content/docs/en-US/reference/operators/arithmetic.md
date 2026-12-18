@@ -44,7 +44,7 @@ fn main() {
 
 ## Power
 
-`**` is the power operator. On `int` it is [`powInt`](../../library/core/math/roots.md): overflow stops the program and a negative exponent stops it too. On `float` it is `pow` with a whole-number exponent. Other integer types do not have it yet; convert to `int` first.
+`**` is the power operator. On `int` it is [`powInt`](../../library/core/math/roots.md): overflow stops the program and a negative exponent stops it too. On `float` it is `pow` with a whole-number exponent. On the sized integers (`int8` to `uint64`) the result must fit the type, or the program stops with `stopped: arithmetic overflow`. The wide integers (`int128` and the like) have `pow` but not `**` yet.
 
 ## Related
 

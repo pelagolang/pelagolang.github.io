@@ -19,7 +19,7 @@ permissions:
 # deploy of main (a newer pending run cancels an older pending run in the same group).
 concurrency:
   group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
