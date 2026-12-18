@@ -1,25 +1,22 @@
 ---
 title: std.os
-description: "The process: arguments and exit status."
+description: "The process: arguments, exit status, process id and host name."
 ---
 
 ```text
 import std.os
 ```
 
-**This module is small on purpose for now.** `std.os` has one function, `os.exit`. The arguments come from the `main` parameter, not from a function. These are not available yet:
+`std.os` is about the running program as the system sees it. The arguments come from the parameter of `main`, not from a function. Environment variables and the current directory are in [std.env](./env.md).
 
-- `os.args()` as a function, the process id, the current directory and changing it, the home and temporary directories, the executable path and the host name.
-- Platform constants such as the operating system, the architecture, the path separator and the line ending.
-- Signals, `abort`, exit-code constants and a typed OS error.
-- Running other programs (`std.process`: spawn, pipes, wait, kill).
+| Item | Result | Notes |
+| --- | --- | --- |
+| `main(args: [string])` | | `main` may declare a list of strings as its parameter. The first element is the program name. |
+| `os.exit(code)` | `never` | End the program at once with this status. |
+| `os.pid()` | `int` | The number the system gave this process. It stays the same for the whole run. |
+| `os.hostname()` | `string ! io_error` | The name this machine calls itself, at most 64 bytes as the system keeps it. |
 
-Environment variables are in [std.env](./env.md) and are a read-only snapshot taken at start-up.
-
-| Item | Notes |
-| --- | --- |
-| `main(args: [string])` | `main` may declare a list of strings as its parameter. The first element is the program name. Works in the interpreter and on Linux, Windows and macOS builds. |
-| `os.exit(code)` | End the program at once with this status, `0` to `255`. Standard output is flushed, but `deinit` does not run. Any other value stops the program with the message `os.exit: the status must be 0 to 255`, because Linux and macOS would keep only the low byte (`os.exit(256)` would exit 0). |
+## Arguments
 
 ```pelago exit
 import std.os
@@ -37,4 +34,40 @@ fn main(args: [string]) {
 usage: greet <name>
 ```
 
-`os.exit` has the type `never`, so the compiler knows the code after it is not reached. Use the exit status to tell scripts whether your tool succeeded: 0 for success and non-zero for failure.
+Arguments work in the interpreter and on Linux, Windows and macOS builds.
+
+## Exiting
+
+`os.exit(code)` ends the program at once. Standard output is flushed, but `defer` and `deinit` do not run, as with a panic, but without a message. The status is `0` to `255`, the range every system keeps whole. Any other value stops the program with `os.exit: the status must be 0 to 255`, because Linux and macOS would keep only the low byte and `os.exit(256)` would exit 0.
+
+`os.exit` has the type `never`, so the compiler knows the code after it is not reached. Use the status to tell scripts whether the tool worked: 0 for success and non-zero for failure. Returning from `main` ends the program normally and runs cleanup; use `os.exit` only where that is not wanted.
+
+## Process id and host name
+
+```pelago
+import std.os
+
+fn main() -> void ! io_error {
+    print(os.pid() > 0)
+    const host = os.hostname()?
+    print(host.len() > 0)
+}
+```
+
+```text
+true
+true
+```
+
+`pid` and `hostname` are built on Linux. On Windows and macOS `hostname` answers with an `io_error` saying it is not supported on this target yet.
+
+## Not available yet
+
+- `os.args()` as a function, the executable path.
+- Platform constants such as the operating system, the architecture, the path separator and the line ending.
+- Signals, `abort`, exit-code constants and a typed OS error.
+- Running other programs (`std.process`: spawn, pipes, wait, kill).
+
+## Related
+
+[std.env](./env.md), [std.fs](../io/fs.md), [Errors](../../../guide/errors.md)
