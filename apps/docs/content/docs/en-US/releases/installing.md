@@ -5,9 +5,9 @@ description: Install a prebuilt pelago with a script, an installer or an archive
 
 There are three ways to get a prebuilt `pelago`. They end in the same place: one executable on your `PATH`. To build from source instead, see [Install](../getting-started/install.md).
 
-:::note
+<Callout title="No stable release yet">
 There is no stable release yet: the first one will be `0.1.0`. Until then the stable channel has nothing to install, and the way to get a build is the `nightly` channel. Add `--channel nightly` (`-Channel nightly` in PowerShell) to the script commands below, or take the files from the `nightly` release.
-:::
+</Callout>
 
 ## The install scripts
 
