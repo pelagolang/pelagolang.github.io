@@ -7,7 +7,7 @@ description: Read and write files by path.
 import std.fs
 ```
 
-Paths are UTF-8 text, passed to the operating system unchanged. No function stops the program: each reports a failure as an `io_error` value, which has a `kind` (`notFound`, `denied`, `invalid` or `other`) and a `message`. Use `?` to pass it on, or `switch` to handle it.
+Paths are UTF-8 text, passed to the operating system unchanged. No function stops the program: each reports a failure as an `io_error` value, which has a `kind` (for example `notFound`, `denied`, `alreadyExists` or `isDirectory`; the full list is in [Error types](../../core/options/errors.md#io_error-and-io_kind)), a `code` and a `message`. Use `?` to pass it on, or `switch` to handle it.
 
 | Function | Result | Notes |
 | --- | --- | --- |
