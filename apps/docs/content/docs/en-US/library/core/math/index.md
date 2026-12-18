@@ -21,7 +21,7 @@ fn main() {
 
 | Group | Contents | Page |
 | --- | --- | --- |
-| Constants | `pi`, `tau`, `e`, `sqrt2`, `phi`, `ln2`, `eulerGamma`, `catalan` and more | [Constants](./constants.md) |
+| Constants | `pi`, `tau`, `e`, `sqrt2`, `phi`, `ln2`, `eulerGamma`, `catalan`, `khinchin`, `feigenbaumDelta` and more | [Constants](./constants.md) |
 | Comparing | `min`, `max`, `clamp`, `abs`, `signum` | [min, max, clamp, abs and signum](./minmax.md) |
 | Rounding | `floor`, `ceil`, `round`, `trunc`, `fract` | [Rounding](./rounding.md) |
 | Roots and powers | `sqrt`, `pow`, `powInt`, `hypot`, `fma`, `isqrt` | [Roots and powers](./roots.md) |

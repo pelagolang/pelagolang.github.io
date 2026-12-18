@@ -40,8 +40,14 @@ description: "math.pi, math.tau, math.e and the other constants: their values an
 | `math.champernowne` | 0.123456789101112131415161718192... | Champernowne's constant, `0.123456789101112...` (the whole numbers in order). |
 | `math.copelandErdos` | 0.235711131719232931374143475359... | The Copeland-Erdos constant, `0.2357111317...` (the primes in order). |
 | `math.liouville` | 0.110001000000000000000001000000... | Liouville's constant, the sum of `10^-(k!)`: `0.110001000000000000000001...`. |
+| `math.khinchin` | 2.685452001065306445309714835481... | Khinchin's constant, the geometric mean of the terms of almost every continued fraction. |
+| `math.glaisher` | 1.282427129100622636875342568869... | The Glaisher-Kinkelin constant, `exp(1/12 - zeta'(-1))`. |
+| `math.mertens` | 0.261497212847642783755426838608... | The Meissel-Mertens constant, the limit of `1/2 + 1/3 + 1/5 + ... + 1/p - ln(ln(p))`. |
+| `math.twinPrime` | 0.660161815846869573927812110014... | The twin prime constant, the product of `1 - 1/(p - 1)^2` over the odd primes. |
+| `math.feigenbaumDelta` | 4.669201609102990671853203820466... | The first Feigenbaum constant, the limit ratio of successive period-doubling intervals. |
+| `math.feigenbaumAlpha` | 2.502907875095892822283902873218... | The second Feigenbaum constant, the scaling factor of period doubling, written positive (many sources give it as `-2.5029...`). |
 
-Each constant is stored with 1024 digits and has no type of its own. Every use takes the type its context asks for and is rounded once, correctly (to nearest, ties to even), from the 1024 digits: `float` by default, and `float16`, `float32`, `float128` or `float256` when the context says so. So `float128` gets its 34 digits and `float256` its 71 digits, and a `float` value is the same as before.
+Each constant is stored with 1024 digits (1000 for the two Feigenbaum constants) and has no type of its own. Every use takes the type its context asks for and is rounded once, correctly (to nearest, ties to even), from the 1024 digits: `float` by default, and `float16`, `float32`, `float128` or `float256` when the context says so. So `float128` gets its 34 digits and `float256` its 71 digits, and a `float` value is the same as before.
 
 ```pelago
 fn main() {
@@ -73,7 +79,9 @@ fn main() {
 1.6180339887498948482045868343656382
 ```
 
-Not included yet, because there is no checked 1024-digit value for them: Khinchin's, Glaisher-Kinkelin, the Feigenbaum constants, and the twin prime and Meissel-Mertens constants.
+The constants that take long computations (`khinchin`, `glaisher`, `mertens`, `twinPrime`) were computed three ways: with the Euler-Maclaurin and prime zeta methods in `tools/gen_math_constants.py`, with the `mpmath` library, and against the published OEIS digit tables; the three agree. `feigenbaumDelta` and `feigenbaumAlpha` have 1000 digits from two published tables that agree (OEIS and a 10,000-digit Arb-verified file); `feigenbaumAlpha` is the positive magnitude, which many sources write as `-2.5029...`.
+
+Correct rounding: the stored text is within half a unit of its last digit, and `tools/gen_math_constants.py --sweep` checks that, for each constant, rounding the text gives the same float as rounding the exact value at every significand width from 2 to 3000 bits, so every width Pelago has (up to `float256`) is rounded correctly.
 
 A use with no type in its context (an untyped `let`, or `math.pi * 2.0` alone) is a `float`. Constants used in generic code (`fn area<T>`) are not supported yet.
 
