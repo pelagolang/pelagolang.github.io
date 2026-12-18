@@ -22,7 +22,27 @@ bad digit at position 1
 
 ## `io_error` and `io_kind`
 
-A failed file or stream operation. `io_error` has a `kind: io_kind` for the cases a program tells apart, and a `message` for the person (it names the path when there is one). `io_kind` is an enum: `notFound`, `denied`, `invalid`, `other`.
+A failed file or stream operation. `io_error` has a `kind: io_kind` for the cases a program tells apart, and a `message` for the person (it names the path when there is one). `code` is the operating system's error number, `0` when there is none (for example `invalidUtf8`). `io_kind` is an enum of fifteen cases:
+
+| Kind | Meaning | Linux and macOS error number |
+| --- | --- | --- |
+| `notFound` | No such file or directory. | 2 |
+| `denied` | Permission denied. | 1, 13 |
+| `alreadyExists` | The path already exists. | 17 |
+| `notDirectory` | A path part that must be a directory is not. | 20 |
+| `isDirectory` | A directory where a file was expected. | 21 |
+| `invalid` | An invalid argument, such as a path with a zero byte. | 22 |
+| `invalidUtf8` | A text read found bytes that are not valid UTF-8. | none |
+| `unexpectedEof` | The input ended before the operation was complete. | none |
+| `writeZero` | The sink accepted no bytes. | none |
+| `outOfSpace` | No space left on the device. | 28 |
+| `brokenPipe` | The other end of a pipe is gone. | 32 |
+| `interrupted` | The call was interrupted. | 4 |
+| `wouldBlock` | The call would have to wait. | 11 (Linux), 35 (macOS) |
+| `timedOut` | The operation timed out. | 110 (Linux), 60 (macOS) |
+| `other` | Anything else; `code` holds the number. | other |
+
+The message reads as the verb, the name and the reason: ``opening /nonexistent: no such file or directory``. Match on `kind` to react, and print `message` to tell a person.
 
 ```pelago
 import std.fs

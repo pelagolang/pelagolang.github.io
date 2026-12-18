@@ -162,7 +162,7 @@ The narrower types check their own range: `const a: int8 = 100` plus another `10
 
 ## Not finished
 
-- `**` is accepted by the checker and not lowered: use `pow`.
+- `**` works on `int` only (it is `powInt`); the sized integer types do not have it yet.
 - `pow` has no negative exponent and no overflow-reporting form; use `checkedMul` in a loop where you need `none`.
 - `MIN` and `MAX` constants, `toString` with a radix, and `divEuclid`-style helpers.
 

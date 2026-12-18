@@ -7,7 +7,7 @@ description: Read and write files by path.
 import std.fs
 ```
 
-Paths are UTF-8 text, passed to the operating system unchanged. No function stops the program: each reports a failure as an `io_error` value, which has a `kind` (`notFound`, `denied`, `invalid` or `other`) and a `message`. Use `?` to pass it on, or `switch` to handle it.
+Paths are UTF-8 text, passed to the operating system unchanged. No function stops the program: each reports a failure as an `io_error` value, which has a `kind` (for example `notFound`, `denied`, `alreadyExists` or `isDirectory`; the full list is in [Error types](../../core/options/errors.md#io_error-and-io_kind)), a `code` and a `message`. Use `?` to pass it on, or `switch` to handle it.
 
 | Function | Result | Notes |
 | --- | --- | --- |
@@ -72,6 +72,8 @@ failed: notFound
 | `fs.removeFile(path)` | `void ! io_error` | Delete a file. |
 | `fs.removeDir(path)` | `void ! io_error` | Delete an empty folder. |
 | `fs.rename(from, to)` | `void ! io_error` | Move or rename. |
+| `fs.writeAtomic(path, text)` | `void ! io_error` | Replace a file whole: the text goes to a temporary file in the same folder, then one `rename` swaps it in, so a reader sees the old or the new content, never half. A failure leaves the target untouched and removes the temporary file. Permissions are not kept, and nothing is flushed to the disk, so a power cut can lose the new content. |
+| `fs.absolute(p)` | `string ! io_error` | A relative path read against the current directory, then cleaned with `path.normalise` (text only, links are not followed). |
 | `fs.readDir(path)` | `[string] ! io_error` | The names in a folder, sorted. |
 
 The path and folder calls, `readDir` included, work in the interpreter and on Linux (x86-64 and AArch64), Windows (x86-64 and ARM64) and macOS (AArch64). The macOS and Windows ARM64 paths are tested only by the project's CI jobs for those systems.

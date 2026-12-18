@@ -27,4 +27,10 @@ fn main() {
 32 64
 ```
 
+| Item | Result | Notes |
+| --- | --- | --- |
+| `sm3hash.new()` | `sm3hash` | A new hasher. |
+| `update!(data)`, `finish()`, `reset!()`, `fresh()` | | As for every [`hasher`](./hash.md); `finish()` does not change the hasher. |
+| `outputSize()`, `blockSize()` | `int` | 32 and 64. |
+
 Use it where a Chinese standard or a protocol (TLS 1.3 `sm3`, GmSSL) asks for it; otherwise use [std.sha2](./sha2.md) or [std.sha3](./sha3.md). The type is `sm3hash` because a module and its type must have different names. It runs in constant time. Digests are checked against Python's `hashlib.new("sm3")`.

@@ -7,7 +7,7 @@ description: "The owned, growable UTF-8 text type: literals, escapes, interpolat
 
 ## Writing a value
 
-A string literal is written in double quotes and may span lines. It supports the escapes `\n \t \r \0 \\ \' \" \#` and `\u{...}`, listed in [Lexical structure](../../../reference/lexical.md).
+A string literal is written in double quotes and may span lines. It supports the escapes `\n \t \r \0 \\ \' \" \#` and `\u{...}`, listed in [Lexical structure](../../../reference/lexical/text.md).
 
 ### Interpolation
 

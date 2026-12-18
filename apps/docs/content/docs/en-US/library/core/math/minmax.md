@@ -41,7 +41,7 @@ fn main() {
 
 ```text
 clamp: lo is above hi
-core.math:49: stopped: panic
+core.math:87: stopped: panic
 ```
 
 ## abs and signum

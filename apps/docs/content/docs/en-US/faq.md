@@ -39,9 +39,9 @@ Not yet. You build the `pelago` tool from source, as described in [Install](./ge
 
 Not yet. It is written in Rust today, with no dependencies, and the goal is to rewrite it in Pelago itself.
 
-## Why does a construct like `**` or `do ... while` fail?
+## Why does some code check cleanly and then stop?
 
-Some constructs are accepted by the checker before the code generator supports them, so they check cleanly and then stop at run time with `not lowered yet` (see the next question). Where a documented feature is not available yet, its page says so.
+A few constructs are accepted by the checker before the code generator supports them, so they check cleanly and then stop at run time with `not lowered yet` (see the next question). Where a documented feature is not available yet, its page says so.
 
 ## A program prints `stopped: not lowered yet`. What is that?
 

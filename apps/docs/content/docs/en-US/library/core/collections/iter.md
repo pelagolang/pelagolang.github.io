@@ -109,7 +109,6 @@ A range `a..b` or `a..=b` of integers is walked with `for` and can be turned int
 
 ## Not finished
 
-- Printing a range value itself (`print(0..5)`) is not lowered yet.
 - `(a..b step s).iter()` ignores the step; use `for ... step`.
 
 ## Related
