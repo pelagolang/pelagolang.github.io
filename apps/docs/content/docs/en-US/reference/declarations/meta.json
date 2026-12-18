@@ -1,4 +1,4 @@
 {
   "title": "Declarations",
-  "pages": ["index", "constants-and-variables", "functions", "types", "imports"]
+  "pages": ["index", "constants-and-variables", "functions", "types", "imports", "foreign-functions"]
 }

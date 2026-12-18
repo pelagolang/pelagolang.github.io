@@ -21,7 +21,7 @@ description: "var, const, fn, struct, enum, interface, impl, obj, type, mod, imp
 | `export` | hard | Alternative spelling of `pub` for re-exports. | [Re-exports](../../guide/modules/reexport.md) |
 | `pub` | hard | Visible outside its module. | [Visibility](../../guide/modules/visibility.md) |
 | `priv` | hard | Private to its module. This is the default, so writing it is optional. | [Visibility](../../guide/modules/visibility.md) |
-| `ext` | soft | Declares something defined outside the language. Parsed; little meaning for user programs yet. | [Reserved words](../../guide/meta/reserved.md) |
+| `ext` | soft | Declares something defined outside the language; `ext "C" fn` is a foreign function. | [Foreign functions](../declarations/foreign-functions.md) |
 | `meta` | hard | Compile-time code: `meta expr`, `meta fn`, `meta N: int`, `meta if`. | [Compile-time code](../../guide/meta/meta.md) |
 | `macro` | hard | Reserved. | [Reserved words](../../guide/meta/reserved.md) |
 | `union` | soft | Reserved: one memory slot that holds one of several layouts. | |
