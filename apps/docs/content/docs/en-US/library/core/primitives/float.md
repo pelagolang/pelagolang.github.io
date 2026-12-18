@@ -25,7 +25,7 @@ fn main() {
 
 `+`, `-`, `*`, `/`, unary `-`, and the comparisons `==`, `!=`, `<`, `>`, `<=`, `>=` work on floats, and so do the `op=` forms. Operands must both be `float`: `1 + 0.5` is a type error. Unlike integers, **float arithmetic never stops the program**: overflow gives an infinity, `0.0 / 0.0` gives NaN, and `1.0 / 0.0` gives an infinity.
 
-`%`, the bit operators and the `%` wrapping forms are for integers. `**` is accepted by the checker but not lowered yet: use `pow`.
+`%`, the bit operators and the `%` wrapping forms are for integers. `**` is `pow` and takes a whole-number exponent.
 
 ### NaN and signed zero
 
@@ -138,7 +138,6 @@ inf -inf nan
 
 ## Not finished
 
-- `**` on floats is accepted by the checker but not lowered.
 - No `sin`, `cos`, `exp`, `ln` and the like yet in `core`; see [Math](../math/index.md) for what exists.
 
 ## Related

@@ -86,9 +86,7 @@ A range indexes a list or a string to take a part: `xs[1..3]`, `s[..2]`, `xs[2..
 
 ## Not finished
 
-- Printing a range value (`print(0..5)`) is not lowered yet.
 - `(a..b step s).iter()` ignores the step; use `for ... step`.
-- A range stored in a variable cannot be used as a `for` source yet.
 
 ## Related
 

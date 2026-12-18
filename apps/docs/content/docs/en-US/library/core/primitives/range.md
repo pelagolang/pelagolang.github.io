@@ -114,10 +114,8 @@ A range past the end of the list stops the program with an index error. See [lis
 
 ## Not finished
 
-- Printing a range, `print(0..5)`, is not lowered yet.
 - A range has no `len`, `start` or `end`: it is a value to test, walk or slice with, not a record to read.
 - `(a..b step s).iter()` ignores the step; use `for` with `step`.
-- A range kept in a variable cannot be the source of a `for` yet; write the range in the loop head.
 
 ## Related
 

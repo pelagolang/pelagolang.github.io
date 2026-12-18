@@ -44,7 +44,7 @@ fn main() {
 
 ## Power
 
-`**` is the power operator. The checker accepts it, but the native code generator does not support it yet, so use `pow` (see [math](../../library/core/math/roots.md)) in programs you need to run.
+`**` is the power operator. On `int` it is [`powInt`](../../library/core/math/roots.md): overflow stops the program and a negative exponent stops it too. On `float` it is `pow` with a whole-number exponent. Other integer types do not have it yet; convert to `int` first.
 
 ## Related
 
