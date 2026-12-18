@@ -15,9 +15,13 @@ These words apply to [`obj`](../../guide/types/obj.md), the heap object with sin
 
 They are soft, so `open` and `final` remain usable as ordinary names outside a declaration.
 
-## Not finished
+## Rules the checker enforces
 
-`abstract` and `final` are accepted but not enforced on objects yet, and `super.method()` is not an expression yet.
+- An `obj` can be extended only when it is `open` or `abstract`, and never when it is `final`.
+- `override fn` replaces a method that is `open`, `abstract` or itself an override, never a `final` one, and there must be a method to replace.
+- An `abstract` method has no body. Every `obj` that is not `abstract` must give each one a body.
+- An `abstract obj` cannot be created with a literal; create one of its derived objs.
+- `super.method()` inside a method calls the base's version of `method`.
 
 ## Related
 
