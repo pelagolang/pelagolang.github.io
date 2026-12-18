@@ -7,5 +7,5 @@ The process and its surroundings.
 
 | Module | Purpose |
 | --- | --- |
-| [`std.os`](./os.md) | The process: arguments and exit status. |
-| [`std.env`](./env.md) | Environment variables. |
+| [`std.os`](./os.md) | The process: arguments, exit status, process id and host name. |
+| [`std.env`](./env.md) | Environment variables, the current directory and the standard directories. |

@@ -120,8 +120,8 @@ The process and its surroundings. [Group overview](./system/index.md).
 
 | Module | Purpose |
 | --- | --- |
-| [`std.os`](./system/os.md) | The process: arguments and exit status. |
-| [`std.env`](./system/env.md) | Environment variables. |
+| [`std.os`](./system/os.md) | The process: arguments, exit status, process id and host name. |
+| [`std.env`](./system/env.md) | Environment variables, the current directory and the standard directories. |
 
 ## Text and data formats
 
