@@ -126,7 +126,31 @@ fn main() {
 20
 ```
 
-A label is only recognised at the start of an expression, so `c ? a : { 1 }` is still a ternary. Blocks that produce a string or a struct are not lowered yet; use ints, floats, bools or no value.
+The value can be a string too:
+
+```pelago
+fn size(n: int) -> string {
+    const s: string = pick: {
+        if n > 100 {
+            break pick "big"
+        }
+        "small"
+    }
+    return s
+}
+
+fn main() {
+    print(size(500))
+    print(size(5))
+}
+```
+
+```text
+big
+small
+```
+
+A label is only recognised at the start of an expression, so `c ? a : { 1 }` is still a ternary. The value can be any type.
 
 ## Related
 
