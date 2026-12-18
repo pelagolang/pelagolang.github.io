@@ -92,9 +92,27 @@ fn main() {
 
 A range whose start is not below its end has no elements, so the body never runs. `for i of 5..2` prints nothing. Walk backwards with a negative [step](./ranges.md#step) or `.iter().reversed()`.
 
-## Not finished
+## A range in a variable
 
-A range kept in a variable (`const r = 1..4`, then `for i of r`) is **not lowered yet**; write the range in the loop head.
+A range kept in a variable can be the source too. The `step` of a range is part of the loop head, so a range in a variable has none:
+
+```pelago
+fn main() {
+    const r = 1..4
+    for i of r { print(i) }
+    const q = 1..=3
+    for i of q { print(i * 10) }
+}
+```
+
+```text
+1
+2
+3
+10
+20
+30
+```
 
 ## Related
 

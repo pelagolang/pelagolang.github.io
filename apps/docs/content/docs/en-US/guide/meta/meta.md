@@ -121,9 +121,7 @@ The note line (`note: meta: building`) is printed by the compiler before the pro
 
 - Compile-time code is limited to ten million steps. A loop that does not end stops the build with `compile-time code ran too long (more than 10000000 steps)`. [`@meta_limit(n)`](../attributes/meta-limit.md) on the `const` changes the budget.
 
-## Not finished
-
-- The arguments of a `meta` call must be literals or other compile-time values. A local `const` is not accepted yet; the compiler reports `compile-time code stopped: not lowered yet`.
+- The arguments of a `meta` call must be literals or other compile-time values. A local `const` is allowed: its value is worked out again inside the compile-time code. A `var`, a parameter or a value that only exists at run time is not, and the compiler reports `compile-time code stopped: not lowered yet`.
 
 ## Related
 

@@ -78,9 +78,31 @@ fn main() {
 23
 ```
 
+## Labels on blocks
+
+A block can carry a label too, and `break name` leaves it early:
+
+```pelago
+fn main() {
+    var y = 0
+    out: {
+        for i of 0..10 {
+            if i == 3 { break out }
+            y += 1
+        }
+        y = 100
+    }
+    print(y)
+}
+```
+
+```text
+3
+```
+
 ## Not finished
 
-A label on a plain block (`done: { ... }`) with `break done value` is not accepted yet; labels work on loops.
+A labelled block cannot be used as a value yet (`const v = done: { ... }` does not parse), so `break done value` has nowhere to go.
 
 ## Related
 

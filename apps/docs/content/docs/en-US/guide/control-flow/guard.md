@@ -46,9 +46,22 @@ fn main() {
 8 -1
 ```
 
-## Not finished
+## The else block must leave
 
-A `guard` whose `else` block does not leave is accepted by the checker but stops with `not lowered yet`.
+A `guard` whose `else` block can reach its end is an error, because the code after the `guard` relies on the condition holding:
+
+```pelago error
+fn f(x: int) -> int {
+    guard x > 0 else { print("negative") }
+    return x
+}
+
+fn main() { print(f(1)) }
+```
+
+```text
+main:2:22: error: the `else` block of a `guard` must leave: end it with `return`, `break`, `continue` or a call that does not return
+```
 
 ## Related
 

@@ -50,7 +50,19 @@ fn main() {
 
 - `break` and `continue` work as in every loop; see [break, continue and labels](./break-continue.md).
 - `while` is a statement. To produce a value from a loop, use [`loop`](./loop.md).
-- `do { ... } while cond` is parsed but **not lowered yet**; a program using it stops with `not lowered yet`.
+- `do { ... } while cond` runs the body once before the first test, and then again while `cond` holds. `continue` goes to the test.
+
+```pelago
+fn main() {
+    var n = 10
+    do { n += 1 } while n < 3
+    print(n)
+}
+```
+
+```text
+11
+```
 
 ## Related
 
