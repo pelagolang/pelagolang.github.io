@@ -11,7 +11,7 @@ ext "C" fn name(parameters) -> result
 
 An `ext "C" fn` declares a function that lives in a library written in C (or anything with the C calling convention). It has no body. The program asks the system's loader for it by name when it starts; no import library and no linker are involved, so you can build for another system without its libraries at hand.
 
-```pelago frag
+```text
 @link("m")
 ext "C" fn cos(x: float64) -> float64
 
@@ -37,7 +37,7 @@ Only types C understands may appear in the signature: the sized integers up to 6
 
 A C variadic function ends its parameters with a bare `...`:
 
-```pelago frag
+```text
 ext "C" fn printf(fmt: ptr, ...) -> int32
 ```
 
