@@ -54,9 +54,40 @@ fn main() {
 | `findAll(text)` | `[found]` | Every match. |
 | `count(text)` | `int` | The number of matches. |
 | `replaceAll(text, replacement)` | `string` | `$0` in the replacement is the whole match; `$1` and up are groups. |
-| `groups()` | `int` | Number of capture groups. |
+| `groups()` | `int` | Number of capture groups, not counting the whole match. |
+| `groupIndex(name)` | `int` | The number of the group called `name`, or `-1`. |
+| `hasBackrefs()` | `bool` | Whether the pattern has a backreference, which `search` and `searchAll` are the way to run. |
 
-A `found` has `start` and `end` byte positions, and `group(text, n)` returns the text of group `n` (0 is the whole match) or `none` when that group did not take part.
+A `found` has `start` and `end` byte positions and these methods, where `text` is the text that was searched and `n` is a group number (0 is the whole match):
+
+| `found` method | Result | Notes |
+| --- | --- | --- |
+| `group(text, n)` | `string?` | The text of group `n`, or `none` when the group did not take part. |
+| `named(re, text, name)` | `string?` | The text of the group called `name`, or `none` when there is no such group or it did not take part. |
+| `took(n)` | `bool` | Whether group `n` took part in the match. |
+| `text(text, n)` | `string` | The text of group `n`, empty when it did not take part. |
+| `int(text, n)` | `int` | The digits of group `n` as a number: `0` when the group did not take part or holds no digits. Other characters in the group are skipped. |
+
+```pelago
+import std.regex
+
+fn main() -> void ! parse_error {
+    const re = regex.compile("(?<year>\\d+)-(\\d+)(x)?")?
+    const t = "on 2026-12"
+    switch re.find(t) {
+        case some(m): {
+            print(re.groupIndex("year"), re.groupIndex("nope"), re.groups())
+            print(m.took(1), m.took(3), m.text(t, 2), m.int(t, 1), m.named(re, t, "year") ?? "-")
+        }
+        case none: print("no match")
+    }
+}
+```
+
+```text
+1 -1 3
+true false 12 2026 2026
+```
 
 ```pelago
 import std.regex
