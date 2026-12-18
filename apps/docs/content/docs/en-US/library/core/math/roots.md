@@ -68,7 +68,7 @@ fn main() {
 
 ```text
 powInt: negative exponent
-core.math:85: stopped: panic
+core.math:123: stopped: panic
 ```
 
 ```pelago exit
@@ -121,7 +121,7 @@ fn main() {
 
 ```text
 isqrt: negative number
-core.math:129: stopped: panic
+core.math:167: stopped: panic
 ```
 
 ## Related
