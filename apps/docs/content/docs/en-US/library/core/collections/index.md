@@ -12,7 +12,7 @@ description: "list, iter, map and set: growable and keyed containers, and the la
 | `map<K, V>` | Keys with values, in insertion order. | [map](./map.md) |
 | `set<T>` | Unique values, in insertion order. | [set](./set.md) |
 
-Other containers have their own pages: [braids](../../../guide/braids.mdx) (a fixed-size run with alternating types) and, in the guide, boxes.
+Other containers have their own pages: [braids](../../../guide/braids.mdx) (a fixed-size run with alternating types) and [boxes](./box.md) (one value on the heap).
 
 ## Rules every collection shares
 

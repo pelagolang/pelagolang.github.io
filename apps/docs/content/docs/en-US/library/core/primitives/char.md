@@ -91,4 +91,4 @@ Arithmetic on characters goes through `int`: `(c to int) + 1` is the code point 
 
 - [`str`](../text/str.md): `chars()`, `padLeft`, and everything else that takes a `char`.
 - [`bool`](./bool.md), [`int`](./int.md)
-- [Lexical structure](../../../reference/lexical.md): the full escape table.
+- [Lexical structure](../../../reference/lexical/text.md): the full escape table.

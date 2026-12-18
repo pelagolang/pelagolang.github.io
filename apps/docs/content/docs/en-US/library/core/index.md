@@ -41,7 +41,7 @@ These interfaces are declared in `core` itself. Other types and the language use
 | --- | --- |
 | `parse_error` | A failed text-to-number conversion, with a `message`. It is `show`. |
 | `io_error` | A failed file or stream operation: `kind: io_kind` and `message`. |
-| `io_kind` | `notFound`, `denied`, `invalid`, `other`. |
+| `io_kind` | Why an I/O operation failed: fifteen kinds from `notFound` to `other`, listed in [Error types](./options/errors.md#io_error-and-io_kind). |
 
 ## Functions in the prelude
 

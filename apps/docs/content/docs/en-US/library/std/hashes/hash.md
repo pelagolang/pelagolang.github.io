@@ -7,7 +7,7 @@ description: The one streaming interface every hash shares, with hex helpers and
 import std.hash
 ```
 
-Every hash in `std` is a `hasher`: a plain value you feed bytes and ask for a digest. The digest never depends on how you split the input into chunks. Reading the digest works on a copy, so a hasher can keep going afterwards, and there is no "finalised" state to misuse. The hashes live in their own modules: [std.sha2](./sha2.md) today, with more planned.
+Every hash in `std` is a `hasher`: a plain value you feed bytes and ask for a digest. The digest never depends on how you split the input into chunks. Reading the digest works on a copy, so a hasher can keep going afterwards, and there is no "finalised" state to misuse. The hashes live in their own modules, listed in the [overview](./index.md).
 
 | Method | Result | Notes |
 | --- | --- | --- |
@@ -53,6 +53,14 @@ cb00753f45a35e8bb5a03d699ac65007272c32ab0eded1631a8b605a43ff5bed8086072ba1e7cc23
 [0, 255, 16] none
 ```
 
-## What is not there yet
+## Which module to use
 
-Built so far: [SHA-2](./sha2.md), [SHA-3, Keccak and SHAKE](./sha3.md), the broken [MD5 and SHA-1](./legacy.md) for old formats, and [CRC and Adler-32](./checksum.md). [BLAKE2](./blake2.md) and [BLAKE3](./blake3.md), which are fast and secure, and the non-secure [FNV, xxHash and SipHash](./fasthash.md) for hash tables. For passwords see [std.password](../crypto/password.md) and [std.bcrypt](../crypto/bcrypt.md); [std.kdf](../crypto/kdf.md) has HKDF and PBKDF2.
+| Need | Module |
+| --- | --- |
+| A general secure hash | [std.sha2](./sha2.md), [std.sha3](./sha3.md), [std.blake2](./blake2.md) or [std.blake3](./blake3.md) |
+| A MAC | [std.mac](../crypto/mac.md), or a keyed [BLAKE2](./blake2.md) or [BLAKE3](./blake3.md) |
+| Key derivation | [std.kdf](../crypto/kdf.md) (HKDF, PBKDF2) |
+| Passwords | [std.password](../crypto/password.md) and [std.bcrypt](../crypto/bcrypt.md), never a plain hash |
+| A hash table or a quick fingerprint, not for security | [std.fasthash](./fasthash.md) |
+| An old format that demands it | [std.legacy](./legacy.md) (MD5, SHA-1, MD4: broken), [std.ripemd](./ripemd.md), [std.sm3](./sm3.md) |
+| Error detection | [std.checksum](./checksum.md) |
