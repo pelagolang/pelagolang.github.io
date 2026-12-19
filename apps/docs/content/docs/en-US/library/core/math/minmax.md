@@ -41,7 +41,7 @@ fn main() {
 
 ```text
 clamp: lo is above hi
-core.math:87: stopped: panic
+core.math:42: stopped: panic
 ```
 
 ## abs and signum
@@ -68,7 +68,7 @@ fn main() {
 ```
 
 ```text
-core.numbers:92: stopped: arithmetic overflow
+core.numbers:103: stopped: arithmetic overflow
 ```
 
 ## Edge cases

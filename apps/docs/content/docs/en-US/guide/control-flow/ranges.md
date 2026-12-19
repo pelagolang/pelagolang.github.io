@@ -84,9 +84,24 @@ A range indexes a list or a string to take a part: `xs[1..3]`, `s[..2]`, `xs[2..
 
 `(a..b).iter()` is an [`iter<int>`](../../library/core/collections/iter.md), so the adapters apply. An open range (no start or no end) stops when walked: ``an open range with no end cannot be iterated``.
 
-## Not finished
+`step` belongs to the range, so `(a..b step s).iter()` uses it too, and so does a range kept in a variable:
 
-- `(a..b step s).iter()` ignores the step; use `for ... step`.
+```pelago
+fn main() {
+    print((0..10 step 3).iter().toList())
+    const r = 10..0 step -4
+    for i of r { print(i) }
+}
+```
+
+```text
+[0, 3, 6, 9]
+10
+6
+2
+```
+
+A step of zero stops the program with `range step is zero`. A range of wide integers kept in a variable takes a step that fits 64 bits.
 
 ## Related
 

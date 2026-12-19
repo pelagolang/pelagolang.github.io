@@ -115,7 +115,7 @@ A range past the end of the list stops the program with an index error. See [lis
 ## Not finished
 
 - A range has no `len`, `start` or `end`: it is a value to test, walk or slice with, not a record to read.
-- `(a..b step s).iter()` ignores the step; use `for` with `step`.
+- A range of wide integers kept in a variable takes a `step` that fits 64 bits (a larger one stops the program with `range step is too large`).
 
 ## Related
 

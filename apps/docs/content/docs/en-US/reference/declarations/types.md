@@ -16,7 +16,7 @@ obj derived : base { override fn method(self) -> type }
 - A method's first parameter is `self`, `inout self` or `sink self`.
 - `init` runs when a value is built by calling the type, and `deinit` runs when the value goes out of scope.
 - `open` allows an `obj` to be extended or a method to be overridden, and `:` names the base.
-- `abstract` and `final` are parsed but not enforced yet, and `super` is not an expression.
+- `abstract` and `final` are enforced: see the [inheritance keywords](../keywords/inheritance.md). `super.method()` calls the base's method.
 
 Each form has a full page in the guide:
 
