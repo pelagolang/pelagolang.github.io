@@ -18,6 +18,7 @@ Paths are UTF-8 text, passed to the operating system unchanged. No function stop
 | `fs.open(path)` | `io.file ! io_error` | Open an existing file for reading. |
 | `fs.create(path)` | `io.file ! io_error` | Create or replace a file for writing. |
 | `fs.append(path)` | `io.file ! io_error` | Open for writing at the end. |
+| `fs.openWith(path, options)` | `io.file ! io_error` | Open the way the [options](#open-with-options) say. |
 
 An open `io.file` reads and writes in pieces. It is closed when it goes out of scope.
 
@@ -26,7 +27,7 @@ An open `io.file` reads and writes in pieces. It is closed when it goes out of s
 | `readLine!()` | `string? ! io_error` | The next line; `none` at the end of the file. |
 | `readAll!()` | `string ! io_error` | The rest of the file. |
 | `readBytes!()` | `[byte] ! io_error` | The rest of the file as bytes. |
-| `write!(text)` | `void ! io_error` | Write text. |
+| `writeText!(text)` | `void ! io_error` | Write text. |
 
 ```pelago frag
 import std.fs
@@ -59,6 +60,38 @@ fn main() {
 
 ```text
 failed: notFound
+```
+
+## Open with options
+
+`fs.options()` starts with nothing allowed; each method gives a new value, so they chain.
+
+| Method | Meaning |
+| --- | --- |
+| `read(on)` | Allow reading. |
+| `write(on)` | Allow writing at the position, without emptying the file. |
+| `append(on)` | Every write goes to the end. Implies writing. |
+| `create(on)` | Create the file when it is missing (needs `write` or `append`). |
+| `truncate(on)` | Empty the file on opening (needs `write`, not `append`). |
+| `createNew(on)` | Create the file, and fail with `alreadyExists` when it is there (needs `write` or `append`). |
+
+Combinations that make no sense (nothing allowed, `truncate` without `write`, `create` without `write` or `append`) are an `invalid` error. The usual calls are shorthand: `fs.open` is `read`, `fs.create` is `write`, `create` and `truncate`, `fs.append` is `append` and `create`.
+
+```pelago
+import std.fs
+import std.io
+
+fn main() -> void ! io_error {
+    fs.writeText("open-with-demo.txt", "0123456789")?
+    var f = fs.openWith("open-with-demo.txt", fs.options().read(true).write(true))?
+    io.writeText(f!, "AB")?
+    f.seek!(io.seek_from.start(0))?
+    print(io.readText(f!)?)
+}
+```
+
+```text
+AB23456789
 ```
 
 ## Files and folders
