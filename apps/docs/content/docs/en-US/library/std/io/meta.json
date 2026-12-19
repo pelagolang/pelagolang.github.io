@@ -3,6 +3,9 @@
   "pages": [
     "index",
     "io",
+    "readers-writers",
+    "buffered",
+    "cursor",
     "fs",
     "path"
   ],

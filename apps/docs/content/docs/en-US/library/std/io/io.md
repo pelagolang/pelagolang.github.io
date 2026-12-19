@@ -1,13 +1,13 @@
 ---
 title: std.io
-description: "Standard input and error, the file type, UTF-8 checking and how I/O errors are built."
+description: "Standard streams and their handles, the file type, seeking, UTF-8 checking and how I/O errors are built."
 ---
 
 ```text
 import std.io
 ```
 
-Standard output is `print`, which is always available. `std.io` adds the other two standard streams.
+Standard output is `print`, which is always available. `std.io` adds standard input and error, handles for all three streams that work with the [reader and writer interfaces](./readers-writers.md), and the `file` type. Buffering is in [Buffered readers and writers](./buffered.md); in-memory bytes in [`cursor`](./cursor.md).
 
 | Function | Result | Notes |
 | --- | --- | --- |
@@ -63,10 +63,44 @@ A failed read is an error, never the end of the input: `readLine` gives `none` o
 | `readLine!()` | `string? ! io_error` | As `io.readLine`, for this file. |
 | `readAll!()` | `string ! io_error` | The rest, as checked text. |
 | `readBytes!()` | `[byte] ! io_error` | The rest, as bytes. |
-| `write!(text)` | `void ! io_error` | Writes all of the text. Not buffered: build the text first, then write it once. |
-| `sync()` | `void ! io_error` | Waits until the system has written the file's content to the storage device (`fsync`). `FlushFileBuffers` on Windows. |
+| `writeText!(text)` | `void ! io_error` | Writes all of the text. Not buffered: build the text first, then write it once, or put a [`buf_writer`](./buffered.md) in front. |
+| `seek!(io.seek_from.start(n))` | `int ! io_error` | Moves the position (`start(n)`, `end(n)`, `current(n)`; a negative offset goes back) and gives the new position. Bytes read ahead are given up. A terminal or pipe has no position and gives an error. |
+| `position!()` | `int ! io_error` | The position, counted from the start. |
+| `len!()` | `int ! io_error` | The size in bytes; the position stays. |
+| `setLen!(n)` | `void ! io_error` | Cuts the file to `n` bytes or extends it with zeros; the position stays. |
+| `isTerminal()` | `bool` | Whether the descriptor is a terminal. |
+| `sync()` | `void ! io_error` | Waits until the system has written the file's content to the storage device (`fsync`). `FlushFileBuffers` on Windows, which needs a handle opened for writing. |
 
-The module-level `io.readLine`, `io.readAll` and `io.readBytes` are the same methods on standard input.
+The module-level `io.readLine`, `io.readAll` and `io.readBytes` are the same methods on standard input. `setLen` on Windows needs a handle that is not append-only (use `fs.create` or [`fs.openWith`](./fs.md#open-with-options)).
+
+## Standard stream handles
+
+`io.stdin()`, `io.stdout()` and `io.stderr()` give values that implement `reader` or `writer`, so the same code works on a file, a socket-like stream or the console.
+
+| Handle | Implements | Notes |
+| --- | --- | --- |
+| `io.stdin()` | `reader` | Shares the buffer of `io.readLine` and `io.readAll`: mix them freely. |
+| `io.stdout()` | `writer` | Writes into the buffer `print` uses, so output stays in order and small writes cost no system call each. `flush` pushes it out. |
+| `io.stderr()` | `writer` | Not buffered. Standard output is flushed first. |
+
+Each also has `isTerminal()`; `io.stdinIsTerminal()` is the short form for input.
+
+```pelago
+import std.io
+
+fn main() -> void ! io_error {
+    var out = io.stdout()
+    io.writeText(out!, "one ")?
+    print("two")
+    io.writeText(out!, "three\n")?
+    out.flush!()?
+}
+```
+
+```text
+one two
+three
+```
 
 ## Building an error
 
