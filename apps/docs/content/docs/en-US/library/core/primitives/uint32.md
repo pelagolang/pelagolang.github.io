@@ -58,7 +58,7 @@ arithmetic overflow
 
 ## Methods
 
-`uint32` has no methods of its own yet: not `abs`, `min`, `max` or `pow`. Convert to [`int`](./int.md) for those: `(x to int).abs()`, where the conversion is allowed (see below), and narrow the result back with the `wrapTo...` or `to...Checked` methods of `int`.
+`uint32` has `min(o)`, `max(o)` and `pow(e)`, which work at the width of the type. Like every other operation they stop the program on overflow, and `pow` stops on a negative exponent. Convert to [`int`](./int.md) when you want the checked, wrapping or saturating forms: `x to int` where the conversion is allowed (see below), and narrow back with the `wrapTo...` or `to...Checked` methods of `int`.
 
 ## Converting
 

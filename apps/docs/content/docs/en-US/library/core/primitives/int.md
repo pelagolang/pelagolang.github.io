@@ -63,8 +63,10 @@ arithmetic overflow
 | --- | --- | --- |
 | `abs()` | `int` | Absolute value. Overflow stops the program for the smallest value. |
 | `min(o)`, `max(o)` | `int` | The smaller or larger of two. |
-| `pow(e)` | `int` | `self` multiplied `e` times. Overflow stops the program (`3.pow(40)` does). An exponent of zero or less gives `1`: negative exponents are not supported and are not reported. |
+| `pow(e)` | `int` | `self` multiplied `e` times. Overflow stops the program (`3.pow(40)` does). An exponent of zero gives `1`; a negative exponent stops the program. |
 | `checkedAdd(o)`, `checkedSub(o)`, `checkedMul(o)` | `int?` | `none` on overflow instead of stopping. |
+| `checkedPow(e)` | `int?` | `none` on overflow or a negative exponent. |
+| `toCharChecked()` | `char?` | The character with that code, or `none` when it is not a Unicode scalar value. |
 | `wrappingAdd(o)`, `wrappingSub(o)`, `wrappingMul(o)` | `int` | The same as `+%`, `-%`, `*%`. |
 | `saturatingAdd(o)`, `saturatingSub(o)` | `int` | Stop at the largest or smallest value instead of overflowing. |
 | `iter()` | `iter<int>` | Defined on a range such as `0..5`, not on `int`. |
@@ -162,9 +164,7 @@ The narrower types check their own range: `const a: int8 = 100` plus another `10
 
 ## Not finished
 
-- `**` on the wide integers (`int128` and the like) multiplies by squaring; the result must fit the type.
-- `pow` has no negative exponent and no overflow-reporting form; use `checkedMul` in a loop where you need `none`.
-- `MIN` and `MAX` constants, `toString` with a radix, and `divEuclid`-style helpers.
+- `MIN` and `MAX` constants (a type cannot hold constants yet), `toString` with a radix, and `divEuclid`-style helpers.
 
 ## Related
 

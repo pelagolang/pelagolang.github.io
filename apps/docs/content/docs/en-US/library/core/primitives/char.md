@@ -85,7 +85,6 @@ Arithmetic on characters goes through `int`: `(c to int) + 1` is the code point 
 ## Not finished
 
 - Unicode-aware `isAlpha`, `isUpper`, `isLower`, `isSpace` and case mapping.
-- A way to turn an integer into a `char` that returns an option.
 
 ## Related
 

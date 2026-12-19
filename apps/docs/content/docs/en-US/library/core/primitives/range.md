@@ -30,6 +30,25 @@ true
 
 An end can be any expression of the right type. A range whose start is past its end, `5..2`, is empty: it contains nothing and walks zero times. It is not an error.
 
+## len, start and end
+
+A `range<int>` has `len()`, `start()` and `end()`. `len()` counts the values `iter()` gives, honouring `step` and `..=`. `start()` and `end()` return an option, `none` for an open end; `end()` is the end as written, so `0..=5` has the end 5. `len()` stops the program on an open range.
+
+```pelago
+fn main() {
+    const r = 3..10 step 3
+    print(r.start(), r.end(), r.len())
+    print((0..5).len(), (0..=5).len(), (5..0 step -2).len(), (3..1).len())
+    print((..4).start(), (2..).end())
+}
+```
+
+```text
+some(3) some(10) 3
+5 6 3 0
+none none
+```
+
 ## contains
 
 `r.contains(x)` is `true` when `x` lies inside the range. It works for every ordered type, and open ends are open: `(..=10).contains(-3)` is `true`. The operator form `x in r` means the same and is what [`switch` range patterns](../../../guide/switch/values.md) use.
@@ -114,7 +133,6 @@ A range past the end of the list stops the program with an index error. See [lis
 
 ## Not finished
 
-- A range has no `len`, `start` or `end`: it is a value to test, walk or slice with, not a record to read.
 - A range of wide integers kept in a variable takes a `step` that fits 64 bits (a larger one stops the program with `range step is too large`).
 
 ## Related
