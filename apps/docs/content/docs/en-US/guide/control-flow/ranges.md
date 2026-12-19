@@ -101,7 +101,7 @@ fn main() {
 2
 ```
 
-A step of zero stops the program with `range step is zero`. A range of wide integers kept in a variable has no step yet.
+A step of zero stops the program with `range step is zero`. A range of wide integers kept in a variable takes a step that fits 64 bits.
 
 ## Related
 
