@@ -3,7 +3,8 @@
   "pages": [
     "index",
     "os",
-    "env"
+    "env",
+    "ffi"
   ],
   "defaultOpen": false
 }

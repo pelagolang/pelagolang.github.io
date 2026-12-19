@@ -23,7 +23,7 @@ fn cosine(x: float64) -> float64 = unsafe { cos(x) }
 
 Plain `ext fn` (no string) is something else: a function the compiler itself provides. Only the library uses it.
 
-**Status:** being built target by target. The declaration and its checks work today; a program that calls a foreign function does not build yet.
+**Status:** calls build and run natively on Linux, Windows and macOS (x86-64 and AArch64 where the system has them). The interpreter (`--interp`) cannot call foreign code and says so. Callbacks (passing a Pelago function to C) and structs passed by value are not built yet.
 
 ## Libraries and names
 
@@ -33,13 +33,32 @@ Plain `ext fn` (no string) is something else: a function the compiler itself pro
 
 ## Types
 
-Only types C understands may appear in the signature: the sized integers up to 64 bits (`int8` to `int64`, `uint8` to `uint64`, `int`), `float32`, `float64`, `bool`, `char`, `ptr`, and no result (or `never`, for a function such as `exit`). Strings, lists, closures, `option`, `result`, windows and the wide numbers are refused. Parameters are passed by value: `inout` and `sink` are not supported yet.
+Only types C understands may appear in the signature: the sized integers up to 64 bits (`int8` to `int64`, `uint8` to `uint64`, `int`), `float32`, `float64`, `bool`, `char`, `ptr`, and no result (or `never`, for a function such as `exit`). Strings, lists, closures, `option`, `result`, windows and the wide numbers are refused. `sink` does not apply to a foreign parameter.
 
-A C variadic function ends its parameters with a bare `...`:
+A C variadic function ends its parameters with a bare `...`. The extra arguments get C's default promotions (`float` becomes `double`, narrow integers become `int`):
 
 ```text
 ext "C" fn printf(fmt: ptr, ...) -> int32
 ```
+
+Narrow integers and `bool` cross the boundary as 32-bit values extended by the caller (sign-extended for a signed type, zero-extended for an unsigned one), and a narrow result is cut back to its declared width, so a `uint8` result is a `uint8` whatever the callee left in the upper bits.
+
+## Out-parameters with `inout`
+
+A C function that writes through a pointer takes an `inout` parameter. The compiler copies the value to a fresh slot, gives C its address and copies the value back after the call, so there is no raw pointer in your code:
+
+```text
+@link("m")
+ext "C" fn frexp(x: float64, e!: int32) -> float64
+
+fn main() {
+    var e: int32 = 0
+    const m = unsafe { frexp(8.0, e!) }
+    print(m, e)   /// 0.5 4
+}
+```
+
+C must not keep the pointer after the call returns. For C strings, the C type names (`cint`, `clong`, ...), reading memory by address and `errno`, see [`std.ffi`](../../library/std/system/ffi.md).
 
 ## Unsafe
 
