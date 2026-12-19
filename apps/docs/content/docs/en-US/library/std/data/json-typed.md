@@ -59,7 +59,7 @@ The rules:
 
 ## Renaming fields
 
-`@json("user_id")` on a field makes `user_id` the key in the document while the field keeps its name. It applies to reading and writing. Variant labels of an enum cannot be renamed yet.
+`@json("user_id")` on a field makes `user_id` the key in the document while the field keeps its name. It applies to reading and writing. The same attribute on a case of an enum renames the case (see [Renaming cases](#renaming-cases)).
 
 ```pelago
 import std.json
@@ -94,6 +94,65 @@ error 1:1: $: missing field "user_id"
 ```
 
 A renamed field is looked up by its document key only, so the second document above fails on `user_id`, not on `id`.
+
+## Renaming cases
+
+`@json("name")` on a case of an enum changes the text the document uses for it, for a case with no payload and for the one key of a case with a payload. The case keeps its name in the program.
+
+```pelago
+import std.json
+
+@derive(fromJson, toJson)
+enum shape {
+    @json("round")
+    circle(radius: int)
+    @json("flat")
+    plain
+    square(side: int)
+}
+
+fn main() {
+    switch shapeDecode("{\"round\": {\"radius\": 2}}") {
+        case ok(s): print(shapeEncode(s))
+        case err(e): print("error #e")
+    }
+    print(shapeEncode(shape.plain))
+    switch shapeDecode("\"circle\"") {
+        case ok(_): print("unexpected")
+        case err(e): print("error #e")
+    }
+}
+```
+
+```text
+{"round":{"radius":2}}
+"flat"
+error 1:1: $: unknown case "circle"
+```
+
+A renamed case is found by its document name only, so `"circle"` above is an unknown case.
+
+## Pretty printing
+
+`<name>Encode(x)` writes compact text. `<name>EncodePretty(x, indent)` writes the same document spread over lines, `indent` spaces per level (2 when omitted).
+
+```pelago
+import std.json
+
+@derive(toJson)
+struct point { x: int, y: int }
+
+fn main() {
+    print(pointEncodePretty(point { x: 1, y: -2 }, 2))
+}
+```
+
+```text
+{
+  "x": 1,
+  "y": -2
+}
+```
 
 ## Strict mode
 
@@ -148,7 +207,7 @@ error 1:15: $.a: duplicate field "a"
 
 ## Map fields
 
-A field of type `map<string, V>` is a JSON object whose members all have type `V`. Writing keeps the map's insertion order, and reading builds the map in the order the members appear (a repeated key keeps the last value). A member of the wrong type is an error with its path, and so is a value that is not an object. A map whose keys are not `string` gives an error; other key types are not supported yet.
+A field of type `map<K, V>` is a JSON object whose members all have type `V`. The key `K` is `string`, a whole number type, `bool` or an enum whose cases carry no values; the object key is the number in digits, `true` or `false`, or the case name. Writing keeps the map's insertion order, and reading builds the map in the order the members appear (a repeated key keeps the last value). A member of the wrong type is an error with its path, and so is a value that is not an object. A key that does not read as `K` is an error with its path, such as `$.small.300: 300 does not fit in uint8 (0 to 255)`. Float and wide number keys are an error at the key type.
 
 ```pelago
 import std.json
@@ -187,7 +246,4 @@ error 1:25: $.scores: expected an object, found an array
 
 ## What is not there yet
 
-- Maps with keys other than `string`.
-- Renaming enum variants.
 - Generic types.
-- Pretty printing.
