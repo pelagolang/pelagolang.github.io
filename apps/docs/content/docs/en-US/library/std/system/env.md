@@ -7,7 +7,7 @@ description: "Environment variables, the current directory, and the standard hom
 import std.env
 ```
 
-`std.env` is what the program inherits from whoever started it: the environment variables, the directory it runs in, and where the system keeps a user's files. The variables are a snapshot taken at start-up. Setting one from inside the program is not supported.
+`std.env` is what the program inherits from whoever started it: the environment variables, the directory it runs in, and where the system keeps a user's files. The variables are a snapshot taken at start-up; `env.set` and `env.remove` change the program's own view of them (nothing outside the program changes).
 
 ## Variables
 
@@ -15,7 +15,9 @@ import std.env
 | --- | --- | --- |
 | `env.get(name)` | `string?` | The value, or `none` when the variable is not set. A variable set to empty text is `some("")`. |
 | `env.has(name)` | `bool` | Whether it is set, even to empty text. |
-| `env.vars()` | `[(string, string)]` | Every variable as a (name, value) pair, in the order the system gave them. |
+| `env.vars()` | `[(string, string)]` | Every variable as a (name, value) pair, in the order the system gave them, with this program's changes applied and the variables it added at the end. |
+| `env.set(name, value)` | `void ! io_error` | Sets the variable for this program: `get` and `vars` answer with it from now on. An empty name, a name with `=` or a zero byte, or a value with a zero byte is an `invalid` error. For one task at a time. |
+| `env.remove(name)` | `void ! io_error` | Removes the variable for this program (`get` answers `none`). A variable that is not set is not an error. |
 
 The values are copies, so they stay valid for as long as the program runs.
 
@@ -98,7 +100,7 @@ Use the config directory for settings a user edits, and the cache directory for 
 
 ## Platforms
 
-The variables work in the interpreter and on Linux (x86-64 and AArch64), Windows (x86-64 and ARM64) and macOS (AArch64). `currentDir` and `setCurrentDir` are built on Linux; on Windows and macOS they answer with an error until those targets are done.
+The variables work in the interpreter and on Linux (x86-64 and AArch64), Windows (x86-64 and ARM64) and macOS (AArch64). `currentDir` and `setCurrentDir` work on all of them.
 
 ## Related
 

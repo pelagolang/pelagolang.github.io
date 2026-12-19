@@ -28,7 +28,7 @@ fn main() {
 ```
 
 ```text
-core.math:162: stopped: arithmetic overflow
+core.math:117: stopped: arithmetic overflow
 ```
 
 ## Related

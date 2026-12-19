@@ -25,8 +25,8 @@ description: "Editor features from pelago lsp: diagnostics, navigation, hints, r
 | Outline | The functions and types of the current file. |
 | Folding ranges | Fold a block, a function or a type. |
 | Selection ranges | Grow or shrink the selection step by step along the syntax tree. |
-| Code lens | A reference count above each declaration that opens the references view, and a Run lens above `main`. |
-| Semantic colours | Highlighting that knows functions from methods and types from variables, and tags library methods as methods. It is on by default in VS Code; the setting `pelago.semanticHighlighting` turns it off. |
+| Code lens | A reference count above each declaration that opens the references view, a Run lens above `main`, and a Run test lens above each `test` block (see [Testing](./test.md)). |
+| Semantic colours | Highlighting that knows functions from methods and types from variables, and tags library methods as methods. The server provides it, and the VS Code extension leaves it off by default so that your theme and the TextMate colours stay in charge; the setting `pelago.semanticHighlighting` turns it on. |
 
 ### Changing code
 
@@ -65,7 +65,9 @@ The extension starts the server and adds editor commands that run `pelago` in a 
 | Pelago: Build Executable | Builds a native executable. |
 | Pelago: Check File or Folder | Type checks without running. |
 | Pelago: Format Workspace | Formats every `.pel` file in the workspace. |
+| Pelago: Run Test, Run All Tests | Run one test block (the code lens uses it) or every test of the workspace with [`pelago test`](./test.md). The tests also appear in the Testing view. |
+| Pelago: Debug Test | Starts the [debugger](./debugger.md) on one test block. |
 | Pelago: Show References | Opens the references view; the reference-count code lens uses it. |
 | Pelago: Restart Language Server | Stops and starts the server again. |
 
-A status bar item shows the state of the server and can be hidden with `pelago.showStatusBar`. `pelago.serverPath` points at a `pelago` that is not on the PATH. See [Editors](../getting-started/editors.md) for installing it.
+The F5 key starts a debug session of type `pelago` ([Debugger](./debugger.md)), and the tasks of type `pelago` run `run`, `build`, `check`, `fmt` or `test` with a problem matcher. A status bar item shows the state of the server and can be hidden with `pelago.showStatusBar`. `pelago.serverPath` points at a `pelago` that is not on the PATH. See [Editors](../getting-started/editors.md) for installing it.

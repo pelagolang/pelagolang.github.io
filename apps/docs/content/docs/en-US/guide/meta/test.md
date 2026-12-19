@@ -1,6 +1,6 @@
 ---
 title: test
-description: "test blocks: naming checks inside the source file, what the compiler does with them today, and assert."
+description: "test blocks: naming checks inside the source file, how pelago test runs them, and assert."
 ---
 
 A `test` block is a named group of checks written next to the code it checks:
@@ -13,14 +13,12 @@ test "addition works" {
 
 `assert(condition)` is in the prelude and stops the program when the condition is false.
 
-## What works today
+## Running tests
 
-The compiler parses `test` blocks, resolves names in them and checks their types, so a test that does not compile is reported with the rest of the file. `test` is a soft keyword: it starts a test only when a string follows it, so `test` is still a fine name for a variable.
+`pelago test <path>` runs every `test` block of a file or package, each on its own, and a test passes when it ends. A program that is built or run ignores its `test` blocks. The options, the output and the `tests/` folder form are in [Testing](../../tools/test.md).
 
-## Not finished
-
-There is no test runner yet: `pelago` has no `test` command, and a program built or run does not execute its `test` blocks. Until it exists, write checks as ordinary functions with `assert` and call them from a small `main`.
+`test` is a soft keyword: it starts a test only when a string follows it, so `test` is still a fine name for a variable.
 
 ## Related
 
-- [Compile-time code](./index.md), [Errors](../errors.md)
+- [Testing](../../tools/test.md), [Compile-time code](./index.md), [Errors](../errors.md)

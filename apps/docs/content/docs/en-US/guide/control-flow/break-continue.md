@@ -100,9 +100,57 @@ fn main() {
 3
 ```
 
-## Not finished
+## A labelled block as a value
 
-A labelled block cannot be used as a value yet (`const v = done: { ... }` does not parse), so `break done value` has nowhere to go.
+A label in front of a block makes the block an expression. `break label value` leaves it with that value, and the last expression of the block is the value when no `break` runs.
+
+```pelago
+fn pick(n: int) -> int {
+    const v: int = found: {
+        if n > 0 {
+            break found 10
+        }
+        20
+    }
+    return v
+}
+
+fn main() {
+    print(pick(1))
+    print(pick(0))
+}
+```
+
+```text
+10
+20
+```
+
+The value can be a string too:
+
+```pelago
+fn size(n: int) -> string {
+    const s: string = pick: {
+        if n > 100 {
+            break pick "big"
+        }
+        "small"
+    }
+    return s
+}
+
+fn main() {
+    print(size(500))
+    print(size(5))
+}
+```
+
+```text
+big
+small
+```
+
+A label is only recognised at the start of an expression, so `c ? a : { 1 }` is still a ternary. The value can be any type.
 
 ## Related
 
