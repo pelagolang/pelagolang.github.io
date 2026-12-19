@@ -17,6 +17,8 @@ A `path` is a `.pel` file or a folder. With a folder, all the files in it are co
 | `pelago run <path>` | Build machine code in memory and run `main`. |
 | `pelago build [-o out] <path>` | Write a native executable. |
 | `pelago fmt [--check] <path>...` | Format source files. See [Formatter](./formatter.md). |
+| `pelago test [--filter text] [--list] [--json] <path>` | Run the `test` blocks and the `tests/` files of a package. See [Testing](./test.md). |
+| `pelago dap` | Run the debug adapter on standard input and output. See [Debugger](./debugger.md). |
 | `pelago lsp` | Run the language server on standard input and output. See [Language server](./language-server.md). |
 
 ## `run`
