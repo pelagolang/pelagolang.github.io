@@ -97,10 +97,44 @@ fn main() {
 true 1
 ```
 
-## Not finished
+## abstract, final and super
 
-- `abstract` and `final` are accepted by the parser, but the checker does not enforce them yet: extending a `final obj`, or an `obj` that is not `open`, and overriding a method that is not `open`, all compile today. Do not rely on them for safety.
-- `super.method()` in an override is not an expression yet.
+```pelago
+abstract obj shape {
+    abstract fn area(self) -> int
+    open fn describe(self) -> string = "area #(self.area())"
+}
+
+open obj square : shape {
+    side: int
+    override fn area(self) -> int = self.side * self.side
+}
+
+final obj cube : square {
+    override fn area(self) -> int = 6 * super.area()
+    override fn describe(self) -> string = "cube, #(super.describe())"
+}
+
+fn main() {
+    const s = square { side: 2 }
+    const c = cube { side: 2 }
+    print(s.describe())
+    print(c.describe())
+}
+```
+
+```text
+area 4
+cube, area 24
+```
+
+The checker enforces the rules:
+
+- An `obj` can be extended only when it is `open` or `abstract`, never when it is `final`.
+- `override fn` needs a method that is `open`, `abstract` or itself an override, and not `final`, in a base.
+- An `obj` that is not `abstract` must give a body to every `abstract` method.
+- An `abstract obj` cannot be created with a literal.
+- `super.method()` runs the base's version of `method` on the same value.
 
 ## Related
 
