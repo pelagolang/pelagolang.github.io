@@ -14,7 +14,7 @@ description: "The 64-bit signed integer: literals, checked arithmetic, wrapping,
 | Binary | `0b101` |
 | Octal | `0o17` |
 
-Underscores may separate digits. A literal takes the integer type the context asks for (`const b: uint8 = 200`), and is an `int` otherwise. A literal that does not fit its type is an error at compile time. `int` has no `MIN` or `MAX` constant yet; write the literal, and note that `-9223372036854775808` is spelled `-9223372036854775807 - 1`.
+Underscores may separate digits. A literal takes the integer type the context asks for (`const b: uint8 = 200`), and is an `int` otherwise. A literal that does not fit its type is an error at compile time. Every machine integer type has the constants `MIN`, `MAX` and `BITS`: `int.MAX` is `9223372036854775807`, `uint8.MAX` is `255`, `int32.BITS` is `32`. The compiler works them out from the width of the type.
 
 ## Arithmetic
 
@@ -55,6 +55,27 @@ fn main() {
 
 ```text
 arithmetic overflow
+```
+
+## Constants
+
+`MIN`, `MAX` and `BITS` exist on `int`, `int8` to `int64`, `uint`, `uint8` to `uint64` and `byte`. `MIN` and `MAX` have the type itself, `BITS` is an `int`. Type the name of the type, a dot and the constant; the language server completes them.
+
+```pelago
+fn main() {
+    print(int.MAX, int.MIN)
+    print(int8.MIN, int8.MAX, uint8.MAX)
+    print(uint32.BITS)
+    const top: uint16 = uint16.MAX
+    print(top)
+}
+```
+
+```text
+9223372036854775807 -9223372036854775808
+-128 127 255
+32
+65535
 ```
 
 ## Methods
@@ -164,7 +185,7 @@ The narrower types check their own range: `const a: int8 = 100` plus another `10
 
 ## Not finished
 
-- `MIN` and `MAX` constants (a type cannot hold constants yet), `toString` with a radix, and `divEuclid`-style helpers.
+- `toString` with a radix, and `divEuclid`-style helpers. The constants `MIN`, `MAX` and `BITS` exist for the machine integers but not yet for `int128` and the wider types.
 
 ## Related
 

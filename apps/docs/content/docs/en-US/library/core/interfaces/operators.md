@@ -51,6 +51,35 @@ fn main() {
 9
 ```
 
+## Another right-hand type or result
+
+An `add`, `sub`, `mul`, `div` or `rem` impl may take a different type on the right and give a different type back. That is how `std.time` writes `d * 2` and `later - earlier`:
+
+```pelago
+struct len { n: int }
+struct area { n: int }
+
+impl mul for len {
+    fn mul(self, k: int) -> len = len { n: self.n * k }
+}
+impl sub for area {
+    fn sub(self, o: area) -> len = len { n: self.n - o.n }
+}
+
+fn main() {
+    const a = len { n: 4 }
+    print((a * 3).n)
+    print((area { n: 9 } - area { n: 2 }).n)
+}
+```
+
+```text
+12
+7
+```
+
+Two limits. A type has one impl of each operator interface, so `len * int` and `len * float` cannot both exist yet. And a type whose impl differs from `fn mul(self, other: Self) -> Self` does not satisfy a generic bound such as `T: mul`, which assumes `Self` on both sides.
+
 The wrapping operators `+% -% *%`, the bit operators and `**` have no interface: they work on integers only.
 
 ## Related

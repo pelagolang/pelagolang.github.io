@@ -32,7 +32,7 @@ A `duration` is whole nanoseconds in an `int` (about 292 years either way). Arit
 | `abs()`, `signum()`, `isZero()`, `isNegative()` | | |
 | `max(o)`, `min(o)`, `clamp(lo, hi)` | `duration` | |
 | `a + b`, `a - b`, `-a`, `a % b` | `duration` | Stops on overflow. |
-| `times(n)`, `divInt(n)` | `duration` | Scale by a whole number. `d * 2` is not an operator; write `d.times(2)`. |
+| `times(n)`, `divInt(n)`, `d * n`, `d / n` | `duration` | Scale by a whole number. `d * 2` is the same as `d.times(2)`. |
 | `ratio(o)`, `remainder(o)` | `int`, `duration` | How many whole `o` fit, and what is left. |
 | `checkedAdd(o)`, `checkedSub(o)`, `checkedMul(n)` | `duration?` | `none` when the result does not fit. |
 | `saturatingAdd(o)`, `saturatingSub(o)`, `saturatingMul(n)` | `duration` | Held at `longest` or `shortest`. |
@@ -90,7 +90,7 @@ true
 | `time.sinceEpoch()` | `duration ! io_error` | The wall clock as a length since 1970-01-01 UTC. |
 | `time.sleep(d)` | | Wait for `d`. Other tasks run meanwhile. |
 | `instant.elapsed()` | `duration ! io_error` | The time since this instant. |
-| `instant.since(earlier)` | `duration` | Negative when it is before. |
+| `instant.since(earlier)`, `later - earlier` | `duration` | Negative when it is before. |
 | `instant.plus(d)`, `instant.minus(d)` | `instant` | `checkedPlus(d)` gives an option. |
 | comparisons | `bool` | Instants compare with `==`, `<` and so on. |
 
@@ -231,6 +231,5 @@ ticks 3
 
 ## What is not there yet
 
-- **Operators for scaling.** `d * 2` and `d / 2` are compile errors, because `duration` does not provide `mul` or `div`. Use `d.times(2)` and `d.divInt(2)`.
-- **Instants.** An `instant` has `==`, `<` and the rest, but no `print` and no `-`. Use `a.since(b)`.
+- **Instants.** An `instant` has `==`, `<` and the rest, and `later - earlier`, but no `print`. Print the `duration` you get from `-` or `since`.
 - **A timeout call.** There is no `time.timeout`: for a time limit use `select` with `case timeout(d)` (see [Concurrency](../../../guide/concurrency/index.md)).

@@ -21,6 +21,22 @@ fn main() {
 2.5 1 0.5 -1
 ```
 
+## Constants
+
+`float.MAX`, `float.MIN` (the most negative finite value), `float.MIN_POSITIVE`, `float.EPSILON` (the gap between 1.0 and the next float), `float.INF`, `float.NEG_INF` and `float.NAN`.
+
+```pelago
+fn main() {
+    print(float.MAX, float.EPSILON)
+    print(float.INF > float.MAX, float.NAN == float.NAN)
+}
+```
+
+```text
+1.7976931348623157e+308 2.220446049250313e-16
+true false
+```
+
 ## Operators
 
 `+`, `-`, `*`, `/`, unary `-`, and the comparisons `==`, `!=`, `<`, `>`, `<=`, `>=` work on floats, and so do the `op=` forms. Operands must both be `float`: `1 + 0.5` is a type error. Unlike integers, **float arithmetic never stops the program**: overflow gives an infinity, `0.0 / 0.0` gives NaN, and `1.0 / 0.0` gives an infinity.
