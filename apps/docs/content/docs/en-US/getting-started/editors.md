@@ -7,7 +7,7 @@ Pelago has extensions for VS Code and Zed, and a Tree-sitter grammar for everyth
 
 ## The language server
 
-Both extensions start `pelago lsp` in the background. It provides errors as you type, hover information, go to definition, find references, completion and a document outline. For this to work, install the `pelago` tool first (see [Install](./install.md)) and confirm that `pelago` runs in a new terminal. On Windows, restart the editor after changing `PATH`.
+Both extensions start `pelago lsp` in the background. It provides errors as you type, hover information, go to definition, find references, completion, a document outline, inlay hints, refactors and more; the full list is in [Language server](../tools/language-server.md). For this to work, install the `pelago` tool first (see [Install](./install.md)) and confirm that `pelago` runs in a new terminal. On Windows, restart the editor after changing `PATH`.
 
 ## VS Code
 
@@ -21,9 +21,15 @@ If `pelago` is not on your `PATH`, set **Pelago: Server Path** in the settings t
 
 The extension also recognises `pelago.yaml` and Islet's `islet.yaml`, `monorepo.yaml` and `islet.lock`: each gets its own file icon and light YAML colouring that uses your theme's colours. Snippets include `fn`, `struct`, `enum`, `switch`, `for`, `while`, `guard`, `defer`, `impl`, `import` and `braid`.
 
+### Run, test and debug
+
+The extension adds a play button for the open file and the commands Pelago: Run File, Build Executable, Check File or Folder and Format Workspace, which run `pelago` as tasks whose errors link to the source. Tests appear in the Testing view and can be run or debugged from there or from the **Run test** lens above a `test` block ([Testing](../tools/test.md)). Pressing F5 starts the [debugger](../tools/debugger.md). Semantic highlighting is off by default; turn it on with **Pelago: Semantic Highlighting**.
+
 ## Zed
 
 The extension is not in the Zed registry yet (a search of the registry on 2026-11-25 found no Pelago entry). Clone [zed-pelago](https://github.com/pelagolang/zed-pelago), open the command palette, run `zed: install dev extension` and choose the folder. Zed compiles the grammar itself, so Rust must be installed through rustup.
+
+The extension adds run buttons next to `fn main` and next to each `test` block, and the tasks `pelago run`, `pelago test`, `pelago build`, `pelago check` and `pelago fmt`. Zed has no debugger for Pelago yet.
 
 ## Neovim, Helix and others
 
