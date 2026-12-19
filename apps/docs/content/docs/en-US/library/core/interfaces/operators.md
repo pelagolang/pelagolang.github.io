@@ -53,32 +53,37 @@ fn main() {
 
 ## Another right-hand type or result
 
-An `add`, `sub`, `mul`, `div` or `rem` impl may take a different type on the right and give a different type back. That is how `std.time` writes `d * 2` and `later - earlier`:
+`impl mul for v` is the same-type form: both sides and the result are `v`. Write type arguments to take another type on the right and to give another type back: `impl mul<int> for len` takes an `int`, and `impl sub<area, len> for area` takes an `area` and gives a `len`. The first argument is the right-hand type, the second the result (the type itself when left out). This is how `std.time` writes `d * 2`, `d * 1.5` and `later - earlier`.
 
 ```pelago
 struct len { n: int }
 struct area { n: int }
 
-impl mul for len {
+impl mul<int> for len {
     fn mul(self, k: int) -> len = len { n: self.n * k }
 }
-impl sub for area {
+impl mul<float> for len {
+    fn mul(self, k: float) -> len = len { n: (self.n to float * k).roundInt() }
+}
+impl sub<area, len> for area {
     fn sub(self, o: area) -> len = len { n: self.n - o.n }
 }
 
 fn main() {
     const a = len { n: 4 }
-    print((a * 3).n)
+    print((a * 3).n, (a * 1.5).n)
     print((area { n: 9 } - area { n: 2 }).n)
 }
 ```
 
 ```text
-12
+12 6
 7
 ```
 
-Two limits. A type has one impl of each operator interface, so `len * int` and `len * float` cannot both exist yet. And a type whose impl differs from `fn mul(self, other: Self) -> Self` does not satisfy a generic bound such as `T: mul`, which assumes `Self` on both sides.
+A type may have several impls of one operator; the checker picks by the type on the right, and says which types it takes when none fits. The same-type form can sit next to them. The method must match the written arguments, or the impl is an error.
+
+A generic bound such as `T: mul` means the same type on both sides, so only an impl without arguments satisfies it. A bound with arguments (`T: mul<int, T>`) is not supported yet.
 
 The wrapping operators `+% -% *%`, the bit operators and `**` have no interface: they work on integers only.
 

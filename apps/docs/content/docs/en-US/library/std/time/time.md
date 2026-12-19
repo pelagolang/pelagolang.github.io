@@ -33,6 +33,7 @@ A `duration` is whole nanoseconds in an `int` (about 292 years either way). Arit
 | `max(o)`, `min(o)`, `clamp(lo, hi)` | `duration` | |
 | `a + b`, `a - b`, `-a`, `a % b` | `duration` | Stops on overflow. |
 | `times(n)`, `divInt(n)`, `d * n`, `d / n` | `duration` | Scale by a whole number. `d * 2` is the same as `d.times(2)`. |
+| `d * f`, `d / f` | `duration` | Scale by a `float`, rounded to the nearest nanosecond: `d * 1.5`. |
 | `ratio(o)`, `remainder(o)` | `int`, `duration` | How many whole `o` fit, and what is left. |
 | `checkedAdd(o)`, `checkedSub(o)`, `checkedMul(n)` | `duration?` | `none` when the result does not fit. |
 | `saturatingAdd(o)`, `saturatingSub(o)`, `saturatingMul(n)` | `duration` | Held at `longest` or `shortest`. |
