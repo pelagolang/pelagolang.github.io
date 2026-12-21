@@ -154,6 +154,45 @@ fn main() {
 }
 ```
 
+## Generic types
+
+A generic struct or enum derives the same functions, with one extra argument per type parameter: the reader or writer of that parameter. `std.json` has the ones for the basic types: `json.readInt`, `readFloat`, `readText`, `readBool` and `json.writeInt`, `writeFloat`, `writeText`, `writeBool`. For your own type, pass a function of the same shape.
+
+```pelago
+import std.json
+
+@derive(fromJson, toJson)
+struct pair<T> { a: T, b: T }
+
+@derive(fromJson, toJson)
+struct page<T> {
+    title: string
+    items: [T]
+    best: pair<T>
+}
+
+fn main() {
+    switch pageDecode<int>("{\"title\": \"t\", \"items\": [3, 4], \"best\": {\"a\": 1, \"b\": 2}}", json.readInt) {
+        case ok(p):
+            print(p.items.len(), p.best.b)
+            print(pageEncode(p, json.writeInt))
+        case err(e): print("error #e")
+    }
+    switch pairDecode<string>("{\"a\": \"x\", \"b\": 2}", json.readText) {
+        case ok(_): print("unexpected")
+        case err(e): print("error #e")
+    }
+}
+```
+
+```text
+2 2
+{"title":"t","items":[3,4],"best":{"a":1,"b":2}}
+error 1:17: $.b: expected text, found an integer
+```
+
+A field may be `T`, `[T]`, `T?`, `map<K, T>`, or another generic type with `T` or a concrete type as its argument (`pair<T>`, `pair<int>`). Writing takes the writers in the same order: `pageEncode(p, json.writeInt)`. A type parameter cannot be a map key.
+
 ## Strict mode
 
 By default a decoder is forgiving, because documents grow: an unknown key is ignored, a repeated key keeps the first one, and the bytes are not checked.
@@ -246,4 +285,4 @@ error 1:25: $.scores: expected an object, found an array
 
 ## What is not there yet
 
-- Generic types.
+Nothing from the usual list: field renaming, case renaming, map keys, generic types and pretty printing are all in.
