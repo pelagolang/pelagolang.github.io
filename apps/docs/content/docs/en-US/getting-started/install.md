@@ -3,7 +3,7 @@ title: Install
 description: Install the pelago tool with a script, a package or from source.
 ---
 
-Pelago ships as a single command-line tool called `pelago`. The quickest route is the install script, which downloads a signed build for your system. There is no stable release yet, so the script installs the nightly channel until one exists. Everything about downloads, packages, channels and verifying signatures is under [Releases](../releases/index.md); see [Installing](../releases/installing.md) for all the options.
+Pelago ships as a single command-line tool called `pelago`. The quickest route is the install script, which downloads a signed build for your system. There is no stable release yet, so the script installs the nightly channel until one exists. Everything about downloads, packages, channels and verifying signatures is under [Releases](../releases/index.md); see [Installing](../releases/installing.mdx) for all the options.
 
 ## Quick install
 
