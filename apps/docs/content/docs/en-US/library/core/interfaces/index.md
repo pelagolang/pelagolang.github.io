@@ -30,7 +30,7 @@ An interface lists methods a type can provide. `core` declares the ones the lang
 A generic function can require an interface with a bound, and a list can hold values of different types through `any`:
 
 ```pelago
-fn biggest<T: order>(a: T, b: T) -> T = a > b ? a : b
+fn biggest<T: order>(a: T, b: T) -> T = a > b ? copy a : copy b
 
 fn show_all(xs: [any show]) {
     for x of xs {
