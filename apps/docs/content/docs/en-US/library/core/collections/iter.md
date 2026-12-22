@@ -103,6 +103,31 @@ none 0 true
 x+y+z
 ```
 
+## One loop, no temporary lists
+
+A `for` over a `map`/`filter` chain, and a chain ending in `sum`, `count`, `each`, `fold`, `any`, `all` or `toList`, is compiled to one loop. Each element goes through every step before the next one is read, so `any` and `all` stop calling the earlier steps once the answer is known.
+
+This matters only when two steps have side effects: their effects interleave.
+
+```pelago
+fn main() {
+    const xs = [1, 2]
+    xs.iter().map(x ~> {
+        print("map", x)
+        x * 10
+    }).each(x ~> print("each", x))
+}
+```
+
+```text
+map 1
+each 10
+map 2
+each 20
+```
+
+A list is still built for owned elements such as `string`, a `fold` to a value that is not a plain number or `bool`, a range with `step` or held in a variable, and a step given as anything but a closure or a name. The other consumers also work on a list.
+
 ## Ranges
 
 A range `a..b` or `a..=b` of integers is walked with `for` and can be turned into an iterator with `iter()`. `for i of 0..10 step 3` takes a step in the loop head. An open range with no start or end stops when walked (`an open range with no end cannot be iterated`). `x in a..b` tests membership.
