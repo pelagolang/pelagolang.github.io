@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "chacha",
-    "aead"
+    "aead",
+    "aes"
   ]
 }

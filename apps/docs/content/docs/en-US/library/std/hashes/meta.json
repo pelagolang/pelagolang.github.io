@@ -11,7 +11,9 @@
     "sm3",
     "fasthash",
     "legacy",
-    "checksum"
+    "checksum",
+    "streebog",
+    "whirlpool"
   ],
   "defaultOpen": true
 }
