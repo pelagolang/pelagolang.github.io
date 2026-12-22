@@ -70,4 +70,4 @@ Editors use `pelago lsp`, so an editor setup needs only `pelago` on `PATH`.
 
 ## Related
 
-[Command line](./cli.md), [Targets](./targets.md), [Installing](../releases/installing.md)
+[Command line](./cli.md), [Targets](./targets.md), [Installing](../releases/installing.mdx)

@@ -7,7 +7,7 @@ Pelago is released as the `pelago` tool: the compiler, formatter, language serve
 
 | Page | What it covers |
 | --- | --- |
-| [Installing](./installing.md) | The install scripts, the installers for each system, and the plain archives. |
+| [Installing](./installing.mdx) | The install scripts, the installers for each system, and the plain archives. |
 | [Channels](./channels.md) | Stable, beta, rc and nightly: what each one is and how often it changes. |
 | [Versioning](./versioning.md) | The version numbers, what `0.x` means, and what is promised at `1.0.0`. |
 | [Self update](./self-update.md) | `pelago self update`: update the tool you have installed. |
