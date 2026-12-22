@@ -1,6 +1,6 @@
 ---
 title: Sharing state
-description: "lock, rwLock, once, atomic, semaphore and barrier: safe shared values, with with-only access, sequentially consistent atomics, permits and barriers."
+description: "lock, rwLock, once, condvar, atomic, semaphore and barrier: safe shared values, with with-only access, sequentially consistent atomics, permits and barriers."
 ---
 
 Most programs need only tasks and channels. When tasks must share a value, library types make that safe, also when [`workers(n)`](./runtime.md#several-workers) runs the tasks on several threads at once. `copy handle` gives another handle to the same value, and each task takes its own.
@@ -41,6 +41,38 @@ fn main() {
 42
 42
 ```
+
+## condvar
+
+`condvar()` is a signal that tasks wait for. `waitUntil(lock, ready, f)` waits until `ready` accepts the value of the lock, then runs `f` with it. It looks again after each `notify()`.
+
+```pelago
+fn main() {
+    const items = lock<list<int>>([])
+    const added = condvar()
+    scope s {
+        const i = copy items
+        const a = copy added
+        s.spawn(() ~> print(a.waitUntil(i, q ~> q.len() > 0, q ~> copy q[0])))
+        items.with(q ~> { q.push!(7) })
+        added.notify()
+    }
+}
+```
+
+```text
+7
+```
+
+| Method | Meaning |
+| --- | --- |
+| `ticket()` | The count of signals so far. |
+| `wait(ticket)` | Returns once there was a signal after the ticket. |
+| `waitFor(ticket, d)` | The same for at most `d`; `false` when `d` passed first. |
+| `notify()` | Wakes every waiting task. |
+| `waitUntil(lock, ready, f)` | Waits for a condition on a locked value. |
+
+Take a ticket, look at the state, then wait: a signal sent in between is not lost. A wakeup does not promise anything, so look again. Use `lock.withWhen` when the condition is on one lock and needs no signal of its own.
 
 ## atomic
 
