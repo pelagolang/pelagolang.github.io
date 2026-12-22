@@ -4,6 +4,7 @@
     "index",
     "hashes",
     "crypto",
+    "public-key",
     "ciphers",
     "collections",
     "io",
