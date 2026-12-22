@@ -92,7 +92,6 @@ Printing gives the **shortest text that reads back as the same value**, so `0.1`
 ## Not finished
 
 - `pow` with a float exponent, `exp`, `log`, the trigonometric functions and a fused multiply-add.
-- Narrowing with `to` to a smaller float.
 - Speed: plain loops, correct first.
 
 ## Related

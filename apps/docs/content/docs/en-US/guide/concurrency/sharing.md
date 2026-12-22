@@ -3,7 +3,7 @@ title: Sharing state
 description: "lock, atomic, semaphore and barrier: safe shared values, with with-only access, sequentially consistent atomics, permits and barriers."
 ---
 
-Most programs need only tasks and channels. When tasks must share a value, library types make that safe. `copy handle` gives another handle to the same value, and each task takes its own.
+Most programs need only tasks and channels. When tasks must share a value, library types make that safe, also when [`workers(n)`](./runtime.md#several-workers) runs the tasks on several threads at once. `copy handle` gives another handle to the same value, and each task takes its own.
 
 ## lock
 
