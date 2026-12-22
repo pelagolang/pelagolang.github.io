@@ -18,7 +18,7 @@ If you are new to this reference, read [How to read this documentation](../index
 | Absence and failure | `T?` and `T ! E` | [Options and results](./options/index.md): [option](./options/option.md), [result](./options/result.md), [error types](./options/errors.md) |
 | Math | The `math` namespace | [Math](./math/index.md) |
 
-Not yet given their own pages (they exist in the source and are described inside the guide): braids (`core/braid.pel`), tasks and channels (`core/tasks.pel`), boxes, arenas and pools (`core/boxes.pel`, `core/arena.pel`, `core/pool.pel`), and the runtime support in `core/rt.pel`.
+Not yet given their own pages (they exist in the source and are described inside the guide): braids (`core/braid.pel`), tasks and channels (`core/tasks.pel`), boxes and pools (`core/boxes.pel`, `core/pool.pel`), and the runtime support in `core/rt.pel`.
 
 ## Interfaces
 
