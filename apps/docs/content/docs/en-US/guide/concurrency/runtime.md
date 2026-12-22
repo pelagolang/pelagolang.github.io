@@ -20,9 +20,24 @@ deadlock: waiting for a task to finish that nobody can provide
 
 Returning from `main` ends the program. A task that was started with a plain `spawn` and never joined is abandoned at that point: it does not keep running after `main`. Join what you need, or start it inside a `scope`, which always waits.
 
+## Several workers
+
+By default tasks run one at a time on one thread. `workers(n)` runs them on `n` operating system threads, `main`'s own and `n - 1` more, so CPU-bound tasks use several cores:
+
+```pelago
+fn main() {
+    const w = workers(4)   // the number of threads that run tasks
+    ...
+}
+```
+
+Call it first thing in `main`, before the first `spawn`. It gives back the number of threads that run tasks: 1 where threads do not exist (the interpreter, and macOS for now) or when tasks already exist, so the same program runs everywhere. With more than one worker, tasks and `main` really run at the same time. What they share must go through channels, `lock`, `atomic` or `shared`, as before: the rules that stop two tasks from changing one variable already hold. Tasks stay on their own stacks and move between workers only when they wait.
+
+Waiting costs a thread wake-up when the other side is on another worker, the same as with plain threads in other languages, so a program in which tasks pass many small messages back and forth is faster on one worker. Four CPU-bound tasks take about a third of the time on four cores.
+
 ## Not finished
 
-Tasks are scheduled one at a time today. The runtime can start operating system threads and wait on futexes on Linux (x86-64 and AArch64), but the scheduler does not yet spread tasks over several threads, so a program does not run faster by spawning more tasks, and the other systems are catching up.
+Workers share one queue of tasks (no per-worker queues or stealing yet), and threads are not available on macOS yet.
 
 ## Related
 
