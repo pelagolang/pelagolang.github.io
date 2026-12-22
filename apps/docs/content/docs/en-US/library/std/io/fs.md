@@ -15,6 +15,7 @@ Paths are UTF-8 text, passed to the operating system unchanged. No function stop
 | `fs.readBytes(path)` | `[byte] ! io_error` | The whole file as raw bytes. |
 | `fs.writeText(path, text)` | `void ! io_error` | Create or replace the file. |
 | `fs.appendText(path, text)` | `void ! io_error` | Add to the end, creating the file if needed. |
+| `fs.copyFile(from, to)` | `int ! io_error` | Copy the content, creating or replacing `to`, and give the byte count. Permissions are not copied; copying a file onto itself is an `invalid` error. |
 | `fs.open(path)` | `io.file ! io_error` | Open an existing file for reading. |
 | `fs.create(path)` | `io.file ! io_error` | Create or replace a file for writing. |
 | `fs.append(path)` | `io.file ! io_error` | Open for writing at the end. |

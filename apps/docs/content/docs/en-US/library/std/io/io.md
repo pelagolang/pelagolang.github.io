@@ -102,6 +102,16 @@ one two
 three
 ```
 
+## How output reaches the screen or a pipe
+
+- `print` and `io.stdout()` share one buffer. On a terminal each print is written at once; into a file or a pipe the bytes are gathered and written in large pieces, and at exit.
+- Nothing translates line endings: `\n` is written as `\n` on every system. `io.lineEnding` is `\r\n` on Windows and `\n` elsewhere, for files that should follow the local habit.
+- On Linux and macOS, writing into a pipe whose reader has gone (`program | head -1`) ends the program quietly, as other command line tools do.
+
+## Windows console
+
+Text typed into a console reaches the program as UTF-8, whatever the console's code page; Ctrl+Z at the start of a line ends the input. For output, the console's code page is UTF-8 while a program runs, and the old one is put back at exit (a program that is killed leaves it as UTF-8). Input from a file or a pipe is read as it is.
+
 ## Building an error
 
 `io.failure(code, verb, name)` and `io.failureOs(code, verb, name)` make the `io_error` for a negative code from the operating system layer, for library code that wraps a system call. `verb` and `name` say what was being done to what (`"opening"`, `"a.txt"`). Programs rarely need them: they receive the finished error. The kinds and their error numbers are in [Error types](../../core/options/errors.md#io_error-and-io_kind).
