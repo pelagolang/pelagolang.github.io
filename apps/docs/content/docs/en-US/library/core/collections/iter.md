@@ -80,7 +80,27 @@ fn main() {
 2
 ```
 
-Some uses run the generator to its end first and collect the values in a list: calling a consumer such as `toList()` or `sum()`, a builder such as `[x of g()]`, storing the result, a generator that walks itself (the inner walk), and a method that an `obj` picks at run time. An endless generator such as `naturals()` therefore belongs directly in a `for`, with only `map` and `filter` in between.
+The chain endings `sum`, `count`, `each`, `fold`, `any`, `all` and `toList` walk the generator the same way, and `take(n)` leaves it after `n` values. An endless generator can therefore end in `any`, or in any of the others after `take`.
+
+```pelago
+fn naturals() -> iter<int> {
+    var n = 0
+    loop {
+        yield n
+        n += 1
+    }
+}
+
+fn main() {
+    print(naturals().take(4).sum(), naturals().any(x ~> x > 3))
+}
+```
+
+```text
+6 true
+```
+
+Other uses run the generator to its end first and collect the values in a list: other consumers, a builder such as `[x of g()]`, storing the result, a generator that walks itself (the inner walk), and a method that an `obj` picks at run time. An endless generator does not finish there.
 
 A generator cannot use `?` or `become`; to report failures, yield `result` values. For a value you can keep and step by hand with `next()`, use a [coroutine](../../../guide/concurrency/coroutines.md).
 
