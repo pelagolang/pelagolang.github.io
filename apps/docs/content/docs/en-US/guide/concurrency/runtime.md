@@ -24,11 +24,15 @@ Returning from `main` ends the program. A task that was started with a plain `sp
 
 By default tasks run one at a time on one thread. `workers(n)` runs them on `n` operating system threads, `main`'s own and `n - 1` more, so CPU-bound tasks use several cores:
 
-```pelago frag
+```pelago
 fn main() {
     const w = workers(4)   /// the number of threads that run tasks
-    print("#w threads run tasks")
+    print(w >= 1)
 }
+```
+
+```text
+true
 ```
 
 Call it first thing in `main`, before the first `spawn`. It gives back the number of threads that run tasks: 1 where threads do not exist (the interpreter, and macOS for now) or when tasks already exist, so the same program runs everywhere. With more than one worker, tasks and `main` really run at the same time. What they share must go through channels, `lock`, `atomic` or `shared`, as before: the rules that stop two tasks from changing one variable already hold. Tasks stay on their own stacks and move between workers only when they wait.

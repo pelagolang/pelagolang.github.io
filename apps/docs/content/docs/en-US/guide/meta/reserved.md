@@ -1,17 +1,15 @@
 ---
 title: Reserved words
-description: "unsafe, ext and macro: what they parse as today and what they do not do yet."
+description: "unsafe, ext and macro: what each one does today."
 ---
-
-These words are reserved so that programs written today keep working when the features arrive.
 
 ## unsafe
 
-`unsafe { ... }` is a block, and a function can be declared `unsafe fn`. Both parse and run, but the compiler does not yet check anything differently inside them, and calling an `unsafe fn` outside an `unsafe` block is allowed. Do not rely on it as a safety boundary yet.
+`unsafe { ... }` is a block, and a function can be declared `unsafe fn`. Calling an `unsafe fn` is only allowed inside an `unsafe` block or from another `unsafe fn`; anywhere else the checker reports an error. Calls to [foreign functions](../../reference/declarations/foreign-functions.md) follow the same rule.
 
 ## ext
 
-`ext fn name(...) -> type` is the planned way to declare a function implemented outside Pelago, for example in a C library. It is parsed, but there is no way to call foreign code yet.
+`ext "C" fn name(...) -> type` declares a function implemented outside Pelago, for example in a C library. See [Foreign functions](../../reference/declarations/foreign-functions.md).
 
 ## macro
 
