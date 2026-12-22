@@ -35,4 +35,4 @@ Some honest limits: the programs are small, so a few percent either way is noise
 
 ## Where the language is heading
 
-The compiler is written in Rust today. The goal is to rewrite it in Pelago itself. Running tasks on real parallel threads and `async` suspension are still to come. The [FAQ](./faq.md) lists the current limits plainly.
+The compiler is written in Rust today. The goal is to rewrite it in Pelago itself. Tasks can run on several threads ([`workers(n)`](./guide/concurrency/runtime.md)); `async` suspension is still to come. The [FAQ](./faq.md) lists the current limits plainly.
