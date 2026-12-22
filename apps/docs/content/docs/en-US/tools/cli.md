@@ -34,6 +34,7 @@ A `path` is a `.pel` file or a folder. With a folder, all the files in it are co
 | `--stats` | Print IR statistics; with `--interp`, also the number of steps taken. |
 | `--leak-check` | Report allocations that are still live at the end. |
 | `--timings` | Print the time each compiler phase took. |
+| `--lib-path=<dir>` | Also look for the libraries of [foreign functions](../reference/declarations/foreign-functions.md) here. |
 
 `run` ends with the exit status of your program. A compile error ends it with status 1.
 
@@ -48,6 +49,7 @@ A `path` is a `.pel` file or a folder. With a folder, all the files in it are co
 | `--leak-check` | Build with allocation counting; the program exits with status 3 and reports `leaked N allocation(s)` if memory remains. |
 | `--heap=pelago`, `--heap=asm` | Which memory allocator the program gets. Windows and macOS programs get the one written in Pelago by default, Linux programs the assembly one. **`--heap=pelago` is experimental on Linux.** |
 | `--stats`, `--timings` | Compiler diagnostics. |
+| `--lib-path=<dir>` | Also look for foreign libraries here; see [finding your own libraries](../reference/declarations/foreign-functions.md#finding-your-own-libraries). |
 
 See [Targets](./targets.md).
 

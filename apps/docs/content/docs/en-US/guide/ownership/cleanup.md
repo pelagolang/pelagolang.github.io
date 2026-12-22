@@ -100,6 +100,49 @@ drop 8
 drop 2
 ```
 
+## Copies
+
+A value with a `deinit` has one owner: `const b = a` moves it, and `a` cannot be used afterwards. A type whose copies should share something, such as a handle that counts its users, says so with `impl clone`. Then `clone` runs wherever the value is copied, both values stay usable, and each runs `deinit` once.
+
+```pelago
+var open_handles: int = 0
+
+struct handle {
+    n: int
+    deinit { open_handles -= 1 }
+}
+
+impl clone for handle {
+    fn clone(self) -> handle {
+        open_handles += 1
+        handle { n: self.n }
+    }
+}
+
+fn open(n: int) -> handle {
+    open_handles += 1
+    handle { n: n }
+}
+
+fn run() {
+    const a = open(1)
+    const b = a
+    print("#(a.n) #(b.n) #open_handles")
+}
+
+fn main() {
+    run()
+    print(open_handles)
+}
+```
+
+```text
+1 1 2
+0
+```
+
+The library's `shared`, `lock`, `sender`, `semaphore`, `atomic` and `barrier` work this way. `sink a` and a `!!` call still give the value away. A one-owner value still goes into a `sink` parameter without writing `sink`.
+
 ## defer and early exit
 
 Release also happens on every early exit (`return`, `?`, `break`, `continue`), so no `finally` is needed. For cleanup that belongs next to the code it follows, use [`defer`](../control-flow/defer.md).
@@ -120,7 +163,7 @@ leaked 2 allocation(s)
 ## Edge cases
 
 - A field cannot be moved out of a struct (`a.n cannot be taken out of a`), with or without a `deinit`; use `copy a.n`.
-- A `copy` of a value with `deinit` has two owners and runs it twice.
+- `copy a` on a value with `deinit` and no `impl clone` copies its fields, so `deinit` runs for the original and for the copy.
 
 ## Related
 
