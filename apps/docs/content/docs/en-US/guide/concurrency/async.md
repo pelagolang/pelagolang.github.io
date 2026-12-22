@@ -42,8 +42,8 @@ fn main() {
     const (tx, rx) = chan<int>()
     const c = consumer(sink rx)
     const p = producer(sink tx)
-    blockOn(p)
-    print(blockOn(c))
+    blockOn(sink p)
+    print(blockOn(sink c))
 }
 ```
 
