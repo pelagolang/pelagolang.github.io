@@ -190,7 +190,24 @@ fn main() {
 9
 ```
 
+## Converting down
+
+`to` only converts when nothing can be lost. Every other conversion is a method. `toIntChecked()`, `toUint64Checked()`, `toInt128Checked()` and so on answer `none` when the value does not fit; `wrapToInt()`, `wrapToUint64()` and so on keep the low bits. A type has the pair for each target that `to` cannot reach. A `float` goes to a wide integer with `toInt128Checked()`, `toUint128Checked()`, `toInt256Checked()`, `toUint256Checked()` or `toUint64Checked()`, which drop the fraction and answer `none` for NaN, infinities and what does not fit.
+
+```pelago
+fn main() {
+    const max: uint128 = 340282366920938463463374607431768211455
+    print(max.toUint64Checked(), max.wrapToUint64())
+    print(1e30.toInt128Checked(), (0.0 - 1.0).toUint128Checked())
+}
+```
+
+```text
+none 18446744073709551615
+some(1000000000000000019884624838656) none
+```
+
 ## What is not there yet
 
 - **Speed.** Correctness came first. Division is a shift-and-subtract loop, multiplication and shifts are calls, and printing is slow for large values. These are on the optimisation list and will get faster without changing results.
-- **Floats.** `float` printing stops at the 64-bit range. The wider and narrower floats are on [their own page](./wide-floats.md).
+- **Floats.** The wider and narrower floats are on [their own page](./wide-floats.md).

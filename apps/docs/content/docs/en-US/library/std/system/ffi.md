@@ -37,6 +37,8 @@ The names read like the C header and stay right on every target.
 | --- | --- | --- |
 | `ffi.read<T>(p, offset)` | `T` | `unsafe fn`. The value of type `T` at `p` plus `offset` bytes. |
 | `ffi.write<T>(p, offset, value)` | `void` | `unsafe fn`. Stores the value there. |
+| `ffi.sizeOf<T>()` | `int` | The size of a `T` in bytes; for a [`@c struct`](../../../reference/declarations/foreign-functions.md), what C's `sizeof` says. |
+| `ffi.alignOf<T>()` | `int` | The alignment of a `T` in bytes. |
 
 ## The error number
 

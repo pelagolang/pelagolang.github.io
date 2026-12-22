@@ -183,9 +183,25 @@ The narrower types check their own range: `const a: int8 = 100` plus another `10
 
 `==`, `!=`, `<` and the rest compare numerically. An integer is `eq`, `order`, `hash` and `show`, so it works as a map key, a set member, a sort key and in a `#( )` string.
 
+## Other bases and Euclidean division
+
+`n.toRadix(base)` writes a number in any base from 2 to 36. `a.divEuclid(d)` and `a.remEuclid(d)` are the quotient and remainder where the remainder is never negative.
+
+```pelago
+fn main() {
+    print(255.toRadix(16), (0 - 10).toRadix(2))
+    print((0 - 7).divEuclid(2), (0 - 7).remEuclid(2), (0 - 7) / 2)
+}
+```
+
+```text
+ff -1010
+-4 1 -3
+```
+
 ## Not finished
 
-- `toString` with a radix, and `divEuclid`-style helpers. The constants `MIN`, `MAX` and `BITS` exist for the machine integers but not yet for `int128` and the wider types.
+- The constants `MIN`, `MAX` and `BITS` exist for the machine integers but not yet for `int128` and the wider types.
 
 ## Related
 

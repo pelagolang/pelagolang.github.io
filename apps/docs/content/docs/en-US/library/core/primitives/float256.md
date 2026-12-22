@@ -89,10 +89,13 @@ Printing gives the **shortest text that reads back as the same value**, so `0.1`
 
 `float256` is `eq`, `order` and `show`. Because of NaN, sorting a list containing NaN is not meaningful.
 
+## Narrowing
+
+`toFloat128()`, `toFloat32()` and `toFloat16()` round to a smaller float. `to` does not, because it never loses information.
+
 ## Not finished
 
 - `pow` with a float exponent, `exp`, `log`, the trigonometric functions and a fused multiply-add.
-- Narrowing with `to` to a smaller float.
 - Speed: plain loops, correct first.
 
 ## Related
