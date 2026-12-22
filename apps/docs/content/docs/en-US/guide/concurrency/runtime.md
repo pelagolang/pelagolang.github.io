@@ -65,7 +65,7 @@ Waking a sleeping thread costs time, so workers help with tasks that compute mor
 | Program | 1 worker | Several workers | Rust with threads |
 | --- | --- | --- | --- |
 | Four CPU-bound tasks (recursive Fibonacci) | 0.68 s | 0.21 s (4) | 0.28 s |
-| 200 000 messages there and back over channels | 0.03 s | 0.06 s (2) | 0.96 s |
+| 200 000 messages there and back over channels | 0.03 s | 0.07 s (2) | 0.96 s |
 
 So use `workers(n)` for tasks that compute. Tasks that mostly pass small messages do as well or better on one worker, which is why it is the default.
 
@@ -82,7 +82,8 @@ Pelago does not use `libc` for any of this: it asks each system for threads dire
 
 ## Not finished
 
-- One lock guards the scheduler, so tasks that pass very many small messages between several workers wait for each other on it.
+- With several workers each channel has its own lock, so tasks on different channels do not wait for each other. Parking and waking tasks, and `lock`, `rwLock` and the other ways to wait, still share one scheduler lock.
+- Tasks that keep waiting for each other on several workers pay for both locks. In channel-heavy programs on one worker, a slowdown of 5 to 15% from the channel lock work has not been explained yet.
 
 ## Related
 
