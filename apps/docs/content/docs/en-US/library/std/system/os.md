@@ -88,7 +88,7 @@ true
 
 Call it after a burst, not in a loop: reusing a trimmed span costs page faults again, which is why nothing trims by itself. Nothing the program can see changes except how much memory the system counts for it. Only whole spans or regions come back, so blocks that share one with a live block stay. `os.trimStack()` does the same for the stack below the function that calls it; it returns the bytes of address space it advised, most of which were never touched.
 
-`os.trimMemory()` works on Linux (x86-64 and AArch64), Windows and macOS. `os.trimStack()` works on Linux only, and only for the program's own stack, not a task's. `--heap=pelago` on Linux, which is experimental, trims like Windows and macOS do.
+`os.trimMemory()` works on Linux (x86-64 and AArch64), Windows and macOS. `os.trimStack()` works on the same platforms, for the program's own stack only, not that of a task or thread. In the interpreter both return 0. `--heap=pelago` on Linux, which is experimental, trims like Windows and macOS do.
 
 ## Not available yet
 
