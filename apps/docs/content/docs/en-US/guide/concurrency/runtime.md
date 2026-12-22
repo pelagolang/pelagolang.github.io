@@ -27,7 +27,7 @@ By default tasks run one at a time on one thread. `workers(n)` runs them on `n` 
 ```pelago frag
 fn main() {
     const w = workers(4)   /// the number of threads that run tasks
-    ...
+    println("#w threads run tasks")
 }
 ```
 
