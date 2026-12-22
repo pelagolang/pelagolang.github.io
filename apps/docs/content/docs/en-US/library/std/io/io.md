@@ -110,7 +110,7 @@ three
 
 ## Windows console
 
-While a program runs, the console's output code page is UTF-8, so non-ASCII text shows as written; the old code page is put back at exit (a program that is killed leaves it as UTF-8). Typed input is a limit for now: non-ASCII characters typed into a console reach the program in the console's own code page, so `readLine` reports `invalidUtf8`. Input from a file or a pipe is read as it is.
+Text typed into a console reaches the program as UTF-8, whatever the console's code page; Ctrl+Z at the start of a line ends the input. For output, the console's code page is UTF-8 while a program runs, and the old one is put back at exit (a program that is killed leaves it as UTF-8). Input from a file or a pipe is read as it is.
 
 ## Building an error
 
