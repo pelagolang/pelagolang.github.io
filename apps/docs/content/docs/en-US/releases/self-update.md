@@ -7,7 +7,7 @@ description: Update an installed pelago with pelago self update.
 pelago self update [--channel stable|beta|rc|nightly] [--version X.Y.Z] [--check] [--allow-unsigned]
 ```
 
-`pelago self update` finds the newest build of a channel for your system and replaces the running `pelago` with it. It works on a copy put in place by the [install scripts](./installing.md) or unpacked from an archive. A copy installed by a system package should be updated with the package instead.
+`pelago self update` finds the newest build of a channel for your system and replaces the running `pelago` with it. It works on a copy put in place by the [install scripts](./installing.mdx) or unpacked from an archive. A copy installed by a system package should be updated with the package instead.
 
 | Option | Effect |
 | --- | --- |
