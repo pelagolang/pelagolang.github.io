@@ -21,6 +21,7 @@ fn sum(xs: [int]) -> int { 0 }
 | `@checkfree` | `fn` | The build fails if an index test is left in the optimised function. | [checkfree](./checkfree.md) |
 | `@inline_always` | `fn` | The function is copied into every call; the build fails if a call is left. | [inline_always](./inline-always.md) |
 | `@meta_limit(n)` | `const` | Raise the step budget of the compile-time call that initialises it. | [meta_limit](./meta-limit.md) |
+| `@c` | `struct` | Lay the struct out as C does, so it can cross a foreign call. | [Foreign functions](../../reference/declarations/foreign-functions.md) |
 | `@link("name")`, `@symbol("name")` | `ext "C" fn` | Name the library and the exported symbol of a foreign function. | [Foreign functions](../../reference/declarations/foreign-functions.md) |
 | `@leaf` | `fn` | The build fails unless the optimised function makes no calls and keeps no stack slot. | [leaf](./leaf.md) |
 
