@@ -24,6 +24,86 @@ fn main() {
 
 An `iter` is a single pass. A walk consumes it; call `iter()` on the source again to start over.
 
+## Generators
+
+A function that says `yield` and returns `iter<T>` is a generator. Each `yield` gives the next value, and `return` or the end of the body ends the sequence.
+
+```pelago
+fn naturals() -> iter<int> {
+    var n = 0
+    loop {
+        yield n
+        n += 1
+    }
+}
+
+fn main() {
+    for x of naturals().map(n ~> n * n) {
+        if x > 9 { break }
+        print(x)
+    }
+}
+```
+
+```text
+0
+1
+4
+9
+```
+
+A `for` over the call runs the generator's body where the loop stands: at each `yield` the loop body runs. Nothing is allocated, and there is no second stack. `break`, `return` and `?` in the loop body leave the generator like any other scope, so its values are dropped and its `defer`s run.
+
+A method can be a generator too. One named `iter` makes its type work in `for x of value`.
+
+```pelago
+struct tree {
+    value: int,
+    kids: list<tree>,
+
+    fn iter(self) -> iter<int> {
+        yield self.value
+        for kid of self.kids {
+            for x of kid.iter() { yield x }
+        }
+    }
+}
+
+fn main() {
+    const t = tree { value: 1, kids: [tree { value: 2, kids: [] }] }
+    for x of t { print(x) }
+}
+```
+
+```text
+1
+2
+```
+
+The chain endings `sum`, `count`, `each`, `fold`, `any`, `all` and `toList` walk the generator the same way, and `take(n)` leaves it after `n` values. An endless generator can therefore end in `any`, or in any of the others after `take`.
+
+```pelago
+fn naturals() -> iter<int> {
+    var n = 0
+    loop {
+        yield n
+        n += 1
+    }
+}
+
+fn main() {
+    print(naturals().take(4).sum(), naturals().any(x ~> x > 3))
+}
+```
+
+```text
+6 true
+```
+
+Other uses run the generator to its end first and collect the values in a list: other consumers, a builder such as `[x of g()]`, storing the result, a generator that walks itself (the inner walk), and a method that an `obj` picks at run time. An endless generator does not finish there.
+
+A generator cannot use `?` or `become`; to report failures, yield `result` values. For a value you can keep and step by hand with `next()`, use a [coroutine](../../../guide/concurrency/coroutines.md).
+
 ## Adapters
 
 Each returns a new `iter`.
@@ -102,6 +182,31 @@ some(1) some(9) {1, 2, 3}
 none 0 true
 x+y+z
 ```
+
+## One loop, no temporary lists
+
+A `for` over a `map`/`filter` chain, and a chain ending in `sum`, `count`, `each`, `fold`, `any`, `all` or `toList`, is compiled to one loop. Each element goes through every step before the next one is read, so `any` and `all` stop calling the earlier steps once the answer is known.
+
+This matters only when two steps have side effects: their effects interleave.
+
+```pelago
+fn main() {
+    const xs = [1, 2]
+    xs.iter().map(x ~> {
+        print("map", x)
+        x * 10
+    }).each(x ~> print("each", x))
+}
+```
+
+```text
+map 1
+each 10
+map 2
+each 20
+```
+
+A list is still built for owned elements such as `string`, a `fold` to a value that is not a plain number or `bool`, a range with `step` or held in a variable, and a step given as anything but a closure or a name. The other consumers also work on a list.
 
 ## Ranges
 

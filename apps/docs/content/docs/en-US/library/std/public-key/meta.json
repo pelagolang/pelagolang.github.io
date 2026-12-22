@@ -1,0 +1,10 @@
+{
+  "title": "Public-key cryptography",
+  "pages": [
+    "index",
+    "x25519",
+    "ed25519",
+    "field25519"
+  ],
+  "defaultOpen": false
+}
