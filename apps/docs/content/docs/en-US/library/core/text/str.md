@@ -104,7 +104,7 @@ true true true
 
 | Method | Result | Behaviour |
 | --- | --- | --- |
-| `toUpper()`, `toLower()` | `string` | ASCII letters only. |
+| `toUpper()`, `toLower()` | `string` | Every character mapped like [`char.toUpper`](../primitives/char.md#methods), in any script. |
 | `replace(from, to)` | `string` | Every non-overlapping occurrence, left to right. An empty `from` changes nothing. |
 | `repeat(n)` | `string` | The text `n` times. `n` of 0 or less gives the empty string. |
 | `padLeft(width, c)`, `padRight(width, c)` | `string` | Fill with the character `c` up to `width` **characters**; text that is already long enough is unchanged. |
@@ -119,7 +119,7 @@ fn main() {
 
 ```text
 [x] [x ] [  x]
-ba abc é abc
+ba abc É abc
 true ababab 007 7-- long
 ```
 
