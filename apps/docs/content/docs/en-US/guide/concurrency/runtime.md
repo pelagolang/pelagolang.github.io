@@ -24,9 +24,9 @@ Returning from `main` ends the program. A task that was started with a plain `sp
 
 By default tasks run one at a time on one thread. `workers(n)` runs them on `n` operating system threads, `main`'s own and `n - 1` more, so CPU-bound tasks use several cores:
 
-```pelago
+```pelago frag
 fn main() {
-    const w = workers(4)   // the number of threads that run tasks
+    const w = workers(4)   /// the number of threads that run tasks
     ...
 }
 ```
