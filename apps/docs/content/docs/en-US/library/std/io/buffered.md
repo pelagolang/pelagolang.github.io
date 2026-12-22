@@ -7,7 +7,7 @@ description: "buf_reader and buf_writer: lines and small reads and writes withou
 import std.io
 ```
 
-Both wrap another reader or writer and take it over (`sink`).
+These wrap another reader or writer and take it over (`sink`).
 
 ## buf_reader
 
@@ -55,3 +55,26 @@ line 0
 line 1
 line 2
 ```
+
+## line_writer
+
+`io.lineWriter(sink inner)` is a `buf_writer` that also passes the bytes on each time a line ends, for output a person or another program follows as it comes. It is a `writer`, and `flush` pushes out an unfinished line.
+
+```pelago
+import std.fs
+import std.io
+
+fn main() -> void ! io_error {
+    var log = io.lineWriter(fs.create("log-demo.txt")?)
+    io.writeText(log!, "started\nwork")?
+    print(fs.readText("log-demo.txt")?)
+    log.flush!()?
+    fs.removeFile("log-demo.txt")?
+}
+```
+
+```text
+started
+
+```
+

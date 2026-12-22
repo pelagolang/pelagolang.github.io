@@ -34,6 +34,7 @@ import std.io
 | `io.empty()` | A reader with nothing in it. |
 | `io.discard()` | A writer that takes everything and keeps nothing. |
 | `io.repeat(b)` | A reader that never ends and always gives the byte `b`. |
+| `io.take(reader, n)` | The first `n` bytes of another reader, then the end. It takes the reader over. |
 
 ```pelago
 import std.io
