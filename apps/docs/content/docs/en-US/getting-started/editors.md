@@ -27,9 +27,9 @@ The extension adds a play button for the open file and the commands Pelago: Run 
 
 ## Zed
 
-The extension is not in the Zed registry yet (a search of the registry on 2026-11-25 found no Pelago entry). Clone [zed-pelago](https://github.com/pelagolang/zed-pelago), open the command palette, run `zed: install dev extension` and choose the folder. Zed compiles the grammar itself, so Rust must be installed through rustup.
+The extension is not in the Zed registry yet (a search of the registry on 2026-12-22 found no Pelago entry). Clone [zed-pelago](https://github.com/pelagolang/zed-pelago), open the command palette, run `zed: install dev extension` and choose the folder. Zed compiles the grammar itself, so Rust must be installed through rustup.
 
-The extension adds run buttons next to `fn main` and next to each `test` block, and the tasks `pelago run`, `pelago test`, `pelago build`, `pelago check` and `pelago fmt`. Zed has no debugger for Pelago yet.
+The extension adds run buttons next to `fn main` and next to each `test` block, and the tasks `pelago run`, `pelago test`, `pelago build`, `pelago check` and `pelago fmt`. Zed can debug too: set a breakpoint and pick the debug entry from the run button ([Debugger](../tools/debugger.md)).
 
 ## Neovim, Helix and others
 
