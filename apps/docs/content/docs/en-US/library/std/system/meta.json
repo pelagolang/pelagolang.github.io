@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "os",
+    "os-raw",
     "env",
     "ffi"
   ],

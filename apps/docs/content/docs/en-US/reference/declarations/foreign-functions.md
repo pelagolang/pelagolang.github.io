@@ -28,8 +28,21 @@ Plain `ext fn` (no string) is something else: a function the compiler itself pro
 ## Libraries and names
 
 - `@link("m")` names the library. A bare name becomes the system's file name: `libm.so.6` on Linux for `m`, `lib<name>.so` for others, `lib<name>.dylib` on macOS, `<name>.dll` on Windows. A name with a `.` or `/` is used as written. With no `@link` the function comes from the system's C library.
+- A library of your own (`@link("foo")`) is found in the directories given with `--lib-path=<dir>`, and beside the built program. See [finding your own libraries](#finding-your-own-libraries).
 - `@symbol("name")` is the name the library exports, when it is not the Pelago name.
 - A function that needs different libraries on different systems is declared inside `meta if target.os == ...`, with its own `@link` in each branch.
+
+## Finding your own libraries
+
+```text
+pelago run --lib-path=vendor main.pel
+pelago build --lib-path=vendor -o app main.pel
+```
+
+`--lib-path=<dir>` adds a directory to search, and may be given more than once. A built program that names a library which is not the system's also looks in its own directory, so you can ship the two together.
+
+- On Linux and macOS the directories are written into the program, before the system's own places.
+- On Windows a program keeps no search path. `run` adds the directories for the program it starts; a built program looks beside itself and on `PATH`.
 
 ## Types
 
