@@ -35,13 +35,39 @@ fn main() {
 true
 ```
 
-Call it first thing in `main`, before the first `spawn`. It gives back the number of threads that run tasks: 1 where threads do not exist (the interpreter, and macOS for now) or when tasks already exist, so the same program runs everywhere. With more than one worker, tasks and `main` really run at the same time. What they share must go through channels, `lock`, `atomic` or `shared`, as before: the rules that stop two tasks from changing one variable already hold. Tasks stay on their own stacks and move between workers only when they wait.
+Call it in `main` before the first `spawn`. It gives back the number of threads that run tasks, at most 62. The answer is 1 when threads do not exist (the interpreter), when tasks or workers already exist, or when the system refuses to start a thread, so the same program runs everywhere.
 
-Waiting costs a thread wake-up when the other side is on another worker, the same as with plain threads in other languages, so a program in which tasks pass many small messages back and forth is faster on one worker. Four CPU-bound tasks take about a third of the time on four cores.
+With more than one worker, tasks and `main` really run at the same time. What they share must go through channels, `lock`, `atomic` or `shared`, as before: the rules that stop two tasks from changing one variable already hold. A task moves to another worker only when it waits. A program still ends when `main` returns, and a deadlock is still reported.
+
+## When more workers help
+
+Waiting costs a thread wake-up when the other side is on another worker, as with plain threads in other languages. Measured on a 4-core x86-64 Linux machine:
+
+| Program | 1 worker | Several workers | Rust with threads |
+| --- | --- | --- | --- |
+| Four CPU-bound tasks (recursive Fibonacci) | 0.68 s | 0.21 s (4) | 0.28 s |
+| 200 000 messages there and back over channels | 0.02 s | 0.95 s (2) | 0.96 s |
+
+So use `workers(n)` for tasks that compute, and keep one worker for tasks that mostly pass small messages. This is why one worker is the default.
+
+## Where threads work
+
+| System | Threads | Notes |
+| --- | --- | --- |
+| Linux, x86-64 and AArch64 | yes | Each thread keeps its own cache of freed memory, so allocating does not queue on one lock. |
+| Windows, x86-64 and ARM64 | yes | Memory allocation and printing share one lock. |
+| macOS 13 or later, Apple silicon | yes | Memory allocation and printing share one lock. |
+| Interpreter (`--interp`) | no | Tasks take turns on one thread. |
+
+Pelago does not use `libc` for any of this: it asks each system for threads directly.
+
+The heap written in Pelago (`--heap=pelago`) is safe with threads, with one lock around it, so allocation-heavy threaded programs are much slower with it than with the default heap.
 
 ## Not finished
 
-Workers share one queue of tasks (no per-worker queues or stealing yet), and threads are not available on macOS yet.
+- Workers share one queue of tasks: there are no per-worker queues or work stealing yet, and one lock guards the scheduler.
+- There is no parallel loop yet; start tasks in a `scope`.
+- Only Linux has the per-thread memory cache.
 
 ## Related
 
