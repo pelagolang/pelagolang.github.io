@@ -25,6 +25,8 @@ Plain `ext fn` (no string) is something else: a function the compiler itself pro
 
 **Status:** calls build and run natively on Linux, Windows and macOS (x86-64 and AArch64 where the system has them). The interpreter (`--interp`) cannot call foreign code and says so. Callbacks (passing a Pelago function to C) are not built yet.
 
+On Linux, a program that calls C runs its tasks on one thread for now: `workers(n)` gives 1.
+
 ## Libraries and names
 
 - `@link("m")` names the library. A bare name becomes the system's file name: `libm.so.6` on Linux for `m`, `lib<name>.so` for others, `lib<name>.dylib` on macOS, `<name>.dll` on Windows. A name with a `.` or `/` is used as written. With no `@link` the function comes from the system's C library.
