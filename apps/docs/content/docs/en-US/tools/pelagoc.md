@@ -50,7 +50,7 @@ pelagoc --check src
 pelagoc --target=windows hello.pel
 ```
 
-`pelagoc` accepts one input. An option it does not know is ignored without a message, so check the spelling: `--no-opts` builds an optimised executable.
+`pelagoc` accepts one input. An option it does not know is an error, with the nearest name suggested: `--no-opts` answers ``did you mean `--no-opt`?``.
 
 ## Errors and exit status
 
