@@ -1,6 +1,6 @@
 ---
 title: Sharing state
-description: "lock, atomic, semaphore and barrier: safe shared values, with with-only access, sequentially consistent atomics, permits and barriers."
+description: "lock, rwLock, once, atomic, semaphore and barrier: safe shared values, with with-only access, sequentially consistent atomics, permits and barriers."
 ---
 
 Most programs need only tasks and channels. When tasks must share a value, library types make that safe, also when [`workers(n)`](./runtime.md#several-workers) runs the tasks on several threads at once. `copy handle` gives another handle to the same value, and each task takes its own.
@@ -8,6 +8,39 @@ Most programs need only tasks and channels. When tasks must share a value, libra
 ## lock
 
 `lock(value)` holds a value that one task changes at a time. The only way in is `with`, which gives a closure a temporary `inout` and releases the lock when the closure returns, so a lock cannot be forgotten. `withWhen(ready, f)` waits until `ready(value)` is true first.
+
+## rwLock
+
+`rwLock(value)` lets many tasks read at once and one at a time change. `read(f)` gives the closure the value alongside other readers. `write(f)` gives it a temporary `inout` with nobody else inside. A waiting writer goes before new readers.
+
+```pelago
+fn main() {
+    const scores = rwLock([1, 2])
+    scores.write(v ~> { v.push!(3) })
+    print(scores.read(v ~> v.len()))
+}
+```
+
+```text
+3
+```
+
+## once
+
+`once<T>()` holds a value that is made the first time it is asked for, and only then. `get(make)` calls `make` if nobody has yet, and gives the value. Other tasks that ask meanwhile wait for it.
+
+```pelago
+fn main() {
+    const config = once<int>()
+    print(config.get(() ~> 40 + 2))
+    print(config.get(() ~> 7))
+}
+```
+
+```text
+42
+42
+```
 
 ## atomic
 
@@ -68,7 +101,7 @@ fn main() {
 
 `semaphore(n)` limits how many tasks do something at once: `acquire` waits for a permit and `release` returns one. `barrier(n)` holds tasks until all `n` have called `wait()`.
 
-A task waiting on a lock, semaphore or barrier is parked, not polling.
+A task waiting on a lock, `once`, semaphore or barrier is parked, not polling.
 
 ## Edge cases
 
