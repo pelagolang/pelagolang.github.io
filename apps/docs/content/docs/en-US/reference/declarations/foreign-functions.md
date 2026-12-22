@@ -23,7 +23,7 @@ fn cosine(x: float64) -> float64 = unsafe { cos(x) }
 
 Plain `ext fn` (no string) is something else: a function the compiler itself provides. Only the library uses it.
 
-**Status:** calls build and run natively on Linux, Windows and macOS (x86-64 and AArch64 where the system has them). The interpreter (`--interp`) cannot call foreign code and says so. Callbacks (passing a Pelago function to C) are not built yet.
+**Status:** calls build and run natively on Linux, Windows and macOS (x86-64 and AArch64 where the system has them). The interpreter (`--interp`) cannot call foreign code and says so.
 
 ## Libraries and names
 
@@ -64,6 +64,37 @@ fn main() {
 ```
 
 `std.ffi` has `sizeOf<T>()` and `alignOf<T>()`, and `read<T>` reads a whole struct that C keeps behind a pointer. A C variadic function takes no struct by value. C unions and packed structs are not supported.
+
+## Callbacks
+
+A foreign parameter may have a function type. The argument for it is the name of a top-level function, and C calls that function:
+
+```text
+import std.ffi
+
+ext "C" fn qsort(base: ptr, n: int, size: int, compare: fn(ptr, ptr) -> int32)
+
+fn ascending(a: ptr, b: ptr) -> int32 {
+    const x = unsafe { ffi.read<int32>(a, 0) }
+    const y = unsafe { ffi.read<int32>(b, 0) }
+    if x < y { -1 } else if x > y { 1 } else { 0 }
+}
+
+fn main() {
+    const xs = rtAlloc(16)
+    var i = 0
+    for v in [3, 1, 4, 2] {
+        unsafe { ffi.write<int32>(xs, i * 4, v to int32) }
+        i += 1
+    }
+    unsafe { qsort(xs, 4, 4, ascending) }
+    print(unsafe { ffi.read<int32>(xs, 0) })   /// 1
+}
+```
+
+- The function type takes at most four numbers, `bool`s, `char`s or `ptr`s by value and gives one of these or nothing.
+- The argument is a plain function: not a closure, a method, a generic or an `async fn`. To carry data into a callback, pass it through the `ptr` argument that C libraries provide for this.
+- A callback runs on the thread that made the foreign call. A thread that C creates itself must not call into Pelago yet.
 
 ## Out-parameters with `inout`
 
