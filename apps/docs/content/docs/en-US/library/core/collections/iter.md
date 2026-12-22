@@ -24,6 +24,66 @@ fn main() {
 
 An `iter` is a single pass. A walk consumes it; call `iter()` on the source again to start over.
 
+## Generators
+
+A function that says `yield` and returns `iter<T>` is a generator. Each `yield` gives the next value, and `return` or the end of the body ends the sequence.
+
+```pelago
+fn naturals() -> iter<int> {
+    var n = 0
+    loop {
+        yield n
+        n += 1
+    }
+}
+
+fn main() {
+    for x of naturals().map(n ~> n * n) {
+        if x > 9 { break }
+        print(x)
+    }
+}
+```
+
+```text
+0
+1
+4
+9
+```
+
+A `for` over the call runs the generator's body where the loop stands: at each `yield` the loop body runs. Nothing is allocated, and there is no second stack. `break`, `return` and `?` in the loop body leave the generator like any other scope, so its values are dropped and its `defer`s run.
+
+A method can be a generator too. One named `iter` makes its type work in `for x of value`.
+
+```pelago
+struct tree {
+    value: int,
+    kids: list<tree>,
+
+    fn iter(self) -> iter<int> {
+        yield self.value
+        for kid of self.kids {
+            for x of kid.iter() { yield x }
+        }
+    }
+}
+
+fn main() {
+    const t = tree { value: 1, kids: [tree { value: 2, kids: [] }] }
+    for x of t { print(x) }
+}
+```
+
+```text
+1
+2
+```
+
+Some uses run the generator to its end first and collect the values in a list: calling a consumer such as `toList()` or `sum()`, a builder such as `[x of g()]`, storing the result, a generator that walks itself (the inner walk), and a method that an `obj` picks at run time. An endless generator such as `naturals()` therefore belongs directly in a `for`, with only `map` and `filter` in between.
+
+A generator cannot use `?` or `become`; to report failures, yield `result` values. For a value you can keep and step by hand with `next()`, use a [coroutine](../../../guide/concurrency/coroutines.md).
+
 ## Adapters
 
 Each returns a new `iter`.
