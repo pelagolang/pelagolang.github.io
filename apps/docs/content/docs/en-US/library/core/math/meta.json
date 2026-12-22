@@ -1,4 +1,4 @@
 {
   "title": "math",
-  "pages": ["index", "constants", "minmax", "rounding", "roots", "checks", "numbertheory"]
+  "pages": ["index", "constants", "minmax", "rounding", "roots", "exp-trig", "checks", "numbertheory"]
 }
