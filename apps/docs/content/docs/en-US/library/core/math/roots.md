@@ -1,6 +1,6 @@
 ---
 title: Roots and powers
-description: "sqrt, pow, powInt, hypot, fma and isqrt: exactness, which exponents are supported, and what stops the program."
+description: "sqrt, pow, powInt, hypot, fma and isqrt: exactness, special cases, and what stops the program."
 ---
 
 ## sqrt
@@ -19,32 +19,19 @@ fn main() {
 
 ## pow
 
-`pow(x, e)` raises a float to a power. **The exponent must be a whole number** (positive, zero or negative); a fraction stops the program:
+`pow(x, e)` raises a float to any float power, with the usual IEEE 754 special cases. A negative number to a fraction is NaN.
 
 ```pelago
 fn main() {
-    print(math.pow(2.0, 10.0), math.pow(2.0, -1.0), math.pow(0.0, 0.0), math.pow(-2.0, 3.0))
-    print(math.pow(2.0, 1024.0), math.pow(0.5, 2000.0))
+    print(math.pow(2.0, 10.0), math.pow(2.0, -1.0), math.pow(2.0, 0.5), math.pow(-2.0, 3.0))
+    print(math.pow(2.0, 1024.0), math.pow(0.5, 2000.0), math.pow(-8.0, 0.5), math.pow(0.0, 0.0))
 }
 ```
 
 ```text
-1024 0.5 1 -8
-inf 0
+1024 0.5 1.4142135623730951 -8
+inf 0 nan 1
 ```
-
-```pelago exit
-fn main() {
-    print(math.pow(2.0, 0.5))
-}
-```
-
-```text
-pow: only whole exponents are supported
-core.numbers:267: stopped: panic
-```
-
-It multiplies repeatedly, so a very large exponent takes time and the result can accumulate rounding. For a square root use `sqrt`. There is no general real-exponent power yet.
 
 ## powInt
 
