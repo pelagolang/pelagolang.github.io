@@ -36,6 +36,7 @@ pelagoc [options] <file or directory>
 | `--target=linux`, `--target=windows` | Operating system of the executable. |
 | `--arch=x86_64`, `--arch=aarch64` | Processor of the executable. |
 | `--leak-check` | Build with allocation counting. |
+| `--lib-path=<dir>` | Also look for the libraries of foreign functions here. |
 | `--symbols` | Keep symbol names in the executable. |
 | `--timings` | Print the time each compiler phase took. |
 | `--version [--verbose]` | Print the version. |
