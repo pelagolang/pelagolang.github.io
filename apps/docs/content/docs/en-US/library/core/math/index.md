@@ -25,6 +25,7 @@ fn main() {
 | Comparing | `min`, `max`, `clamp`, `abs`, `signum` | [min, max, clamp, abs and signum](./minmax.md) |
 | Rounding | `floor`, `ceil`, `round`, `trunc`, `fract` | [Rounding](./rounding.md) |
 | Roots and powers | `sqrt`, `pow`, `powInt`, `hypot`, `fma`, `isqrt` | [Roots and powers](./roots.md) |
+| Exponentials and trigonometry | `exp`, `ln`, `log`, `log2`, `log10`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `atan2` | [Exponentials and trigonometry](./exp-trig.md) |
 | Float checks | `isNan`, `isFinite`, `isInfinite` | [Float checks](./checks.md) |
 | Number theory | `gcd`, `lcm` | [gcd and lcm](./numbertheory.md) |
 
@@ -37,7 +38,7 @@ fn main() {
 
 ## Not available yet
 
-There are no `sin`, `cos`, `tan`, `exp`, `ln` or `log` in `core`, and `pow` takes whole exponents only (see [Roots and powers](./roots.md)). Integers beyond the machine's size are in [`std.big`](../../std/math/big.md).
+Integers beyond the machine's size are in [`std.big`](../../std/math/big.md).
 
 ## Related
 

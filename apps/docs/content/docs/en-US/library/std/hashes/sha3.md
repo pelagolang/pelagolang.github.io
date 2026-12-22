@@ -77,6 +77,48 @@ fn main() {
 
 Both match the NIST sample values.
 
-## What is not there yet
+## TupleHash and ParallelHash
 
-TupleHash, ParallelHash and KangarooTwelve.
+Also from NIST SP 800-185. Both take `strength` 128 or 256, an output `size` in bytes and a customisation string.
+
+- `sha3.tupleHash(strength, size, parts, custom)` hashes a list of byte strings so that the borders between them count: `["ab", "c"]` and `["a", "bc"]` differ.
+- `sha3.parallelHash(strength, size, data, blockSize, custom)` hashes the data in blocks and then hashes the block digests. The block size is part of the result. The blocks are computed one after another for now.
+- `tupleHashXof` and `parallelHashXof` give a longer output that starts with the shorter one.
+
+```pelago
+import std.hash
+import std.sha3
+
+fn main() {
+    const ab = "ab".bytes().toList()
+    const c = "c".bytes().toList()
+    const a = "a".bytes().toList()
+    const bc = "bc".bytes().toList()
+    print(hash.hex(sha3.tupleHash(128, 16, [ab, c], [])))
+    print(hash.hex(sha3.tupleHash(128, 16, [a, bc], [])))
+    print(hash.hex(sha3.parallelHash(128, 16, "abcdefgh".bytes().toList(), 4, [])))
+}
+```
+
+```text
+a635f0f1eee6aabd4f001c1895dcb195
+69eb32f82ce6f610e0961db55e727916
+e5bf334688f6fd9cf24dbae29df8acb2
+```
+
+## KangarooTwelve
+
+`sha3.kangarooTwelve(data, custom, size)` is KT128 from RFC 9861: 128-bit security, any output length, and about half the work of SHAKE128 because it uses 12 Keccak rounds instead of 24. Data over 8192 bytes is hashed as a tree of chunks.
+
+```pelago
+import std.hash
+import std.sha3
+
+fn main() {
+    print(hash.hex(sha3.kangarooTwelve([], [], 32)))
+}
+```
+
+```text
+1ac2d450fc3b4205d19da7bfca1b37513c0803577ac7167f06fe2ce1f0ef39e5
+```
