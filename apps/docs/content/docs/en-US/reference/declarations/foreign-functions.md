@@ -23,6 +23,8 @@ fn cosine(x: float64) -> float64 = unsafe { cos(x) }
 
 Plain `ext fn` (no string) is something else: a function the compiler itself provides. Only the library uses it.
 
+To go the other way, and call Pelago from C or Python, see [Exported functions](./exported-functions.md).
+
 **Status:** calls build and run natively on Linux, Windows and macOS (x86-64 and AArch64 where the system has them). The interpreter (`--interp`) cannot call foreign code and says so.
 
 ## Libraries and names
