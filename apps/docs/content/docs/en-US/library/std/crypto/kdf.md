@@ -9,7 +9,7 @@ import std.kdf
 
 Both functions run over HMAC with any [`hasher`](../hashes/hash.md).
 
-**HKDF** (RFC 5869) turns one secret that is already random, such as a key-exchange result, into any number of keys, one per `info` value. **PBKDF2** (RFC 8018) turns a password into a key by repeating the HMAC `iterations` times. PBKDF2 is old and cheap to attack on GPUs, so Argon2 is planned for new password storage; use PBKDF2 where a standard asks for it.
+**HKDF** (RFC 5869) turns one secret that is already random, such as a key-exchange result, into any number of keys, one per `info` value. **PBKDF2** (RFC 8018) turns a password into a key by repeating the HMAC `iterations` times. PBKDF2 is old and cheap to attack on GPUs, so use Argon2id from [std.password](./password.md) for new password storage; use PBKDF2 where a standard asks for it.
 
 | Function | Result | Notes |
 | --- | --- | --- |
@@ -42,6 +42,6 @@ fn main() {
 
 One iteration is only for the example. For real password storage pick an iteration count from current guidance (hundreds of thousands for SHA-256) and store the salt with the result.
 
-## What is not there yet
+## Password hashing
 
 Argon2, scrypt and bcrypt are in [std.password](./password.md) and [std.bcrypt](./bcrypt.md).
