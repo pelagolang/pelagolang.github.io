@@ -41,7 +41,7 @@ A `path` is a `.pel` file or a folder. With a folder, all the files in it are co
 | `-o <file>` | Output file name. |
 | `--no-opt` | Do not optimise. |
 | `--target=linux`, `--target=windows` | Operating system of the executable. |
-| `--arch=aarch64` | Build for 64-bit ARM (Linux and Windows). The default is x86-64. |
+| `--arch=aarch64` | Build for 64-bit ARM (Linux, Windows and, with `--target=macos`, macOS). The default is x86-64. |
 | `--leak-check` | Build with allocation counting; the program exits with status 3 and reports `leaked N allocation(s)` if memory remains. |
 | `--stats`, `--timings` | Compiler diagnostics. |
 
