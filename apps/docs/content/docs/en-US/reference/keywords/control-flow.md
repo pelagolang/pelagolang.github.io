@@ -23,7 +23,7 @@ description: "if, switch, guard, for, while, loop, defer, become, is, to, step a
 | `of` | hard | Values: `for x of items`. | [for](../../guide/control-flow/for.md) |
 | `step` | soft | The increment after a range: `0..10 step 2`. | [Ranges](../../guide/control-flow/ranges.md) |
 | `while` | hard | Loops while a condition holds. | [while](../../guide/control-flow/while.md) |
-| `do` | hard | `do { ... } while cond` is parsed but not lowered yet. | [while](../../guide/control-flow/while.md) |
+| `do` | hard | `do { ... } while cond`: run the body once, then again while `cond` holds. | [while](../../guide/control-flow/while.md) |
 | `loop` | hard | Loops until a `break`. | [loop](../../guide/control-flow/loop.md) |
 | `break`, `continue` | hard | Leave the loop, or go to the next turn. | [break and continue](../../guide/control-flow/break-continue.md) |
 

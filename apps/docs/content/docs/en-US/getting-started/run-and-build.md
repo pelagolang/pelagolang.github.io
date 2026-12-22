@@ -40,7 +40,7 @@ Options you will use most:
 | `-o <file>` | Name of the executable. |
 | `--no-opt` | Skip optimisation. Faster to build, slower to run. |
 | `--target=linux` or `--target=windows` | Build for another operating system. |
-| `--arch=aarch64` | Build for AArch64 instead of x86-64 (Linux and Windows). |
+| `--arch=aarch64` | Build for AArch64 instead of x86-64 (Linux, Windows and macOS). |
 | `--leak-check` | Report memory that was never released when the program ends. |
 | `--timings` | Print how long each compiler phase took. |
 
