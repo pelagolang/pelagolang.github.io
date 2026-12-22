@@ -11,11 +11,14 @@
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, relative } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "content", "docs", "en-US");
-const pelago = process.env.PELAGO || "pelago";
+// Samples run inside the scratch folder, so the files they write do not land in the repository.
+// A relative $PELAGO is therefore resolved against the folder the script was started from.
+const given = process.env.PELAGO || "pelago";
+const pelago = /[\\/]/.test(given) ? resolve(given) : given;
 const tmp = mkdtempSync(join(tmpdir(), "pelago-docs-"));
 
 function* files(dir) {
@@ -65,7 +68,7 @@ for (const file of files(root)) {
       if (r.status !== 0) fail(file, b.line, `fragment does not check:\n${r.stdout}${r.stderr}`);
     } else {
       if (!/fn main/.test(b.code)) return fail(file, b.line, "complete program needs `fn main` (use `pelago frag` for fragments)");
-      const r = spawnSync(pelago, ["run", src], { encoding: "utf8" });
+      const r = spawnSync(pelago, ["run", src], { encoding: "utf8", cwd: tmp });
       if (r.status !== 0 && kind !== "exit" && !(next && /^stopped:/.test(next.code))) return fail(file, b.line, `does not run:\n${r.stdout}${r.stderr}`);
       if (next && r.stdout.trim() !== next.code.trim() && !(r.stdout + r.stderr).includes(next.code.trim()))
         fail(file, b.line, `output differs.\nexpected:\n${next.code.trim()}\nactual:\n${(r.stdout + r.stderr).trim()}`);
