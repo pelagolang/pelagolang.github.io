@@ -50,7 +50,7 @@ bddd813c634239723171ef3fee98579b94964e3bb1cb3e427262c8c068d52319
 f71324f0d1339cc29166e351477087fdabee524aea02eb2ff2b79f52eeaea4e4
 ```
 
-Only `+%`, `^` and rotations touch the data, so the time does not depend on what is hashed. Checked against Python's `hashlib.blake2b` and `blake2s`, including keys, salts and personalisation. Argon2, which is built on BLAKE2b, is planned.
+Only `+%`, `^` and rotations touch the data, so the time does not depend on what is hashed. Checked against Python's `hashlib.blake2b` and `blake2s`, including keys, salts and personalisation. [Argon2](../crypto/password.md) is built on BLAKE2b.
 
 ## Edge cases
 

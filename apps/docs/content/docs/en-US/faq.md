@@ -29,11 +29,11 @@ Pelago comments are `///` for a line and `///* ... *///` for a block, and `//~` 
 
 ## Which systems can I build for?
 
-Linux and Windows, on x86-64 and AArch64, from any of those systems. See [Targets](./tools/targets.md).
+Linux and Windows on x86-64 and AArch64, and macOS on AArch64, from any of those systems. See [Targets](./tools/targets.md).
 
 ## Is there an installer or a package manager?
 
-Not yet. You build the `pelago` tool from source, as described in [Install](./getting-started/install.md). The compiler is the only tool you need.
+Yes. An install script downloads a signed build, and there are system packages too; see [Install](./getting-started/install.md). [Islet](./tools/islet.md) is the package manager. There is no stable release and no public package registry yet.
 
 ## Is the compiler written in Pelago?
 
