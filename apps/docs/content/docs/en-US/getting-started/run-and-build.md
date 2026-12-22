@@ -43,6 +43,7 @@ Options you will use most:
 | `--arch=aarch64` | Build for AArch64 instead of x86-64 (Linux, Windows and macOS). |
 | `--leak-check` | Report memory that was never released when the program ends. |
 | `--timings` | Print how long each compiler phase took. |
+| `--cache` | Reuse the optimiser's work on functions that did not change since the last build. The executable is the same. |
 
 Executables are standalone: there is no linker step and no C library to install on the target machine.
 
