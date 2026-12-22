@@ -3,7 +3,7 @@ title: Releases
 description: How Pelago is versioned and released, and where to get a build.
 ---
 
-Pelago is released as the `pelago` tool: the compiler, formatter, language server and updater are all in the one executable. A second small executable, `pelagoc`, is the compiler on its own (check, print the IR, write an executable) for build systems and editors that only need that. Both are static binaries and ship together in every archive, package and installer, so there is nothing else to install.
+Pelago is released as the `pelago` tool: the compiler, formatter, language server and updater are all in the one executable. A second small executable, `pelagoc`, is the compiler on its own ([pelago and pelagoc](../tools/pelagoc.md): check, print the IR, write an executable) for build systems and editors that only need that. Both are static binaries and ship together in every archive, package and installer, so there is nothing else to install.
 
 | Page | What it covers |
 | --- | --- |

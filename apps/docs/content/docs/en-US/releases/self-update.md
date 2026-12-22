@@ -37,6 +37,8 @@ On Linux and macOS the new executable is written next to the old one and moved o
 
 The update uses the `curl` and `tar` programs that come with Windows 10 and later, macOS and Linux. There is no background checking: `pelago` never contacts the network unless you ask it to.
 
+If `pelagoc` is in the same folder as `pelago`, the update replaces it too. It does not add it where it was not installed.
+
 ## Output
 
 ```text
