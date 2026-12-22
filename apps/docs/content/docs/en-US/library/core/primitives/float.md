@@ -73,7 +73,8 @@ true 0.3
 | `floor()` | `float` | The largest whole number not above `self`. Exact for every float; NaN and infinities stay as they are. |
 | `ceil()` | `float` | The smallest whole number not below `self`. |
 | `round()` | `float` | The nearest whole number; a half goes away from zero (`2.5` to `3`, `-2.5` to `-3`). |
-| `pow(e)` | `float` | `self` to a **whole-number** exponent. Any other exponent stops the program with `pow: only whole exponents are supported`. A negative exponent gives `1 / self.pow(-e)`. |
+| `pow(e)` | `float` | `self` to any float power, with the IEEE 754 special cases; see [Roots and powers](../math/roots.md#pow). |
+| `exp()`, `ln()`, `sin()` and the rest | `float` | See [Exponentials and trigonometry](../math/exp-trig.md). |
 | `fma(b, c)` | `float` | `self * b + c` rounded once, not twice. The same result on every target and in the interpreter. Plain `a * b + c` is never fused. |
 | `truncInt()` | `int` | Toward zero. Stops the program when the value is NaN or does not fit an `int`. |
 | `floorInt()`, `ceilInt()`, `roundInt()` | `int` | The same, after `floor`, `ceil` or `round`. |
@@ -154,7 +155,7 @@ inf -inf nan
 
 ## Not finished
 
-- No `sin`, `cos`, `exp`, `ln` and the like yet in `core`; see [Math](../math/index.md) for what exists.
+- No hyperbolic functions yet (`sinh`, `cosh`, `tanh`). For what exists see [Math](../math/index.md).
 
 ## Related
 

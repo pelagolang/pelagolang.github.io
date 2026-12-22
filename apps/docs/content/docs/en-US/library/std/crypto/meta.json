@@ -6,7 +6,8 @@
     "poly1305",
     "kdf",
     "password",
-    "bcrypt"
+    "bcrypt",
+    "secret"
   ],
   "defaultOpen": false
 }

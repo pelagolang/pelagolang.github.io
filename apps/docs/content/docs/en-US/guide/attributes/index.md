@@ -50,7 +50,7 @@ fn main() {}
 ```
 
 ```text
-main:1:9: error: `nothing` cannot be derived; the derivable words are clone, eq, hash, order, show, fromJson, toJson
+main:1:9: error: `nothing` cannot be derived; the derivable words are clone, debug, eq, hash, order, show, fromJson, toJson
 ```
 
 ## The promises are checked on the optimised code

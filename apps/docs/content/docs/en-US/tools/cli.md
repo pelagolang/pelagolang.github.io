@@ -34,6 +34,8 @@ A `path` is a `.pel` file or a folder. With a folder, all the files in it are co
 | `--stats` | Print IR statistics; with `--interp`, also the number of steps taken. |
 | `--leak-check` | Report allocations that are still live at the end. |
 | `--timings` | Print the time each compiler phase took. |
+| `--cache` | Keep the executable and run it again while nothing changed. After a change, reuse the optimiser's work on unchanged functions. |
+| `--lib-path=<dir>` | Also look for the libraries of [foreign functions](../reference/declarations/foreign-functions.md) here. |
 
 `run` ends with the exit status of your program. A compile error ends it with status 1.
 
@@ -46,7 +48,10 @@ A `path` is a `.pel` file or a folder. With a folder, all the files in it are co
 | `--target=linux`, `--target=windows` | Operating system of the executable. |
 | `--arch=aarch64` | Build for 64-bit ARM (Linux, Windows and, with `--target=macos`, macOS). The default is x86-64. |
 | `--leak-check` | Build with allocation counting; the program exits with status 3 and reports `leaked N allocation(s)` if memory remains. |
+| `--heap=pelago`, `--heap=asm` | Which memory allocator the program gets. Windows and macOS programs get the one written in Pelago by default, Linux programs the assembly one. **`--heap=pelago` is experimental on Linux.** |
 | `--stats`, `--timings` | Compiler diagnostics. |
+| `--cache` | Reuse the optimiser's work on functions that did not change since the last build. The executable is the same. |
+| `--lib-path=<dir>` | Also look for foreign libraries here; see [finding your own libraries](../reference/declarations/foreign-functions.md#finding-your-own-libraries). |
 
 See [Targets](./targets.md).
 
