@@ -119,6 +119,8 @@ fn main() {
 
 The note line (`note: meta: building`) is printed by the compiler before the program runs.
 
+- Compile-time code may read files but not change them: writing, removing, renaming or linking a file stops the build with `compile-time code may not change files`. Building a program you did not write does not alter your disk this way.
+
 - Compile-time code is limited to ten million steps. A loop that does not end stops the build with `compile-time code ran too long (more than 10000000 steps)`. [`@meta_limit(n)`](../attributes/meta-limit.md) on the `const` changes the budget.
 
 - The arguments of a `meta` call must be literals or other compile-time values. A local `const` is allowed: its value is worked out again inside the compile-time code. A `var`, a parameter or a value that only exists at run time is not, and the compiler reports `compile-time code stopped: not lowered yet`.

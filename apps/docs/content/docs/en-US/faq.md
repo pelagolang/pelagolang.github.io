@@ -27,6 +27,10 @@ Because silently wrapping around is rarely what you meant. When you do want wrap
 
 Pelago comments are `///` for a line and `///* ... *///` for a block, and `//~` for documentation. The error message tells you which one to use. See [Comments and style](./guide/comments.md).
 
+## Can tasks use several cores?
+
+Yes. Call `workers(n)` at the start of `main` and tasks run on `n` threads, on Linux, Windows and macOS 13 or later. The default is one thread. See [The runtime](./guide/concurrency/runtime.md#several-workers).
+
 ## Which systems can I build for?
 
 Linux and Windows on x86-64 and AArch64, and macOS on AArch64, from any of those systems. See [Targets](./tools/targets.md).

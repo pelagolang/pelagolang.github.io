@@ -68,7 +68,7 @@ fn main() {
 ```
 
 ```text
-core.numbers:144: stopped: arithmetic overflow
+core.numbers:147: stopped: arithmetic overflow
 ```
 
 ## Edge cases
