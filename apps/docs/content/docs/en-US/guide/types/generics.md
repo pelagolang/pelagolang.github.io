@@ -14,7 +14,7 @@ struct stack<T> {
 }
 
 fn largest<T: order>(a: T, b: T) -> T {
-    a > b ? a : b
+    a > b ? copy a : copy b
 }
 
 fn main() {
@@ -43,6 +43,23 @@ fn main() {
 
 ```text
 main:4:18: error: this has type `{float}`, but `{integer}` is expected
+```
+
+## Copying a `T`
+
+Generic code does not know what `T` will be, so it treats it as a value with one owner. Taking a `T` from somewhere that keeps it, such as a list element or a parameter you only read, needs `copy`. No bound is needed: each instance copies the way its type does, bytes for a number, a new buffer for a `string`, `clone` for a type that has one.
+
+```pelago
+fn first<T>(xs: [T]) -> T = copy xs[0]
+
+fn main() {
+    const names = ["ada", "linus"]
+    print(first(names), first([4, 5]), names)
+}
+```
+
+```text
+ada 4 ["ada", "linus"]
 ```
 
 ## Generic types
@@ -85,7 +102,7 @@ true false
 A `where` after the signature moves the bounds out of the angle brackets, which reads better when there are many:
 
 ```pelago
-fn pick<T, U>(a: T, b: U) -> T where T: order = a
+fn pick<T, U>(a: T, b: U) -> T where T: order = copy a
 
 fn main() {
     print(pick(1, "x"))
