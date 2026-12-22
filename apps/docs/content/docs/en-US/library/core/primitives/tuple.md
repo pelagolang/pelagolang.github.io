@@ -125,7 +125,6 @@ A tuple of values that own memory, such as strings or lists, moves as one. Movin
 ## Not finished
 
 - A tuple type has no methods of its own. Compare, copy, print and take apart are all it offers.
-- Printing a nested one-element tuple writes the inner value without the trailing comma.
 
 ## Related
 

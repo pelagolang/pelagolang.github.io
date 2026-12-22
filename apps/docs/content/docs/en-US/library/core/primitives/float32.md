@@ -32,7 +32,20 @@ fn main() {
 
 ## Methods
 
-`float32` has no methods of its own yet: no `sqrt`, `floor`, `abs` or `min`. Convert to [`float`](./float.md) with `x to float` for those; the conversion is exact. Going back, `float` to `float32`, is not allowed with `to` because it loses precision.
+`abs()`, `min(o)`, `max(o)`, `sqrt()`, `floor()`, `ceil()`, `round()` and `trunc()`, with the same meaning as on [`float`](./float.md). `sqrt` is correctly rounded.
+
+`to` never loses information, so it does not go from `float` to `float32`. Use `x.toFloat32()`, which rounds to the nearest and gives infinity for a value too large.
+
+```pelago
+fn main() {
+    const x = 2.0.toFloat32()
+    print(x.sqrt(), 1e40.toFloat32(), 0.1.toFloat32())
+}
+```
+
+```text
+1.4142135 inf 0.1
+```
 
 ## Text form
 
@@ -45,12 +58,6 @@ A `float32` prints as the shortest text that reads back as the same `float32` va
 ## Equality and ordering
 
 `float32` is `eq`, `order` and `show`. Because of NaN, sorting a list containing NaN is not meaningful.
-
-## Not finished
-
-- The method set: `sqrt`, `floor` and the rest.
-- Narrowing with `to` to a smaller float.
-
 
 ## Related
 

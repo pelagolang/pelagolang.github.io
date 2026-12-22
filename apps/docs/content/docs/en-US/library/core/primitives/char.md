@@ -36,14 +36,14 @@ a 97 9 é 233
 | Method | Result | Behaviour |
 | --- | --- | --- |
 | `isDigit()` | `bool` | `'0'` to `'9'` only. |
-| `isUpper()` | `bool` | `'A'` to `'Z'` only. |
-| `isLower()` | `bool` | `'a'` to `'z'` only. |
-| `isAlpha()` | `bool` | `isUpper() \|\| isLower()`. |
-| `isSpace()` | `bool` | Space, tab, line feed and carriage return. |
-| `toUpper()` | `char` | The capital for `'a'` to `'z'`; every other character is returned unchanged. |
-| `toLower()` | `char` | The small letter for `'A'` to `'Z'`; every other character is returned unchanged. |
+| `isUpper()` | `bool` | An uppercase character in any script (Unicode `Uppercase`). |
+| `isLower()` | `bool` | A lowercase character in any script (Unicode `Lowercase`). |
+| `isAlpha()` | `bool` | A letter in any script (Unicode general category L). |
+| `isSpace()` | `bool` | Unicode `White_Space`: space, tab, line breaks, vertical tab, form feed, `U+00A0`, `U+3000` and the rest. |
+| `toUpper()` | `char` | The uppercase form when it is a single character, otherwise the character itself (`'ß'` stays `'ß'`). |
+| `toLower()` | `char` | The lowercase form when it is a single character, otherwise the character itself. |
 
-**All of these look at ASCII only.** `'é'.isAlpha()` is `false`, `'é'.isLower()` is `false` and `'é'.toUpper()` is `'é'`. Vertical tab, form feed and the Unicode spaces (such as `U+00A0`) are not `isSpace()`. Full Unicode classification and case mapping are not part of `core` yet.
+`isDigit` stays `'0'` to `'9'`, so it is safe for reading numbers. The case methods use the simple one-to-one mappings and do not depend on a locale.
 
 ```pelago
 fn main() {
@@ -58,7 +58,7 @@ fn main() {
 ```text
 true true true true
 Q q 7
-false é false
+true É true
 ```
 
 ## Comparison
@@ -81,10 +81,6 @@ Arithmetic on characters goes through `int`: `(c to int) + 1` is the code point 
 - `'\0'` is a legal `char`. It has code point 0 and is not a terminator.
 - `'\u{d800}'` (a surrogate) and anything above `'\u{10ffff}'` are not valid scalar values.
 - `s.charCount()` counts characters, `s.len()` counts bytes. For `"é"` they are 1 and 2.
-
-## Not finished
-
-- Unicode-aware `isAlpha`, `isUpper`, `isLower`, `isSpace` and case mapping.
 
 ## Related
 

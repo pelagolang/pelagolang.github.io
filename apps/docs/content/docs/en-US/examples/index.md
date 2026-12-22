@@ -175,6 +175,8 @@ empty
 
 ## Sum in parallel
 
+Two tasks share the work. To run them on two cores at once, call [`workers(2)`](../guide/concurrency/runtime.md#several-workers) first.
+
 ```pelago
 fn sum(xs: [int]) -> int {
     var t = 0

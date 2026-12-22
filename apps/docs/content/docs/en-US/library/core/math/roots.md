@@ -65,7 +65,7 @@ fn main() {
 ```
 
 ```text
-core.numbers:155: stopped: arithmetic overflow
+core.numbers:160: stopped: arithmetic overflow
 ```
 
 ## hypot
