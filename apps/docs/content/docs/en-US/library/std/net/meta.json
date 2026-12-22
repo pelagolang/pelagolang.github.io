@@ -2,10 +2,7 @@
   "title": "Networking",
   "pages": [
     "index",
-    "ip",
-    "tcp",
-    "udp",
-    "dns"
+    "ip"
   ],
   "defaultOpen": false
 }
