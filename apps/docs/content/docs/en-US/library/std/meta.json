@@ -5,6 +5,7 @@
     "hashes",
     "crypto",
     "ciphers",
+    "collections",
     "io",
     "time",
     "random",
