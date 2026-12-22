@@ -37,7 +37,7 @@ A literal with the wrong number of items is a compile error: `this array has 2 i
 
 ## Indexing and slicing
 
-`a[i]` reads and `a[i] = v` writes. An index outside `0..N` stops the program with `stopped: index out of range`. The compiler does not reject a constant index such as `a[3]` on a 3-array; it stops when it runs. `a[1..3]` is a [window](./slice.md) onto part of the array, and can be passed to a `[T..]` parameter, read or changed like a window of a list.
+`a[i]` reads and `a[i] = v` writes. `a.sort!()`, `a.sortBy!(cmp)`, `a.reverse!()` and `a.swap!(i, j)` rearrange it in place. The length is fixed, so `push!`, `pop!` and the other methods that would change it are compile errors; `a.toList()` makes a list you can grow. An index outside `0..N` stops the program with `stopped: index out of range`. The compiler does not reject a constant index such as `a[3]` on a 3-array; it stops when it runs. `a[1..3]` is a [window](./slice.md) onto part of the array, and can be passed to a `[T..]` parameter, read or changed like a window of a list.
 
 ## Copying and passing
 
