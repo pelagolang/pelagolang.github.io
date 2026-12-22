@@ -32,6 +32,8 @@ Plain `ext fn` (no string) is something else: a function the compiler itself pro
 - `@symbol("name")` is the name the library exports, when it is not the Pelago name.
 - A function that needs different libraries on different systems is declared inside `meta if target.os == ...`, with its own `@link` in each branch.
 
+For a library that may be missing, load it while the program runs with [`std.ffi.library`](../../library/std/system/ffi-library.md) and call it through an `@indirect` function.
+
 ## Finding your own libraries
 
 ```text
