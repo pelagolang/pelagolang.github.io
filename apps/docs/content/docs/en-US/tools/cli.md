@@ -1,10 +1,13 @@
 ---
 title: Command line
-description: Every pelago command and its options.
+description: "Every pelago command and its options, and the pelagoc compiler."
 ---
+
+An installation has two programs: `pelago`, the driver described on this page, and `pelagoc`, the compiler alone. See [pelago and pelagoc](./pelagoc.md) for the difference and for the options of `pelagoc`.
 
 ```text
 pelago <command> [options] [path]
+pelagoc [options] <path>
 ```
 
 A `path` is a `.pel` file or a folder. With a folder, all the files in it are compiled as one package, so they can import each other.
