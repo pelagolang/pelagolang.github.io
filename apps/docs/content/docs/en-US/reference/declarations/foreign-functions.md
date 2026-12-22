@@ -23,7 +23,7 @@ fn cosine(x: float64) -> float64 = unsafe { cos(x) }
 
 Plain `ext fn` (no string) is something else: a function the compiler itself provides. Only the library uses it.
 
-**Status:** calls build and run natively on Linux, Windows and macOS (x86-64 and AArch64 where the system has them). The interpreter (`--interp`) cannot call foreign code and says so. Callbacks (passing a Pelago function to C) and structs passed by value are not built yet.
+**Status:** calls build and run natively on Linux, Windows and macOS (x86-64 and AArch64 where the system has them). The interpreter (`--interp`) cannot call foreign code and says so. Callbacks (passing a Pelago function to C) are not built yet.
 
 ## Libraries and names
 
@@ -33,7 +33,7 @@ Plain `ext fn` (no string) is something else: a function the compiler itself pro
 
 ## Types
 
-Only types C understands may appear in the signature: the sized integers up to 64 bits (`int8` to `int64`, `uint8` to `uint64`, `int`), `float32`, `float64`, `bool`, `char`, `ptr`, and no result (or `never`, for a function such as `exit`). Strings, lists, closures, `option`, `result`, windows and the wide numbers are refused. `sink` does not apply to a foreign parameter.
+Only types C understands may appear in the signature: the sized integers up to 64 bits (`int8` to `int64`, `uint8` to `uint64`, `int`), `float32`, `float64`, `bool`, `char`, `ptr`, a `@c struct` (below), and no result (or `never`, for a function such as `exit`). Strings, lists, closures, `option`, `result`, windows and the wide numbers are refused. `sink` does not apply to a foreign parameter.
 
 A C variadic function ends its parameters with a bare `...`. The extra arguments get C's default promotions (`float` becomes `double`, narrow integers become `int`):
 
@@ -42,6 +42,28 @@ ext "C" fn printf(fmt: ptr, ...) -> int32
 ```
 
 Narrow integers and `bool` cross the boundary as 32-bit values extended by the caller (sign-extended for a signed type, zero-extended for an unsigned one), and a narrow result is cut back to its declared width, so a `uint8` result is a `uint8` whatever the callee left in the upper bits.
+
+## Structs
+
+A struct marked `@c` is laid out as C lays it out: fields in the order written, each at its natural alignment, with the padding C adds. Its fields are numbers, `bool`, `char`, `ptr`, other `@c struct`s and fixed arrays (`[T; N]`) of these. It has no type parameters and no `deinit`.
+
+It can be a parameter or a result, by value, and the compiler follows the platform's C rules for how the fields travel. An `inout` parameter is C's pointer to the struct.
+
+```text
+@c struct div_t {
+    quot: int32
+    rem: int32
+}
+
+ext "C" fn div(a: int32, b: int32) -> div_t
+
+fn main() {
+    const d = unsafe { div(17, 5) }
+    print(d.quot, d.rem)   /// 3 2
+}
+```
+
+`std.ffi` has `sizeOf<T>()` and `alignOf<T>()`, and `read<T>` reads a whole struct that C keeps behind a pointer. A C variadic function takes no struct by value. C unions and packed structs are not supported.
 
 ## Out-parameters with `inout`
 
