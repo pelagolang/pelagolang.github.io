@@ -44,6 +44,21 @@ pelago build --lib-path=vendor -o app main.pel
 - On Linux and macOS the directories are written into the program, before the system's own places.
 - On Windows a program keeps no search path. `run` adds the directories for the program it starts; a built program looks beside itself and on `PATH`.
 
+## Linking C objects and static libraries
+
+A `@link` name that ends in `.o`, `.obj`, `.a` or `.lib` is a file that the compiler links into the program. There is no separate linker and no extra step.
+
+```pelago
+@link("shim.o")
+ext "C" fn twice(n: int32) -> int32
+```
+
+The file is looked for in the `--lib-path` directories, then beside the program's source. A bare name such as `@link("json")` is linked statically when a `--lib-path` directory holds `libjson.a` (or `json.lib` on Windows) and no shared library of that name.
+
+C that needs no C library gives a program that loads none. Calls into the C library are bound to the system's, and `memcpy`, `memset`, `memmove` and `memcmp` are built in. On Windows the `printf` and `scanf` families are not available to linked C.
+
+Not yet supported, each reported by name: thread-local storage, constructors, C++, link-time-optimisation objects, and MSVC libraries that need the MSVC runtime.
+
 ## Types
 
 Only types C understands may appear in the signature: the sized integers up to 64 bits (`int8` to `int64`, `uint8` to `uint64`, `int`), `float32`, `float64`, `bool`, `char`, `ptr`, a `@c struct` (below), and no result (or `never`, for a function such as `exit`). Strings, lists, closures, `option`, `result`, windows and the wide numbers are refused. `sink` does not apply to a foreign parameter.
