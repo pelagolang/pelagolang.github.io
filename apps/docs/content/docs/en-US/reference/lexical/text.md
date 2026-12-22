@@ -39,7 +39,7 @@ Ada has 3 letters, nested: Ada
 
 ## Format specs
 
-`#(expression:spec)` shapes the text. The spec is `[[fill]<^>][+][0][width][.precision][x|X|o|b]`, and each part is optional.
+`#(expression:spec)` shapes the text. The spec is `[[fill]<^>][+][0][width][.precision][x|X|o|b][?]`, and each part is optional.
 
 | Part | Meaning |
 | --- | --- |
@@ -61,6 +61,27 @@ fn main() {
 ```text
 [    42] [42    ] [**42**] [+00042]
 2a 101010 3.14 [hel]
+```
+
+## The debug form
+
+`#(x:?)` shows a value as the programmer needs to see it: text is quoted and escaped, and a float keeps its point. A fill, an alignment and a width may come before the `?`.
+
+Built-in values have it. A type of your own needs `@derive(debug)`, or its own `impl debug`.
+
+```pelago
+@derive(debug)
+struct user { name: string, score: float }
+
+fn main() {
+    print("#("a\nb":?) #(2.0:?)")
+    print("#(user { name: "Ada", score: 2.0 }:?)")
+}
+```
+
+```text
+"a\nb" 2.0
+user { name: "Ada", score: 2.0 }
 ```
 
 ## Related
