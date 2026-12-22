@@ -5,11 +5,13 @@
     "hashes",
     "crypto",
     "ciphers",
+    "collections",
     "io",
     "time",
     "random",
     "system",
     "data",
+    "net",
     "math"
   ]
 }
