@@ -36,8 +36,30 @@ A `path` is a `.pel` file or a folder. With a folder, all the files in it are co
 | `--timings` | Print the time each compiler phase took. |
 | `--cache` | Keep the executable and run it again while nothing changed. After a change, reuse the optimiser's work on unchanged functions. |
 | `--lib-path=<dir>` | Also look for the libraries of [foreign functions](../reference/declarations/foreign-functions.md) here. |
+| `--tier=1`, `--tier=auto` | Run inside the compiler: build quickly first, and with `auto` rebuild hot code with the optimiser while the program runs. A program that cannot run this way (it calls foreign functions, or uses files or the arguments) is built the ordinary way, and a note says so. |
+| `--sandbox` | Run code you do not trust. See [Sandbox](#sandbox). |
 
 `run` ends with the exit status of your program. A compile error ends it with status 1.
+
+### Sandbox
+
+`pelago run --sandbox <path>` runs the program in a separate process, in the interpreter, and prints what happened as one JSON object. The program cannot use files. These options set its limits:
+
+| Option | Limit |
+| --- | --- |
+| `--fuel=<n>` | How much work the program may do. |
+| `--memory-mb=<n>` | Memory. |
+| `--timeout-ms=<n>` | Time on the clock. |
+| `--cpu-secs=<n>` | Processor time. |
+| `--max-output=<n>` | Bytes of output. |
+
+The operating system also holds the process to these rules, as a second layer:
+
+| System | What the system refuses |
+| --- | --- |
+| Linux (x86-64, ARM64) | Opening files, the network and new processes. |
+| macOS | Files, the network and new processes. |
+| Windows | New processes and changing your files. Windows still lets the process read files and use the network. |
 
 ## `build`
 
