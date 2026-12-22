@@ -3,7 +3,7 @@ title: Install
 description: Install the pelago tool with a script, a package or from source.
 ---
 
-Pelago ships as a single command-line tool called `pelago`. The quickest route is the install script, which downloads a signed build for your system. There is no stable release yet, so the script installs the nightly channel until one exists. Everything about downloads, packages, channels and verifying signatures is under [Releases](../releases/index.md); see [Installing](../releases/installing.mdx) for all the options.
+You work with one command-line tool, `pelago`. The compiler alone, [`pelagoc`](../tools/pelagoc.md), is installed beside it. The quickest route is the install script, which downloads a signed build for your system. There is no stable release yet, so the script installs the nightly channel until one exists. Everything about downloads, packages, channels and verifying signatures is under [Releases](../releases/index.md); see [Installing](../releases/installing.mdx) for all the options.
 
 ## Quick install
 
@@ -37,9 +37,9 @@ cd pelago
 cargo install --path compiler
 ```
 
-`cargo install` puts `pelago` in Cargo's `bin` folder (`%USERPROFILE%\.cargo\bin` on Windows, `~/.cargo/bin` elsewhere). The Rust installer normally adds that folder to your `PATH`; open a new terminal after installing so the change is picked up.
+`cargo install` puts `pelago` and `pelagoc` in Cargo's `bin` folder (`%USERPROFILE%\.cargo\bin` on Windows, `~/.cargo/bin` elsewhere). The Rust installer normally adds that folder to your `PATH`; open a new terminal after installing so the change is picked up.
 
-If you would rather not install it, `cargo build --release` leaves the tool at `target/release/pelago` (`target\release\pelago.exe` on Windows).
+If you would rather not install it, `cargo build --release` leaves both in `target/release` (`target\release` on Windows).
 
 ### 3. Check that it works
 

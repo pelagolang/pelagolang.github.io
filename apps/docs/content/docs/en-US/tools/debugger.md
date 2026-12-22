@@ -3,7 +3,7 @@ title: Debugger
 description: "pelago dap: the debug adapter that runs a program in the interpreter with breakpoints, stepping, the call stack and local variables."
 ---
 
-`pelago dap` is a debug adapter. It speaks the Debug Adapter Protocol over standard input and output, so any editor with a DAP client can use it. The VS Code extension starts it for you; Zed has no debugger for Pelago yet.
+`pelago dap` is a debug adapter. It speaks the Debug Adapter Protocol over standard input and output, so any editor with a DAP client can use it. The VS Code and Zed extensions start it for you.
 
 The program runs in the IR interpreter, compiled without optimisation and with its source variables kept, so what you see is what you wrote. The adapter stops at a line when a breakpoint or a step says so, and waits for the editor.
 
