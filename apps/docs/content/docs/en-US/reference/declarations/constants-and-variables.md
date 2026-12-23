@@ -77,3 +77,26 @@ fn main() {
 
 - [Values and copies](../../guide/ownership/values-and-copies.md)
 - [Values and variables](../../guide/values.md)
+
+## Module variables and threads
+
+A `var` at the top of a module is for a single-threaded program:
+
+- A program that calls [`workers`](../../guide/concurrency/runtime.md#several-workers) cannot declare one, in any of its own modules. Its tasks share a `const` holding `atomic`, `lock` or `rwlock`.
+- A dependency cannot declare one, and cannot call `workers`. Only the program decides whether there are threads.
+
+```pelago
+const hits = atomic(0)
+
+fn main() {
+    workers(4)
+    par_for(1000, i ~> { hits.add(1) })
+    print(hits.load())
+}
+```
+
+```text
+1000
+```
+
+The standard library is exempt: it guards its own variables.
