@@ -1,6 +1,6 @@
 ---
 title: Compression
-description: "gzip, zlib and DEFLATE, written in Pelago."
+description: "gzip, zlib, DEFLATE and Zstandard, written in Pelago."
 ---
 
 These modules compress and decompress data. They are written in Pelago, with no C library, so they behave the same on every system.
@@ -10,8 +10,9 @@ These modules compress and decompress data. They are written in Pelago, with no 
 | [`std.compress.gzip`](./gzip.md) | `.gz` files and HTTP `gzip`. |
 | [`std.compress.zlib`](./zlib.md) | The zlib wrapper, also what HTTP calls `deflate`. |
 | [`std.compress.flate`](./flate.md) | Raw DEFLATE, with no wrapper. |
+| [`std.compress.zstd`](./zstd.md) | Zstandard, decompression only. |
 
-`std.compress` holds what the three share.
+`std.compress` holds what they share.
 
 ## Three ways in
 
@@ -26,6 +27,8 @@ Each format has the same three.
 `maxOutput` has no default, because a small input can expand about a thousand times.
 
 ## Compressing
+
+Zstandard cannot be written yet.
 
 | Way | Use it when |
 | --- | --- |
