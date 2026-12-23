@@ -21,4 +21,4 @@ test "addition works" {
 
 ## Related
 
-- [Testing](../../tools/test.md), [Compile-time code](./index.md), [Errors](../errors.md)
+- [Testing](../../tools/test.md), [Compile-time code](./index.md), [Errors](../errors/index.md)

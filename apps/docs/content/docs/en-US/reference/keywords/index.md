@@ -33,7 +33,7 @@ Several familiar words are deliberately absent. The lexer treats them as ordinar
 | `class`, `extends`, `implements` | `struct` for values, `obj` for heap objects; inheritance is `obj dog : animal`. |
 | `match`, `when` | `switch` ([Pattern matching](../../guide/switch/index.md)). |
 | `null`, `nil`, `undefined` | `none` with `option<T>`. |
-| `try`, `catch`, `throw`, `finally` | `result<T, E>` and `?`; there are no exceptions ([Errors](../../guide/errors.md)). |
+| `try`, `catch`, `throw`, `finally` | `result<T, E>` and `?`; there are no exceptions ([Errors](../../guide/errors/index.md)). |
 | `function`, `func`, `def`, `fun`, `lambda` | `fn`, and closures written `x ~> x * 2`. |
 | `this` | `self`. |
 | `and`, `or`, `not`, `xor` | `&&`, `||`, `!`, `^`; there are no word operators. |

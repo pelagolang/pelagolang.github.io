@@ -32,5 +32,5 @@ fn main() {
 
 ## Related
 
-- [Functions guide](../../guide/functions.md)
-- [Error handling](../../guide/errors.md)
+- [Functions guide](../../guide/functions/index.md)
+- [Error handling](../../guide/errors/index.md)

@@ -127,4 +127,4 @@ The note line (`note: meta: building`) is printed by the compiler before the pro
 
 ## Related
 
-- [Compile-time code](./index.md), [Functions](../functions.md), [Tail calls](../control-flow/tail-calls.md)
+- [Compile-time code](./index.md), [Functions](../functions/index.md), [Tail calls](../control-flow/tail-calls.md)

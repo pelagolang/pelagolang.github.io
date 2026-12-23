@@ -7,7 +7,7 @@ The following stop the program: integer overflow, division or remainder by zero,
 
 Stops cannot be caught and do not unwind. `deinit` does not run for values still alive, and a `defer` does not run.
 
-An error that a caller may reasonably handle is a `result`, not a stop. See [Error handling](../../guide/errors.md).
+An error that a caller may reasonably handle is a `result`, not a stop. See [Error handling](../../guide/errors/index.md).
 
 ## Related
 

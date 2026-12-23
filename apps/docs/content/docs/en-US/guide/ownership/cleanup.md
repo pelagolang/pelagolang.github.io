@@ -149,7 +149,7 @@ Release also happens on every early exit (`return`, `?`, `break`, `continue`), s
 
 ## A stop does not clean up
 
-A [stop](../errors.md) (a failed check, overflow, an index out of range) ends the program at once. `deinit` and `defer` do not run.
+A [stop](../errors/index.md) (a failed check, overflow, an index out of range) ends the program at once. `deinit` and `defer` do not run.
 
 ## Finding leaks
 

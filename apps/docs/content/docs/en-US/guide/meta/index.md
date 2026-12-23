@@ -15,4 +15,4 @@ Pelago has no preprocessor and no separate macro language: compile-time code is 
 
 ## Related
 
-- [Keywords](../../reference/keywords/index.md), [Functions](../functions.md)
+- [Keywords](../../reference/keywords/index.md), [Functions](../functions/index.md)

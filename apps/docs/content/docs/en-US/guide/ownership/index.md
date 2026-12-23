@@ -28,6 +28,6 @@ Because two names never share one mutable value, a function cannot change your d
 
 ## Where this shows up elsewhere
 
-- Method marks follow the same idea: `xs.push!(1)` changes the receiver, `task.join!!()` uses it up. See [Functions](../functions.md).
-- Closures list their captures with the same marks. See [Functions](../functions.md).
+- Method marks follow the same idea: `xs.push!(1)` changes the receiver, `task.join!!()` uses it up. See [Functions](../functions/index.md).
+- Closures list their captures with the same marks. See [Functions](../functions/index.md).
 - Wrong use is caught at compile time with a message naming the line and the fix. Each page below shows the exact text.

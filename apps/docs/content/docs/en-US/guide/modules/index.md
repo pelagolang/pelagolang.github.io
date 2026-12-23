@@ -34,4 +34,4 @@ pelago run .
 
 ## Related
 
-- [Functions](../functions.md), [Types](../types/index.md), [Islet](../../tools/islet.md)
+- [Functions](../functions/index.md), [Types](../types/index.md), [Islet](../../tools/islet.md)

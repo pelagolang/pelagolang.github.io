@@ -63,4 +63,4 @@ main:1:9: error: `nothing` cannot be derived; the derivable words are clone, deb
 
 ## Related
 
-- [Interfaces in core](../../library/core/interfaces/index.md), [Functions](../functions.md)
+- [Interfaces in core](../../library/core/interfaces/index.md), [Functions](../functions/index.md)
