@@ -18,4 +18,4 @@ fn main() {
 7
 ```
 
-`~>` separates a closure's parameters from its body (see [Functions](../../guide/functions.md)). `...rest` in a pattern binds the rest of a list, and `...xs` in a call passes a list as separate arguments.
+`~>` separates a closure's parameters from its body (see [Functions](../../guide/functions/index.md)). `...rest` in a pattern binds the rest of a list, and `...xs` in a call passes a list as separate arguments.

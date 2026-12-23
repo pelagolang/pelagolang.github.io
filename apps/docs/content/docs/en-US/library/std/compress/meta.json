@@ -5,6 +5,8 @@
     "gzip",
     "zlib",
     "flate",
-    "zstd"
+    "zstd",
+    "lz4",
+    "brotli"
   ]
 }

@@ -31,7 +31,7 @@ description: "if, switch, guard, for, while, loop, defer, become, is, to, step a
 
 | Word | Kind | Meaning | Read more |
 | --- | --- | --- | --- |
-| `return` | hard | Leaves the function with a value. | [Functions](../../guide/functions.md) |
+| `return` | hard | Leaves the function with a value. | [Functions](../../guide/functions/index.md) |
 | `defer` | hard | Runs a statement when the scope ends. | [defer](../../guide/control-flow/defer.md) |
 | `become` | hard | A guaranteed tail call. | [Tail calls](../../guide/control-flow/tail-calls.md) |
 | `yield` | hard | Gives the next value of a [generator](../../library/core/collections/iter.md). | |

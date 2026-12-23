@@ -83,7 +83,7 @@ The constants that take long computations (`khinchin`, `glaisher`, `mertens`, `t
 
 Correct rounding: the stored text is within half a unit of its last digit, and `tools/gen_math_constants.py --sweep` checks that, for each constant, rounding the text gives the same float as rounding the exact value at every significand width from 2 to 3000 bits, so every width Pelago has (up to `float256`) is rounded correctly.
 
-A use with no type in its context (an untyped `let`, or `math.pi * 2.0` alone) is a `float`. Constants used in generic code (`fn area<T>`) are not supported yet.
+A use with no type in its context (an untyped `let`, or `math.pi * 2.0` alone) is a `float`. In generic code such as `fn area<T: floating>`, a constant takes the width of `T`.
 
 ## Related
 

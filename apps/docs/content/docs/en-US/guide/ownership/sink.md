@@ -101,4 +101,4 @@ fn main() {
 
 ## Related
 
-- [Moves](./moves.md), [inout](./inout.md), [Cleanup](./cleanup.md), [Functions](../functions.md)
+- [Moves](./moves.md), [inout](./inout.md), [Cleanup](./cleanup.md), [Functions](../functions/index.md)

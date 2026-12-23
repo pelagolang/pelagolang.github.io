@@ -15,7 +15,7 @@ They are the standard IEEE 754 binary formats: round to nearest even, subnormals
 
 - **Literals** are rounded once, correctly, when the program is compiled. `1e4000` is a fine `float128`.
 - **Arithmetic** is `+ - * / %`, negation and the comparisons. Floats do not stop the program on overflow: you get `inf`, `nan` or `-0` as IEEE says. (Integer overflow still stops the program.) A comparison with `nan` is false, except `!=`.
-- **Conversion** with `to` widens when nothing is lost: any integer type to any of these floats (rounded when it must be), and a float to a wider float. `x.toFloat()` narrows one of these floats to a plain `float`. Narrowing to a smaller soft float is not written yet.
+- **Conversion** with `to` widens when nothing is lost: any integer type to any of these floats (rounded when it must be), and a float to a wider float. `to` never loses information. To round to a smaller float, call `toFloat()`, `toFloat32()`, `toFloat16()` or, on a `float256`, `toFloat128()`.
 - **Printing** gives the shortest text that reads back as the same value, so `0.1` prints `0.1`.
 
 ```pelago
@@ -117,9 +117,29 @@ fn main() {
 9
 ```
 
+## Maths
+
+All three widths have `pow`, `exp`, `ln`, `log2`, `log10`, `log(base)`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `atan2`, `sinh`, `cosh`, `tanh` and `fma(b, c)`, which is `self * b + c` rounded once.
+
+```pelago
+fn main() {
+    const x: float128 = 2.0
+    print(x.exp())
+    print(x.ln())
+    print(x.sin(), x.pow(0.5))
+}
+```
+
+```text
+7.389056098930650227230427460575008
+0.6931471805599453094172321214581766
+0.9092974268256816953960198659117449 1.414213562373095048801688724209698
+```
+
+The work is done in `float256`, so a `float128` result is within one unit in the last place and a `float256` result within a few (`pow` within about ten). `float16` goes through `float`. `sin`, `cos` and `tan` give `nan` for an angle beyond 2^110 radians, where the reduction would no longer be accurate. All of this is software, and slow.
+
 ## What is not there yet
 
-- **More maths.** `pow` with a float exponent, `exp`, `log`, the trigonometric functions and a fused multiply-add are not built.
 - **Speed.** Everything is plain loops, correct first. `%` with a huge gap between the exponents is slow. The same speed list as for [wide integers](./wide-integers.md) applies.
 
 The routines were checked against exact rational arithmetic: 750 random cases for `float128` (add, subtract, multiply, divide and remainder, bit for bit), 400 for `float16` and 12 for `float256`, plus literals at all three formats.

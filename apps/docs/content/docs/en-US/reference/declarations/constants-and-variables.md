@@ -76,4 +76,53 @@ fn main() {
 ## Related
 
 - [Values and copies](../../guide/ownership/values-and-copies.md)
-- [Values and variables](../../guide/values.md)
+- [Values and variables](../../guide/values/index.md)
+
+## Module variables and threads
+
+A `var` at the top of a module is for a single-threaded program:
+
+- A program that calls [`workers`](../../guide/concurrency/runtime.md#several-workers) cannot declare one, in any of its own modules. Its tasks share a `const` holding `atomic`, `lock` or `rwlock`.
+- A dependency cannot declare one, and cannot call `workers`. Only the program decides whether there are threads.
+
+```pelago
+const hits = atomic(0)
+
+fn main() {
+    workers(4)
+    par_for(1000, i ~> { hits.add(1) })
+    print(hits.load())
+}
+```
+
+```text
+1000
+```
+
+The standard library is exempt: it guards its own variables.
+
+## Borrowing a module var
+
+A function can reach a module `var` without being passed it, so it could replace or clear one that its caller is still using. That is a compile error: while a call can change the variable, the variable cannot be passed to it, looped over around it, or viewed (a `str` view or a pattern binding) across it. Pass or loop over `copy` of it.
+
+```pelago
+var names: [string] = ["ada"]
+
+fn reset() {
+    names.clear!()
+}
+
+fn main() {
+    for n of copy names {
+        reset()
+        print(n)
+    }
+}
+```
+
+```text
+ada
+```
+
+Without `copy`, the loop is refused. The same holds for a local that a closure changes: it cannot be passed to the call that is also given the closure.
+

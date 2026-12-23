@@ -109,4 +109,4 @@ See [Editors](../getting-started/editors.md) and [Debugger](./debugger.md).
 
 ## Related
 
-[test blocks](../guide/meta/test.md), [Command line](./cli.md), [Errors](../guide/errors.md)
+[test blocks](../guide/meta/test.md), [Command line](./cli.md), [Errors](../guide/errors/index.md)
