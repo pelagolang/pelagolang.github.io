@@ -76,7 +76,7 @@ fn main() {
 ## Related
 
 - [Values and copies](../../guide/ownership/values-and-copies.md)
-- [Values and variables](../../guide/values.md)
+- [Values and variables](../../guide/values/index.md)
 
 ## Module variables and threads
 

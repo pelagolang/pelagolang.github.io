@@ -43,4 +43,4 @@ main:2:4: error: `f` is `@inline_always` but a call to it is left (it is recursi
 
 ## Related
 
-- [Attributes](./index.md), [Functions](../functions.md), [Tail calls](../control-flow/tail-calls.md)
+- [Attributes](./index.md), [Functions](../functions/index.md), [Tail calls](../control-flow/tail-calls.md)

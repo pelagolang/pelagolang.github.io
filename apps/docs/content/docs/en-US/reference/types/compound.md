@@ -34,4 +34,4 @@ fn main() {
 ## Related
 
 - [Tuples](../../guide/types/tuples.md)
-- [Collections guide](../../guide/collections.md)
+- [Collections guide](../../guide/collections/index.md)

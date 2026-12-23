@@ -77,4 +77,4 @@ Pair acquiring with releasing: open a file, then `defer` the close on the next l
 
 ## Related
 
-[Ownership](../ownership/index.md), [Errors](../errors.md), [Tail calls](./tail-calls.md)
+[Ownership](../ownership/index.md), [Errors](../errors/index.md), [Tail calls](./tail-calls.md)

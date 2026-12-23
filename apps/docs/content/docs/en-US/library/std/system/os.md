@@ -100,4 +100,4 @@ Signals are in [`std.signal`](./signal.md) and running other programs is in [`st
 
 ## Related
 
-[std.env](./env.md), [std.fs](../io/fs.md), [Errors](../../../guide/errors.md)
+[std.env](./env.md), [std.fs](../io/fs.md), [Errors](../../../guide/errors/index.md)

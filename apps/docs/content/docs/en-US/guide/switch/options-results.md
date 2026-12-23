@@ -55,8 +55,8 @@ failed: bad
 
 Options and results nest in the usual ways: `ok(some(x))`, `ok(none)` and `err(e)` for a result holding an option. The compiler reports the one you forgot, as `this switch does not handle ok(some(_))`.
 
-When you only want to forward the error, the `?` operator is shorter; see [Errors](../errors.md).
+When you only want to forward the error, the `?` operator is shorter; see [Errors](../errors/index.md).
 
 ## Related
 
-- [Option](../../library/core/options/option.md), [Result](../../library/core/options/result.md), [Errors](../errors.md), [is](./is.md)
+- [Option](../../library/core/options/option.md), [Result](../../library/core/options/result.md), [Errors](../errors/index.md), [is](./is.md)
