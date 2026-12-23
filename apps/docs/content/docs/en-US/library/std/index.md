@@ -60,7 +60,7 @@ Streaming hashes behind one interface: secure, fast and legacy. [Group overview]
 | [`std.sm3`](./hashes/sm3.md) | SM3, the Chinese national standard hash. |
 | [`std.fasthash`](./hashes/fasthash.md) | FNV, xxHash and SipHash for hash tables. Not for security. |
 | [`std.legacy`](./hashes/legacy.md) | MD5, SHA-1 and MD4, for old formats only. They are broken. |
-| [`std.checksum`](./hashes/checksum.md) | CRC-8 to CRC-64 and Adler-32. |
+| [`std.checksum`](./hashes/checksum.md) | CRCs of 1 to 64 bits, Fletcher and Adler-32. |
 
 ## Keys, MACs and passwords
 

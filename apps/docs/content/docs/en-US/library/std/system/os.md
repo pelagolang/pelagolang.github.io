@@ -94,8 +94,9 @@ Call it after a burst, not in a loop: reusing a trimmed span costs page faults a
 
 - `os.args()` as a function, the executable path.
 - Platform constants such as the operating system, the architecture, the path separator and the line ending.
-- Signals, `abort`, exit-code constants and a typed OS error.
-- Running other programs (`std.process`: spawn, pipes, wait, kill).
+- `abort`, exit-code constants and a typed OS error.
+
+Signals are in [`std.signal`](./signal.md) and running other programs is in [`std.process`](./process.md).
 
 ## Related
 
