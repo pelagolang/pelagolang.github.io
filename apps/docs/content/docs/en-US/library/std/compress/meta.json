@@ -6,6 +6,7 @@
     "zlib",
     "flate",
     "zstd",
-    "lz4"
+    "lz4",
+    "brotli"
   ]
 }
