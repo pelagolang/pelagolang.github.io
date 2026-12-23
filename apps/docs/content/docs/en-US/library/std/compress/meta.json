@@ -4,6 +4,7 @@
     "index",
     "gzip",
     "zlib",
-    "flate"
+    "flate",
+    "zstd"
   ]
 }
