@@ -40,7 +40,7 @@ Nothing from `std` is in scope until you import it.
 - **Failure.** A function that can fail for reasons outside your program (a missing file, bad input) returns a result, such as `string ! io_error`, and never stops the program. A function that can only fail because the caller broke a rule (an index out of range) stops the program. Each page says which.
 - **Streaming.** Hashes, MACs, ciphers and generators are values you create, feed and finish, and every module also has one-shot helpers for the common case.
 - **Bytes.** Binary data is `[uint8]` (`byte`). Text is `string` or `str`, and hex helpers live in `std.hash`.
-- **Names.** Functions are camelCase, types are lowercase, modules are one lowercase word. Modules sit in a flat namespace today (`std.sha2`); nested paths such as `std.collections.deque` are planned and the flat names will stay as aliases.
+- **Names.** Functions are camelCase, types are lowercase, modules are one lowercase word. Most modules sit in a flat namespace (`std.sha2`); the collections are under `std.collections` (`std.collections.deque`).
 - **Secrets.** Modules that handle keys say whether a comparison is constant time, and which algorithms are broken (`std.legacy`).
 
 The groups below match `pelago std`, which lists the same tree.

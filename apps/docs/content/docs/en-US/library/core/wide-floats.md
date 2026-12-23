@@ -15,7 +15,7 @@ They are the standard IEEE 754 binary formats: round to nearest even, subnormals
 
 - **Literals** are rounded once, correctly, when the program is compiled. `1e4000` is a fine `float128`.
 - **Arithmetic** is `+ - * / %`, negation and the comparisons. Floats do not stop the program on overflow: you get `inf`, `nan` or `-0` as IEEE says. (Integer overflow still stops the program.) A comparison with `nan` is false, except `!=`.
-- **Conversion** with `to` widens when nothing is lost: any integer type to any of these floats (rounded when it must be), and a float to a wider float. `x.toFloat()` narrows one of these floats to a plain `float`. Narrowing to a smaller soft float is not written yet.
+- **Conversion** with `to` widens when nothing is lost: any integer type to any of these floats (rounded when it must be), and a float to a wider float. `to` never loses information. To round to a smaller float, call `toFloat()`, `toFloat32()`, `toFloat16()` or, on a `float256`, `toFloat128()`.
 - **Printing** gives the shortest text that reads back as the same value, so `0.1` prints `0.1`.
 
 ```pelago
