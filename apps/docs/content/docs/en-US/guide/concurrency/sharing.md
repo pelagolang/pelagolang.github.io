@@ -96,7 +96,7 @@ fn main() {
         for i of 1..4 {
             const t = copy total
             const h = copy hits
-            s.spawn([sink t, sink h] ~> {
+            s.spawn([sink t, sink h] () ~> {
                 t.with(n ~> { n += i })
                 h.add(1)
             })
