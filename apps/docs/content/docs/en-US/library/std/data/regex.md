@@ -7,7 +7,7 @@ description: Regular expressions that run in time proportional to the text.
 import std.regex
 ```
 
-`regex.compile(pattern)` returns a `regex ! parse_error`. Matching is done by a Pike VM, so the time grows with the length of the text times the length of the pattern, and never exponentially.
+`regex.compile(pattern)` returns a `regex ! parse_error`. Matching is done by a Pike VM, so the time grows with the length of the text times the length of the pattern, and never exponentially. For byte patterns without `^`, `$`, `\b`, lookahead or backreferences, automata built during the search find the match first, which is much faster; the meaning is the same.
 
 ## Syntax
 
@@ -21,7 +21,7 @@ Matching works on bytes, so `.` and classes see UTF-8 text one byte at a time, u
 
 ## Unicode mode
 
-By default matching works on bytes. Start a pattern with `(?u)` (or a combined flag such as `(?ui)`) to match Unicode characters instead: `.` and classes take a whole character, `\b` and `\B` follow Unicode word characters, `\p{L}`-style general categories are available, and `(?i)` uses Python's case folds. Scripts (`\p{Greek}`), folds that expand to several characters, and lookahead or backreferences in Unicode mode at run time are not supported yet. At run time `(?u)` must be the first thing in the pattern; the `std.regexunicode` module holds the tables.
+By default matching works on bytes. Start a pattern with `(?u)` (or a combined flag such as `(?ui)`) to match Unicode characters instead: `.` and classes take a whole character, `\b` and `\B` follow Unicode word characters, `\p{L}`-style general categories and scripts such as `\p{Greek}` are available, and `(?i)` uses Python's case folds, so a fold never expands to several characters. Lookahead and backreferences are not supported yet in a Unicode pattern built at run time. At run time `(?u)` must be the first thing in the pattern; the `std.regexunicode` module holds the tables.
 
 ```pelago
 import std.regex
@@ -145,7 +145,7 @@ A backreference inside a lookahead, or into one, is a compile error. This is a d
 
 ## Patterns checked by the compiler
 
-An attribute on a struct compiles the pattern while your program is compiled. Each named group becomes a field, and a pattern that does not fit its fields is a compile error: a missing group, a group that may not take part but whose field is not optional (`T?`), or a digit group that can be longer than the number type allows. The generated matcher is plain code with fixed-size tables and no growable lists, so it needs no allocation to match.
+An attribute on a struct compiles the pattern while your program is compiled. Each named group becomes a field, and a pattern that does not fit its fields is a compile error: a missing group, a group that may not take part but whose field is not optional (`T?`), or a digit group that can be longer than the number type allows. The generated matcher is plain code with fixed-size tables and no growable lists, so it needs no allocation to match. Most patterns are also turned into automata at compile time and then take about one table lookup per byte.
 
 ```pelago
 import std.regex

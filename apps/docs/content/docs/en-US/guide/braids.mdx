@@ -140,4 +140,4 @@ With `@derive(fromJson)` and `@derive(toJson)`, a braid is one flat JSON array w
 
 ## Not available yet
 
-Cycles of seven or more types have the type, literals and slot access but not the round methods. There is no check yet against using a braid while a mutable strand of it is alive, so do not read the braid and write through a strand in the same statement.
+Cycles of seven or more types have the type, literals and slot access but not the round methods. A strand cannot be used after its braid has been moved; keep a copy with `.toList()` if you need one. There is no check yet against reading a braid while a mutable strand of it is alive, so do not read the braid and write through a strand in the same statement.

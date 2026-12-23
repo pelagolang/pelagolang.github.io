@@ -153,10 +153,6 @@ inf -inf nan
 - Float arithmetic is the same on every backend and in the interpreter: no fused multiply-add happens unless you call `fma`.
 - A `float` is `eq`, `order` and `show`, but because of NaN, sorting a list that contains a NaN is not meaningful.
 
-## Not finished
-
-- No hyperbolic functions yet (`sinh`, `cosh`, `tanh`). For what exists see [Math](../math/index.md).
-
 ## Related
 
 - [Wide and narrow floats](../wide-floats.md): `float16`, `float32`, `float128`, `float256`.
