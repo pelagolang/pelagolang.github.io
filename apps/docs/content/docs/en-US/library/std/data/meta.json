@@ -4,6 +4,8 @@
     "index",
     "json",
     "json-typed",
+    "base64",
+    "pem",
     "regex"
   ],
   "defaultOpen": false

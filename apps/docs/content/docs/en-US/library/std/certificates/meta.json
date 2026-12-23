@@ -1,0 +1,9 @@
+{
+  "title": "Certificates",
+  "pages": [
+    "index",
+    "x509",
+    "der"
+  ],
+  "defaultOpen": false
+}

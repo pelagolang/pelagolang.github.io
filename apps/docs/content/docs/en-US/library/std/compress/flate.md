@@ -1,6 +1,6 @@
 ---
 title: std.compress.flate
-description: Reading raw DEFLATE, and how decoders work.
+description: Raw DEFLATE, and how decoders and encoders work.
 ---
 
 ```text
@@ -46,3 +46,31 @@ true
 ```
 
 `reset!()` starts another stream with the same decoder. After an error a decoder repeats it until reset. The gzip and zlib decoders work the same way.
+
+## An encoder
+
+```pelago
+import std.compress.flate
+import { compress_error, flush, level, status } = std.compress
+
+fn main() -> void ! compress_error {
+    const data: [byte] = [104, 101, 108, 108, 111]
+    var e = flate.encoder(level.fast)
+    var room: [byte; 4] = [0; 4]
+    var packed: [byte] = []
+    var at = 0
+    while true {
+        const p = e.advance!(data[at..], room[..]!, flush.finish)
+        at += p.consumed
+        for i of 0..p.produced { packed.push!(room[i]) }
+        if p.status == status.done { break }
+    }
+    print(flate.decompress(packed, 1024)?)
+}
+```
+
+```text
+[104, 101, 108, 108, 111]
+```
+
+`flate.compress(data, level)` does the same in one call, and `flate.writer(inner, level)` writes to a stream.

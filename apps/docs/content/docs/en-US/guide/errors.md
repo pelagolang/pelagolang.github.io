@@ -117,6 +117,8 @@ failed: odd number: 3
 
 `?` works on options too, in a function that returns an option.
 
+In a `void ! E` function, an `if`, `switch`, `select` or ternary at the end of the body passes on an error from any of its branches, as if that branch ended in `?`. A branch that gives no result is `ok`.
+
 ## Helpers
 
 Results and options have small helpers for the common cases:
