@@ -37,6 +37,7 @@ A `path` is a `.pel` file or a folder. With a folder, all the files in it are co
 | `--cache` | Keep the executable and run it again while nothing changed. After a change, reuse the optimiser's work on unchanged functions. |
 | `--lib-path=<dir>` | Also look for the libraries of [foreign functions](../reference/declarations/foreign-functions.md) here. |
 | `--tier=1`, `--tier=auto` | Run inside the compiler: build quickly first, and with `auto` rebuild hot code with the optimiser while the program runs. A program that cannot run this way (it calls foreign functions, or uses files or the arguments) is built the ordinary way, and a note says so. |
+| `--profile-out=<file>` | Run in the interpreter and write how often each function called each other one. See [Profile-guided builds](#profile-guided-builds). |
 | `--sandbox` | Run code you do not trust. See [Sandbox](#sandbox). |
 
 `run` ends with the exit status of your program. A compile error ends it with status 1.
@@ -73,9 +74,23 @@ The operating system also holds the process to these rules, as a second layer:
 | `--heap=pelago`, `--heap=asm` | Which memory allocator the program gets. Windows and macOS programs get the one written in Pelago by default, Linux programs the assembly one. **`--heap=pelago` is experimental on Linux.** |
 | `--stats`, `--timings` | Compiler diagnostics. |
 | `--cache` | Reuse the optimiser's work on functions that did not change since the last build. The executable is the same. |
+| `--profile-use=<file>` | Build with a [profile](#profile-guided-builds). |
 | `--lib-path=<dir>` | Also look for foreign libraries here; see [finding your own libraries](../reference/declarations/foreign-functions.md#finding-your-own-libraries). |
 
 See [Targets](./targets.md).
+
+## Profile-guided builds
+
+A profile tells the compiler which calls your program makes most, so it can copy a somewhat larger function into a
+caller that calls it often.
+
+```
+pelago run --profile-out=my.prof main.pel
+pelago build --profile-use=my.prof -o main main.pel
+```
+
+The measuring run uses the interpreter, which is slow, so give the program a small input. A profile never changes
+what a program does. An old or partial one only makes less difference, and many programs gain nothing.
 
 ## Looking inside the compiler
 
