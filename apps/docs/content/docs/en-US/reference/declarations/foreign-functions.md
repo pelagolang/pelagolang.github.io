@@ -139,9 +139,35 @@ fn main() {
 
 No field of a union may be or hold a `bool` or a `char`, because some bytes are not a valid value of those types. Every other field is valid whatever was written, so reading one needs no `unsafe`.
 
+### Bit fields
+
+`name: type : width` is one of C's bit fields. It takes `width` bits, is laid out as the target's C compiler lays it out, and reads and writes like any other field:
+
+```pelago
+@c struct header {
+    version: uint32 : 4 = 4
+    length: uint32 : 12
+    id: uint32 : 16
+}
+
+fn main() {
+    var h = header { length: 1500, id: 7 }
+    h.length += 4
+    print(h.version, h.length, h.id)   /// 4 1504 7
+}
+```
+
+- The type is a sized integer or `bool`, and the width is at least 1 and at most the size of the type (1 for `bool`).
+- `_: uint32 : 3` is padding with no name. `_: uint32 : 0` moves what follows to the next `uint32` boundary.
+- A value that does not fit stops the program, like any other overflow. A signed field of 5 bits holds -16 to 15.
+- A bit field has no address, so it cannot be passed by `inout`. Copy it to a variable and assign it back.
+- A struct with bit fields crosses to C by address, as below.
+
+GCC and Clang on one side and Microsoft's compiler on the other place bit fields differently when neighbouring fields have types of different sizes. Pelago follows the one for the system you build for, so the same declaration can have another size on Windows.
+
 ### These cross by address
 
-A `@packed`, `@align` or `@union` struct, or a struct that holds one, is not passed to or returned from C by value, since platforms disagree on how that is done. Take it with `inout`, which gives C its address:
+A `@packed`, `@align` or `@union` struct, one with bit fields, or a struct that holds any of these, is not passed to or returned from C by value, since platforms disagree on how that is done. Take it with `inout`, which gives C its address:
 
 ```pelago frag
 @c @packed struct head {
