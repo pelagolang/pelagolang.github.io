@@ -23,6 +23,7 @@ A `path` is a `.pel` file or a folder. With a folder, all the files in it are co
 | `pelago test [--filter text] [--list] [--json] <path>` | Run the `test` blocks and the `tests/` files of a package. See [Testing](./test.md). |
 | `pelago dap` | Run the debug adapter on standard input and output. See [Debugger](./debugger.md). |
 | `pelago lsp` | Run the language server on standard input and output. See [Language server](./language-server.md). |
+| `pelago serve` | Stay running and take requests to check, build, run or test. See [Serve](#serve). |
 
 ## `run`
 
@@ -91,6 +92,31 @@ pelago build --profile-use=my.prof -o main main.pel
 
 The measuring run uses the interpreter, which is slow, so give the program a small input. A profile never changes
 what a program does. An old or partial one only makes less difference, and many programs gain nothing.
+
+## Serve
+
+`pelago serve` is for tools that compile many times, such as a script or an AI agent. It stays running, reads one request per line on standard input and writes one answer per line on standard output, both as JSON. It opens no network port, and it works the same on Linux, macOS and Windows.
+
+A request and its answer look like this:
+
+```json
+{"id":1,"args":["run","hello.pel"],"cwd":"/work","stdin":"","timeout_ms":5000}
+{"id":1,"status":0,"stdout":"hello\n","stderr":"","ms":41,"timed_out":false,"truncated":false}
+```
+
+| Request field | Meaning |
+| --- | --- |
+| `args` | Required. What would follow `pelago` on a command line. It starts with `check`, `ir`, `build`, `run` or `test`. |
+| `id` | Copied into the answer. |
+| `cwd` | The folder to work in. |
+| `stdin` | Text given to the program that `run` starts. |
+| `timeout_ms` | Stop the request after this long. The answer then has `"timed_out": true` and a `status` of `null`. |
+
+`status` is the exit status the command would have had. Each of `stdout` and `stderr` keeps at most 8 MiB, and `truncated` says that something was left out. A request that cannot be served gets `{"id":…,"error":"…"}`. The server ends when its input ends.
+
+Each request runs in a fresh process that has already loaded the core library, so a program that crashes does not affect later requests. The saving is that loading, a few milliseconds per request. Names and types are still checked every time.
+
+To limit what an untrusted program can do, pass `--sandbox` in `args`; see [Sandbox](#sandbox).
 
 ## Looking inside the compiler
 
