@@ -139,5 +139,5 @@ For an error the host should handle, return it: a status code, with the result w
 - One thread at a time runs Pelago code. Calls from several threads are safe and wait for each other.
 - Output from `print` is written when the outermost call returns.
 - A library cannot start threads yet.
-- A shared library cannot link C objects or static libraries yet. A static library can.
+- C objects and static libraries named with `@link` are linked into a shared library too. On Linux, C code compiled with fixed addresses (`-fno-pic`) is refused: compile it with `-fPIC`.
 - A `main` function is not run.
