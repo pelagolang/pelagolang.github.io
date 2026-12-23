@@ -1,6 +1,6 @@
 ---
 title: The runtime
-description: "How tasks run: stacks, parking and deadlock reports, ending the program, and what is not finished."
+description: "How tasks run: stacks, parking and deadlock reports, workers and parallel loops, and what is not finished."
 ---
 
 ## Stacks
@@ -9,7 +9,7 @@ Every task, and every coroutine, runs on its own stack of 256 KiB, taken from a 
 
 ## Parking and deadlocks
 
-A task that waits on a channel, lock, semaphore or barrier is parked, not polling. If every task is parked and nothing can wake one, the program stops with a deadlock report instead of hanging:
+A task that waits on a channel, lock, semaphore or barrier is parked, not polling. What it waits for wakes it and not the others, so thousands of waiting tasks cost little. Tasks that can go on run in the order they became able to. If every task is parked and nothing can wake one, the program stops with a deadlock report instead of hanging:
 
 ```text
 deadlock: waiting for a value that nobody can provide
@@ -37,37 +37,53 @@ true
 
 Call it in `main` before the first `spawn`. It gives back the number of threads that run tasks, at most 62. The answer is 1 when threads do not exist (the interpreter), when tasks or workers already exist, or when the system refuses to start a thread, so the same program runs everywhere.
 
-With more than one worker, tasks and `main` really run at the same time. What they share must go through channels, `lock`, `atomic` or `shared`, as before: the rules that stop two tasks from changing one variable already hold. A task moves to another worker only when it waits. A program still ends when `main` returns, and a deadlock is still reported.
+With more than one worker, tasks and `main` really run at the same time. What they share must go through channels, `lock`, `atomic` or `shared`, as before: the rules that stop two tasks from changing one variable already hold. Each worker has its own queue of tasks that can go on, and a worker with nothing to do takes tasks from the queues of busy ones, so a task may continue on a different worker after it waits. A program still ends when `main` returns, and a deadlock is still reported.
+
+## Parallel loops
+
+`par_for(n, body)` calls `body(i)` for every `i` from 0 up to, but not including, `n`, shares the calls among the workers, and returns once all of them have run:
+
+```pelago
+fn main() {
+    workers(4)
+    const squares = atomic(0)
+    par_for(1000, i ~> { squares.add(i * i) })
+    print(squares.load())
+}
+```
+
+```text
+332833500
+```
+
+With one worker it is a plain loop, in order. With several, the order is not fixed. The body runs on several threads at once, so the compiler lets it only read what it uses from outside: share results through `atomic`, `lock` or a channel. Write the closure in the call, or pass a named function. A closure kept in a variable is refused, both as the body and inside it, because it could change what it uses.
 
 ## When more workers help
 
-Waiting costs a thread wake-up when the other side is on another worker, as with plain threads in other languages. Measured on a 4-core x86-64 Linux machine:
+Waking a sleeping thread costs time, so workers help with tasks that compute more than with tasks that only pass small messages. Measured on a 4-core x86-64 Linux machine:
 
 | Program | 1 worker | Several workers | Rust with threads |
 | --- | --- | --- | --- |
 | Four CPU-bound tasks (recursive Fibonacci) | 0.68 s | 0.21 s (4) | 0.28 s |
-| 200 000 messages there and back over channels | 0.02 s | 0.95 s (2) | 0.96 s |
+| 200 000 messages there and back over channels | 0.03 s | 0.07 s (2) | 0.96 s |
 
-So use `workers(n)` for tasks that compute, and keep one worker for tasks that mostly pass small messages. This is why one worker is the default.
+So use `workers(n)` for tasks that compute. Tasks that mostly pass small messages do as well or better on one worker, which is why it is the default.
 
 ## Where threads work
 
-| System | Threads | Notes |
+| System | Threads | Memory |
 | --- | --- | --- |
-| Linux, x86-64 and AArch64 | yes | Each thread keeps its own cache of freed memory, so allocating does not queue on one lock. |
-| Windows, x86-64 and ARM64 | yes | Memory allocation and printing share one lock. |
-| macOS 13 or later, Apple silicon | yes | Memory allocation and printing share one lock. |
+| Linux, x86-64 and AArch64 | yes | Each thread keeps its own cache of freed memory. |
+| Windows, x86-64 and ARM64 | yes | Threads rarely wait for each other: freed blocks are kept in 16 lists, each with its own lock. |
+| macOS 13 or later, Apple silicon | yes | As on Windows. |
 | Interpreter (`--interp`) | no | Tasks take turns on one thread. |
 
 Pelago does not use `libc` for any of this: it asks each system for threads directly.
 
-The heap written in Pelago (`--heap=pelago`) is safe with threads, with one lock around it, so allocation-heavy threaded programs are much slower with it than with the default heap.
-
 ## Not finished
 
-- Workers share one queue of tasks: there are no per-worker queues or work stealing yet, and one lock guards the scheduler.
-- There is no parallel loop yet; start tasks in a `scope`.
-- Only Linux has the per-thread memory cache.
+- With several workers each channel has its own lock, so tasks on different channels do not wait for each other. Parking and waking tasks, and `lock`, `rwLock` and the other ways to wait, still share one scheduler lock.
+- Tasks that keep waiting for each other on several workers pay for both locks. In channel-heavy programs on one worker, a slowdown of 5 to 15% from the channel lock work has not been explained yet.
 
 ## Related
 
