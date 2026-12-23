@@ -11,13 +11,13 @@ The file is a strict, block-style subset of YAML, the same one Islet reads: `for
 format: 1
 fmt:
   indent: 4    # spaces per level, 1 to 8
-  width: 100   # 20 to 400; reserved for line wrapping
+  width: 100   # 20 to 400; longer lines are wrapped
 ```
 
 | Key | Default | Meaning |
 | --- | --- | --- |
 | `indent` | `4` | Spaces per indentation level, from 1 to 8. |
-| `width` | `100` | The line width, from 20 to 400. Reserved for line wrapping, which the formatter does not do yet. |
+| `width` | `100` | The line width, from 20 to 400. The formatter [wraps longer lines](./formatter.md) where it can. |
 
 Unknown sections and keys are errors that name the line, so a typo does not silently do nothing:
 

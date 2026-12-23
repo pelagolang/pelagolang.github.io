@@ -49,4 +49,4 @@ Every page in the library follows one shape, so you can find things without read
 
 **Platforms.** Behaviour is meant to be the same on the interpreter and on every native target unless a page says otherwise. Pages for the file system, clocks, environment and process list what differs per platform.
 
-**Names.** Types are lowercase. A std module is written `std.name`. Nested module paths such as `std.collections.deque` are planned; when a module gets one, its page names both spellings, because the flat name stays. Names that start `rt` belong to the runtime and are not part of the public interface.
+**Names.** Types are lowercase. A std module is written `std.name`. The collections have nested paths, such as `std.collections.deque`. Names that start `rt` belong to the runtime and are not part of the public interface.
