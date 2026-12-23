@@ -17,7 +17,7 @@ A `str` is valid while the text it views is alive. Keep the owning `string` arou
 
 ## Slicing
 
-`s[a..b]` is the bytes from `a` up to but not including `b`. `s[a..=b]` includes `b`, and `s[a..]` and `s[..b]` leave out one end. The result is a `str`. A range outside `0..len()` stops with `stopped: slice out of range`. The positions are bytes, and a position inside a multi-byte character is not detected.
+`s[a..b]` is the bytes from `a` up to but not including `b`. `s[a..=b]` includes `b`, and `s[a..]` and `s[..b]` leave out one end. The result is a `str`. A range outside `0..len()` stops with `stopped: slice out of range`. The positions are bytes. A slice never cuts a character in two: a position inside a multi-byte character stops with `stopped: slice splits a character`. To work on the bytes themselves, use `byteAt`, `bytes()` or `pushBytes!` on a `string`.
 
 ```pelago
 fn main() {
