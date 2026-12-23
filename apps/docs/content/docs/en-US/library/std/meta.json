@@ -5,6 +5,7 @@
     "hashes",
     "crypto",
     "public-key",
+    "certificates",
     "ciphers",
     "compress",
     "collections",
