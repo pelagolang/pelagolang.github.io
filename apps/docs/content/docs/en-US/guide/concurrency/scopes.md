@@ -31,6 +31,27 @@ fn main() {
 
 Both tasks read `xs` without moving it, because the scope cannot end before they do. Each changes a different variable.
 
+## Variables of a block inside the scope
+
+The scope waits for its tasks before the variables declared directly in it go away. A variable of a block *inside* it, such as a loop body or an `if`, is gone when that block ends, so a task has to take it with `sink`. Plain numbers, `bool` and `char` are copied and need nothing.
+
+```pelago
+fn main() {
+    scope s {
+        for i of 0..3 {
+            const label = "job #(i)"
+            s.spawn([sink label] () ~> print(label))
+        }
+    }
+}
+```
+
+```text
+job 0
+job 1
+job 2
+```
+
 ## The compiler rejects shared changes
 
 ```pelago error
