@@ -48,9 +48,24 @@ pelago build --lib-path=vendor -o app main.pel
 - On Linux and macOS the directories are written into the program, before the system's own places.
 - On Windows a program keeps no search path. `run` adds the directories for the program it starts; a built program looks beside itself and on `PATH`.
 
+## Linking C objects and static libraries
+
+A `@link` name that ends in `.o`, `.obj`, `.a` or `.lib` is a file that the compiler links into the program. There is no separate linker and no extra step.
+
+```pelago frag
+@link("shim.o")
+ext "C" fn twice(n: int32) -> int32
+```
+
+The file is looked for in the `--lib-path` directories, then beside the program's source. A bare name such as `@link("json")` is linked statically when a `--lib-path` directory holds `libjson.a` (or `json.lib` on Windows) and no shared library of that name.
+
+C that needs no C library gives a program that loads none. Calls into the C library are bound to the system's, and `memcpy`, `memset`, `memmove` and `memcmp` are built in. On Windows the `printf` and `scanf` families are not available to linked C.
+
+Not yet supported, each reported by name: thread-local storage, constructors, C++, link-time-optimisation objects, and MSVC libraries that need the MSVC runtime.
+
 ## Types
 
-Only types C understands may appear in the signature: the sized integers up to 64 bits (`int8` to `int64`, `uint8` to `uint64`, `int`), `float32`, `float64`, `bool`, `char`, `ptr`, a `@c struct` (below), and no result (or `never`, for a function such as `exit`). Strings, lists, closures, `option`, `result`, windows and the wide numbers are refused. `sink` does not apply to a foreign parameter.
+Only types C understands may appear in the signature: the sized integers up to 64 bits (`int8` to `int64`, `uint8` to `uint64`, `int`), `float32`, `float64`, `bool`, `char`, `ptr`, a `@c struct` (below), a [C function pointer](#c-function-pointers), and no result (or `never`, for a function such as `exit`). Strings, lists, closures, `option`, `result`, windows and the wide numbers are refused. `sink` does not apply to a foreign parameter.
 
 A C variadic function ends its parameters with a bare `...`. The extra arguments get C's default promotions (`float` becomes `double`, narrow integers become `int`):
 
@@ -62,7 +77,7 @@ Narrow integers and `bool` cross the boundary as 32-bit values extended by the c
 
 ## Structs
 
-A struct marked `@c` is laid out as C lays it out: fields in the order written, each at its natural alignment, with the padding C adds. Its fields are numbers, `bool`, `char`, `ptr`, other `@c struct`s and fixed arrays (`[T; N]`) of these. It has no type parameters and no `deinit`.
+A struct marked `@c` is laid out as C lays it out: fields in the order written, each at its natural alignment, with the padding C adds. Its fields are numbers, `bool`, `char`, `ptr`, C function pointers, other `@c struct`s and fixed arrays (`[T; N]`) of these. It has no type parameters and no `deinit`.
 
 It can be a parameter or a result, by value, and the compiler follows the platform's C rules for how the fields travel. An `inout` parameter is C's pointer to the struct.
 
@@ -80,7 +95,7 @@ fn main() {
 }
 ```
 
-`std.ffi` has `sizeOf<T>()` and `alignOf<T>()`, and `read<T>` reads a whole struct that C keeps behind a pointer. A C variadic function takes no struct by value. C unions and packed structs are not supported.
+`std.ffi` has `sizeOf<T>()` and `alignOf<T>()`, and `read<T>` reads a whole struct that C keeps behind a pointer. A C variadic function takes no struct by value. C unions, packed structs and C global variables are not supported.
 
 ## Callbacks
 
@@ -109,9 +124,35 @@ fn main() {
 }
 ```
 
-- The function type takes at most four numbers, `bool`s, `char`s or `ptr`s by value and gives one of these or nothing.
+- The function type takes any number of numbers, `bool`s, `char`s, `ptr`s or `@c struct`s by value and gives one of these or nothing.
 - The argument is a plain function: not a closure, a method, a generic or an `async fn`. To carry data into a callback, pass it through the `ptr` argument that C libraries provide for this.
 - A callback runs on the thread that made the foreign call. A thread that C creates itself must not call into Pelago yet.
+
+## C function pointers
+
+The type `ext "C" fn(parameters) -> result` is a pointer to a function that follows C's calling convention. It is one address wide, and can be a `@c struct` field, a parameter, a result or a variable. It takes and gives numbers, `bool`s, `char`s, `ptr`s, `@c struct`s and other C function pointers.
+
+```text
+@c struct ops {
+    add: ext "C" fn(int32, int32) -> int32
+}
+
+fn add(a: int32, b: int32) -> int32 = a + b
+
+fn main() {
+    const t = ops { add: add }
+    print(unsafe { t.add(2, 3) })   /// 5
+
+    const f: ext "C" fn(int32, int32) -> int32 = add
+    const p = f to ptr
+    const back = unsafe { p to ext "C" fn(int32, int32) -> int32 }
+    print(unsafe { back(1, 1) })   /// 2
+}
+```
+
+- A value of this type is the name of a top-level function (not a closure), or a pointer that C gave you.
+- Calling one needs `unsafe`, and so does making one from a `ptr`. Turning one into a `ptr` does not.
+- Check a pointer that may be C's `NULL` with [`ffi.isNull`](../../library/std/system/ffi.md) before you call it.
 
 ## Out-parameters with `inout`
 

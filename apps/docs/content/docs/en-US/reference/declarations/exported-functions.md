@@ -69,6 +69,7 @@ A top-level function with a body, with any number of parameters. It has no type 
 | `float64`, `float32` | `double`, `float` | the same |
 | `bool`, `ptr` | `bool`, `void *` | the same |
 | a `@c struct` | the struct, by value | the same |
+| a [C function pointer](./foreign-functions.md#c-function-pointers) | a function pointer type, declared in the header | the same |
 | `string` | `const char *` | `char *`, which the caller frees |
 | `slice<T>` | `const T *name, int64_t name_len` | not supported |
 | `inout` `slice<T>` | `T *name, int64_t name_len` | not supported |
@@ -121,5 +122,5 @@ For an error the host should handle, return it: a status code, with the result w
 
 - One thread at a time runs Pelago code. Calls from several threads are safe and wait for each other.
 - Output from `print` is written when the outermost call returns.
-- A library cannot start threads yet.
+- A library cannot start threads yet, nor link C objects or static libraries.
 - A `main` function is not run.

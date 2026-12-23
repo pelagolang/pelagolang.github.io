@@ -13,6 +13,7 @@ An interface lists methods a type can provide. `core` declares the ones the lang
 | `hash : eq` | `fn hash(self) -> int` | map keys, set members | [hash](./hash.md) |
 | `clone` | `fn clone(self) -> Self` | `copy` on an `obj` | [clone](./clone.md) |
 | `add` `sub` `mul` `div` `rem` `neg` | `fn add(self, other: Self) -> Self` and so on | `+ - * / %` and unary `-` | [operators](./operators.md) |
+| `floating`, `integer` | none, built into the number types | arithmetic and literals in generic code | [generics](../../../guide/types/generics.md) |
 | `converts<E>` | `fn convert(self) -> E` | `?` between error types | [converts](./converts.md) |
 
 ## What each kind of type has
@@ -30,7 +31,7 @@ An interface lists methods a type can provide. `core` declares the ones the lang
 A generic function can require an interface with a bound, and a list can hold values of different types through `any`:
 
 ```pelago
-fn biggest<T: order>(a: T, b: T) -> T = a > b ? a : b
+fn biggest<T: order>(a: T, b: T) -> T = a > b ? copy a : copy b
 
 fn show_all(xs: [any show]) {
     for x of xs {

@@ -3,7 +3,7 @@ title: Coroutines
 description: "coroutine and yielder: a function that produces values one at a time, with next, iter, emit and cancellation."
 ---
 
-A `coroutine<T>` runs a function that hands out values one at a time. The body receives a `yielder`, and `emit` gives a value to whoever called `next()` and waits to be asked for the next. It is the tool for generators: sequences produced lazily, with the state kept in ordinary local variables.
+A `coroutine<T>` runs a function that hands out values one at a time. The body receives a `yielder`, and `emit` gives a value to whoever called `next()` and waits to be asked for the next. It is the tool for generators: sequences produced lazily, with the state kept in ordinary local variables. When a `for` loop is all that reads the values, a function with [`yield`](../../library/core/collections/iter.md) is simpler and allocates nothing; a coroutine is the form you can keep and step with `next()`.
 
 ```pelago
 fn main() {

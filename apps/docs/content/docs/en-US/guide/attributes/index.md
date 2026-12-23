@@ -41,7 +41,7 @@ fn main() {
 ```
 
 ```text
-main:1:2: error: unknown attribute `@bogus`; the attributes are `@c`, `@link`, `@symbol`, `@derive`, `@json`, `@regex`, `@checkfree`, `@inline_always`, `@leaf`, `@meta_limit`
+main:1:2: error: unknown attribute `@bogus`; the attributes are `@c`, `@link`, `@symbol`, `@indirect`, `@export`, `@derive`, `@json`, `@regex`, `@checkfree`, `@inline_always`, `@leaf`, `@meta_limit`
 ```
 
 ```pelago error
@@ -52,7 +52,7 @@ fn main() {}
 ```
 
 ```text
-main:1:9: error: `nothing` cannot be derived; the derivable words are clone, eq, hash, order, show, fromJson, toJson
+main:1:9: error: `nothing` cannot be derived; the derivable words are clone, debug, eq, hash, order, show, fromJson, toJson
 ```
 
 ## The promises are checked on the optimised code

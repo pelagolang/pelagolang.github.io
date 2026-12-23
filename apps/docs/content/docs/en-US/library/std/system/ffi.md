@@ -40,6 +40,18 @@ The names read like the C header and stay right on every target.
 | `ffi.sizeOf<T>()` | `int` | The size of a `T` in bytes; for a [`@c struct`](../../../reference/declarations/foreign-functions.md), what C's `sizeof` says. |
 | `ffi.alignOf<T>()` | `int` | The alignment of a `T` in bytes. |
 
+## Null, addresses and blocks
+
+| Function | Result | Notes |
+| --- | --- | --- |
+| `ffi.nullPtr()` | `ptr` | C's `NULL`. |
+| `ffi.isNull(p)` | `bool` | Check what a foreign function gives before you read through it. |
+| `ffi.offset(p, bytes)` | `ptr` | `unsafe fn`. The address `bytes` past `p`, or before it when negative. Nothing checks it. |
+| `ffi.data(xs)` | `ptr` | `unsafe fn`. The first element of a list or slice, for C to read. Valid while the list lives and does not grow. |
+| `ffi.dataMut(xs!)` | `ptr` | `unsafe fn`. The same, for C to write. C must stay inside `xs.len()` elements. |
+| `ffi.buffer(size)` | `buffer` | A zeroed block of `size` bytes, freed when it goes out of scope. |
+| `b.ptr()`, `b.len()` | `ptr`, `int` | The address and size of a buffer. |
+
 ## The error number
 
 `ffi.errno()` gives C's `errno` of this thread: what the last foreign call that failed left. Read it right after the call. (It uses `__errno_location` on Linux, `__error` on macOS and `_errno` on Windows.)

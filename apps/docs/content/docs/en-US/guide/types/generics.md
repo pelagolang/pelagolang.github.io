@@ -14,7 +14,7 @@ struct stack<T> {
 }
 
 fn largest<T: order>(a: T, b: T) -> T {
-    a > b ? a : b
+    a > b ? copy a : copy b
 }
 
 fn main() {
@@ -43,6 +43,23 @@ fn main() {
 
 ```text
 main:4:18: error: this has type `{float}`, but `{integer}` is expected
+```
+
+## Copying a `T`
+
+Generic code does not know what `T` will be, so it treats it as a value with one owner. Taking a `T` from somewhere that keeps it, such as a list element or a parameter you only read, needs `copy`. No bound is needed: each instance copies the way its type does, bytes for a number, a new buffer for a `string`, `clone` for a type that has one.
+
+```pelago
+fn first<T>(xs: [T]) -> T = copy xs[0]
+
+fn main() {
+    const names = ["ada", "linus"]
+    print(first(names), first([4, 5]), names)
+}
+```
+
+```text
+ada 4 ["ada", "linus"]
 ```
 
 ## Generic types
@@ -80,12 +97,53 @@ fn main() {
 true false
 ```
 
+## Numeric code
+
+Two bounds stand for whole families of numbers: `floating` is every float width (`float16` to `float256`) and `integer` is every integer width, signed and unsigned. Arithmetic works on `T`, and so do literals.
+
+```pelago
+fn area<T: floating>(r: T) -> T = r * r * math.pi
+
+fn gcd<T: integer>(a: T, b: T) -> T {
+    var x = a
+    var y = b
+    while y != 0 {
+        const r = x % y
+        x = y
+        y = r
+    }
+    return x
+}
+
+fn main() {
+    const wide: float128 = 2.0
+    print(area(2.0), area(wide))
+    print(gcd(48, 18))
+}
+```
+
+```text
+12.566370614359172 12.566370614359172953850573533118011
+6
+```
+
+What a generic body may use:
+
+| | `T: floating` | `T: integer` |
+| --- | --- | --- |
+| `+ - * / %`, `op=`, comparisons, `print` | yes | yes |
+| unary `-`, `math.abs`, `math.signum` | yes | no, `T` may be unsigned |
+| literals | float literals, rounded to `T` | `0` to `127`, which fits every width |
+| conversions | `n to T` from an integer | none |
+
+Both are built into the number types, so your own types cannot implement them. A single operator bound such as `T: mul` also works on numbers, but takes no literals. The bit operators, shifts, `**` and the wrapping operators are not available on a generic `T`.
+
 ## where clauses
 
 A `where` after the signature moves the bounds out of the angle brackets, which reads better when there are many:
 
 ```pelago
-fn pick<T, U>(a: T, b: U) -> T where T: order = a
+fn pick<T, U>(a: T, b: U) -> T where T: order = copy a
 
 fn main() {
     print(pick(1, "x"))

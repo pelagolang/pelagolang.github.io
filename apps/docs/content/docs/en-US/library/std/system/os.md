@@ -65,7 +65,7 @@ true
 
 ## Trimming memory
 
-A program frees memory long before the system takes it back: the allocator keeps freed blocks on lists for reuse, so the process stays as large as its peak. `os.trimMemory()` finds the parts of the allocator whose blocks are all free and gives them back to the system, and returns the size it gave back. On Linux these are 64 KiB spans: their pages are marked dead, and the allocator uses the spans again when it needs them. On Windows and macOS they are the 1 MiB chunks the allocator takes from the system: a chunk whose carved blocks are all free is released. Memory reads as zero as always.
+A program frees memory long before the system takes it back: the allocator keeps freed blocks on lists for reuse, so the process stays as large as its peak. `os.trimMemory()` finds the parts of the allocator whose blocks are all free and gives them back to the system, and returns the size it gave back. On Linux these are 64 KiB spans: their pages are marked dead, and the allocator uses the spans again when it needs them. On Windows and macOS, which get the allocator written in Pelago, each block size has a region of its own, and a region is given back once every block in it is free. Memory reads as zero as always.
 
 ```pelago
 import std.os
@@ -86,9 +86,9 @@ fn main() {
 true
 ```
 
-Call it after a burst, not in a loop: reusing a trimmed span costs page faults again, which is why nothing trims by itself. Nothing the program can see changes except how much memory the system counts for it. Only whole spans or chunks come back, so blocks that share one with a live block stay. `os.trimStack()` does the same for the stack below the function that calls it; it returns the bytes of address space it advised, most of which were never touched.
+Call it after a burst, not in a loop: reusing a trimmed span costs page faults again, which is why nothing trims by itself. Nothing the program can see changes except how much memory the system counts for it. Only whole spans or regions come back, so blocks that share one with a live block stay. `os.trimStack()` does the same for the stack below the function that calls it; it returns the bytes of address space it advised, most of which were never touched.
 
-`os.trimMemory()` works on Linux (x86-64 and AArch64), Windows and macOS. `os.trimStack()` works on Linux only, and only for the program's own stack, not a task's. In the interpreter, and with `--heap=pelago`, both return 0 and change nothing.
+`os.trimMemory()` works on Linux (x86-64 and AArch64), Windows and macOS. `os.trimStack()` works on the same platforms, for the program's own stack only, not that of a task or thread. In the interpreter both return 0. `--heap=pelago` on Linux, which is experimental, trims like Windows and macOS do.
 
 ## Not available yet
 
