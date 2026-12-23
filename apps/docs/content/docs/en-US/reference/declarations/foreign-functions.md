@@ -164,7 +164,13 @@ A struct marked `@vector` crosses the boundary as one C vector, such as `__m128`
 ext "C" fn add4(a: f4, b: f4) -> f4
 ```
 
-C's `long double` is `ffi.clongdouble` from [`std.ffi`](../../library/std/system/ffi.md), with `ffi.toLongDouble` and `ffi.fromLongDouble` to convert from and to `float128`. It is a `double` on Windows and ARM64 macOS, binary128 on ARM64 Linux, and the 80-bit x87 format on x86-64 Linux and macOS, where converting from `float128` rounds. Libraries built with MinGW use the 80-bit format on Windows and are not covered.
+C's `long double` is `ffi.clongdouble` from [`std.ffi`](../../library/std/system/ffi.md), with `ffi.toLongDouble` and `ffi.fromLongDouble` to convert from and to `float128`. It is a `double` on Windows and ARM64 macOS, binary128 on ARM64 Linux, and the 80-bit x87 format on x86-64 Linux and macOS, where converting from `float128` rounds.
+
+A library built with MinGW's GCC uses the 80-bit format on x86-64 Windows too, while MSVC and Clang for MSVC use `double`. Pelago cannot tell which compiler built a library, so for a MinGW one you write `ffi.mingwlongdouble`, with `ffi.toMingwLongDouble` and `ffi.fromMingwLongDouble`. An exported function that takes or returns it appears as `long double` in the C header, which then refuses to compile where `long double` is not 80 bits.
+
+```text
+ext "C" fn third(x: ffi.mingwlongdouble) -> ffi.mingwlongdouble
+```
 
 These three cannot be fields of a `@c struct`.
 
