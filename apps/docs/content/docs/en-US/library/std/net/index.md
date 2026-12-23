@@ -1,6 +1,6 @@
 ---
 title: Networking
-description: IP addresses, TCP, UDP and host names.
+description: IP addresses, TCP, UDP, host names, web addresses and HTTP.
 ---
 
 | Module | Holds |
@@ -9,6 +9,8 @@ description: IP addresses, TCP, UDP and host names.
 | [`std.net.tcp`](tcp) | `listener` and `stream` |
 | [`std.net.udp`](udp) | `socket`, for datagrams |
 | [`std.net.dns`](dns) | Host names to addresses |
+| [`std.url`](url) | Web addresses |
+| [`std.http`](http) | An HTTP/1.1 client and server |
 
 `std.net.ip` only parses, formats and compares, so it works everywhere. Sockets work in native programs on Linux, macOS and Windows. The interpreter has no sockets, so their calls give an `io_error` there; `pelago run` interprets on macOS, so use `pelago run --native` or `pelago build`. TLS is not built yet.
 
