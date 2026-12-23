@@ -65,7 +65,7 @@ Not yet supported, each reported by name: thread-local storage, constructors, C+
 
 ## Types
 
-Only types C understands may appear in the signature: the sized integers up to 64 bits (`int8` to `int64`, `uint8` to `uint64`, `int`), `float32`, `float64`, `bool`, `char`, `ptr`, a `@c struct` (below), a [C function pointer](#c-function-pointers), and no result (or `never`, for a function such as `exit`). Strings, lists, closures, `option`, `result`, windows and the wide numbers are refused. `sink` does not apply to a foreign parameter.
+Only types C understands may appear in the signature: the sized integers up to 128 bits (`int8` to `int128`, `uint8` to `uint128`, `int`), `float32`, `float64`, `float128`, `bool`, `char`, `ptr`, a `@c struct` (below), a [C function pointer](#c-function-pointers), and no result (or `never`, for a function such as `exit`). Strings, lists, closures, `option`, `result`, windows, `float16`, `int256` and `float256` are refused. `sink` does not apply to a foreign parameter.
 
 A C variadic function ends its parameters with a bare `...`. The extra arguments get C's default promotions (`float` becomes `double`, narrow integers become `int`):
 
@@ -96,6 +96,24 @@ fn main() {
 ```
 
 `std.ffi` has `sizeOf<T>()` and `alignOf<T>()`, and `read<T>` reads a whole struct that C keeps behind a pointer. A C variadic function takes no struct by value. C unions, packed structs and C global variables are not supported.
+
+## 128-bit numbers, vectors and `long double`
+
+`int128` and `uint128` are C's `__int128` and `unsigned __int128`. `float128` is `__float128` on x86-64 Linux, and the `long double` of ARM64 Linux; C has no such type on macOS and Windows.
+
+A struct marked `@vector` crosses the boundary as one C vector, such as `__m128` or `float32x4_t`. Its fields are 8 or 16 bytes of one number type (`float32`, `float64` or a sized integer). Pelago adds no vector arithmetic to it.
+
+```text
+@vector struct f4 { v: [float32; 4] }
+
+ext "C" fn add4(a: f4, b: f4) -> f4
+```
+
+C's `long double` is `ffi.clongdouble` from [`std.ffi`](../../library/std/system/ffi.md), with `ffi.toLongDouble` and `ffi.fromLongDouble` to convert from and to `float128`. It is a `double` on Windows and ARM64 macOS, binary128 on ARM64 Linux, and the 80-bit x87 format on x86-64 Linux and macOS, where converting from `float128` rounds. Libraries built with MinGW use the 80-bit format on Windows and are not covered.
+
+These three cannot be fields of a `@c struct`.
+
+C's `_Complex float` and `_Complex double` travel like a struct of two numbers, so declare a `@c struct` with `re` and `im` fields. A callback that C gives a `va_list` can take it as a `ptr` and hand it to a function such as `vsnprintf`; use it only once.
 
 ## Callbacks
 
