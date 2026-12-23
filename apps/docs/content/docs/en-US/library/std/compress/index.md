@@ -1,6 +1,6 @@
 ---
 title: Compression
-description: "gzip, zlib, DEFLATE, Zstandard and LZ4, written in Pelago."
+description: "gzip, zlib, DEFLATE, Zstandard, LZ4 and Brotli, written in Pelago."
 ---
 
 These modules compress and decompress data. They are written in Pelago, with no C library, so they behave the same on every system.
@@ -12,6 +12,7 @@ These modules compress and decompress data. They are written in Pelago, with no 
 | [`std.compress.flate`](./flate.md) | Raw DEFLATE, with no wrapper. |
 | [`std.compress.zstd`](./zstd.md) | Zstandard, decompression only. |
 | [`std.compress.lz4`](./lz4.md) | LZ4 frames and blocks. |
+| [`std.compress.brotli`](./brotli.md) | Brotli, decompression only. |
 
 `std.compress` holds what they share.
 
