@@ -42,6 +42,8 @@ fn answer(sink socket: tcp.stream) -> void ! error {
 
 `finish!()` says that nothing was cut off. A connection that ends without it gives an `unexpectedEof` error, and `lastError()` holds the detail of a protocol failure. A deadline set on the socket covers the handshake.
 
+`readable!()` waits until a read would not wait, under the same deadline. `isIdle!()` says whether an idle connection is still fit to use: false once the other side has closed it or sent something unasked.
+
 There is no switch that turns certificate checking off. For a test server or a private authority, trust its certificate: `x509.roots.only(certificate)`, or `roots.addPem!(text)`.
 
 ## Without a socket
