@@ -39,6 +39,8 @@ Call it in `main` before the first `spawn`. It gives back the number of threads 
 
 With more than one worker, tasks and `main` really run at the same time. What they share must go through channels, `lock`, `atomic` or `shared`, as before: the rules that stop two tasks from changing one variable already hold. Each worker has its own queue of tasks that can go on, and a worker with nothing to do takes tasks from the queues of busy ones, so a task may continue on a different worker after it waits. A program still ends when `main` returns, and a deadlock is still reported.
 
+A module `var` is seen by every thread. In a program that calls `workers`, changing one that is not a number, `bool` or `char` is a compile error, because two threads changing a list or a string would corrupt memory. Put shared state behind `lock`, `rwlock` or `atomic`. A number in one can still lose updates when several threads change it.
+
 ## Parallel loops
 
 `par_for(n, body)` calls `body(i)` for every `i` from 0 up to, but not including, `n`, shares the calls among the workers, and returns once all of them have run:
