@@ -14,7 +14,7 @@ description: "The 64-bit signed integer: literals, checked arithmetic, wrapping,
 | Binary | `0b101` |
 | Octal | `0o17` |
 
-Underscores may separate digits. A literal takes the integer type the context asks for (`const b: uint8 = 200`), and is an `int` otherwise. A literal that does not fit its type is an error at compile time. Every machine integer type has the constants `MIN`, `MAX` and `BITS`: `int.MAX` is `9223372036854775807`, `uint8.MAX` is `255`, `int32.BITS` is `32`. The compiler works them out from the width of the type.
+Underscores may separate digits. A literal takes the integer type the context asks for (`const b: uint8 = 200`), and is an `int` otherwise. A literal that does not fit its type is an error at compile time. Every integer type has the constants `MIN`, `MAX` and `BITS`: `int.MAX` is `9223372036854775807`, `uint8.MAX` is `255`, `int32.BITS` is `32`. The compiler works them out from the width of the type.
 
 ## Arithmetic
 
@@ -59,7 +59,7 @@ arithmetic overflow
 
 ## Constants
 
-`MIN`, `MAX` and `BITS` exist on `int`, `int8` to `int64`, `uint`, `uint8` to `uint64` and `byte`. `MIN` and `MAX` have the type itself, `BITS` is an `int`. Type the name of the type, a dot and the constant; the language server completes them.
+`MIN`, `MAX` and `BITS` exist on every integer type: `int`, `int8` to `int256`, `uint`, `uint8` to `uint256` and `byte`. `MIN` and `MAX` have the type itself, `BITS` is an `int`. Type the name of the type, a dot and the constant; the language server completes them.
 
 ```pelago
 fn main() {
@@ -198,10 +198,6 @@ fn main() {
 ff -1010
 -4 1 -3
 ```
-
-## Not finished
-
-- The constants `MIN`, `MAX` and `BITS` exist for the machine integers but not yet for `int128` and the wider types.
 
 ## Related
 
