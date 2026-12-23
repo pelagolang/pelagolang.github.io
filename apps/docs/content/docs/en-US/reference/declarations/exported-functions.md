@@ -1,9 +1,9 @@
 ---
 title: Exported functions
-description: "Build a shared library in Pelago and call it from C, Python and other languages."
+description: "Build a shared or static library in Pelago and call it from C, Python and other languages."
 ---
 
-`@export` marks a function that other languages can call, and `pelago build --lib` builds a shared library of them with a C header.
+`@export` marks a function that other languages can call, and `pelago build --lib` builds a shared library of them with a C header. `--lib=static` builds a [static library](#static-libraries) instead.
 
 ```text
 /// calc.pel
@@ -45,6 +45,22 @@ cc main.c -L. -lcalc -Wl,-rpath,. -o main
 ```
 
 On Windows, keep the DLL beside the program. `pelago build --lib` writes no import library (`.lib`), so link against the DLL itself with MinGW, or load it with `LoadLibrary`.
+
+## Static libraries
+
+```text
+pelago build --lib=static calc.pel
+```
+
+| System | Library | Link with it |
+| --- | --- | --- |
+| Linux | `libcalc.a` | `cc main.c libcalc.a -o main` |
+| Windows | `calc.lib` | `cl main.c calc.lib advapi32.lib` |
+| macOS | `libcalc.a` | `cc main.c libcalc.a -o main` |
+
+The header is the same. The code is copied into the program that links it, so there is no library file to ship, and each Pelago static library carries its own copy of the runtime. The library sets itself up before `main` runs. With a C library other than glibc on Linux, the program's arguments are not available to Pelago code.
+
+C objects and static libraries named with `@link` go into the archive beside the Pelago code. The system libraries that the code calls are yours to add to the link, such as `-lm`.
 
 ## Calling it from Python
 
@@ -122,5 +138,6 @@ For an error the host should handle, return it: a status code, with the result w
 
 - One thread at a time runs Pelago code. Calls from several threads are safe and wait for each other.
 - Output from `print` is written when the outermost call returns.
-- A library cannot start threads yet, nor link C objects or static libraries.
+- A library cannot start threads yet.
+- A shared library cannot link C objects or static libraries yet. A static library can.
 - A `main` function is not run.
