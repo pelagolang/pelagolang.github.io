@@ -143,8 +143,8 @@ No field of a union may be or hold a `bool` or a `char`, because some bytes are 
 
 A `@packed`, `@align` or `@union` struct, or a struct that holds one, is not passed to or returned from C by value, since platforms disagree on how that is done. Take it with `inout`, which gives C its address:
 
-```text
-ext "C" fn packed_step(p: inout head)
+```pelago frag
+ext "C" fn packed_step(inout p: head)
 ```
 
 ## Callbacks
