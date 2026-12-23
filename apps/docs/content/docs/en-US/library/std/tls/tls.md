@@ -20,7 +20,8 @@ fn main() -> void ! error {
     var socket = dns.connect("example.com", 443)?
     var c = tls.client(socket!!, "example.com")?
     io.writeAll(c!, "GET / HTTP/1.0\r\nHost: example.com\r\n\r\n".bytes().toList())?
-    print(io.readToEnd(c!)?.len() > 0)
+    const answer = io.readToEnd(c!)?
+    print(answer.len() > 0)
 }
 ```
 
@@ -29,6 +30,7 @@ A server loads its certificate chain and key from PEM and answers each accepted 
 ```pelago
 import std.fs
 import std.io
+import std.net.ip
 import std.net.tcp
 import std.tls
 
@@ -37,6 +39,11 @@ fn answer(sink socket: tcp.stream) -> void ! error {
     var c = tls.serve(socket!!, tls.server_config { identity: id, alpn: ["http/1.1"] })?
     io.writeText(c!, "hello\n")?
     c.finish!()?
+}
+
+fn main() -> void ! error {
+    var listener = tcp.listen(ip.endpoint { address: ip.any(), port: 8443 })?
+    answer(listener.accept!()?)?
 }
 ```
 
