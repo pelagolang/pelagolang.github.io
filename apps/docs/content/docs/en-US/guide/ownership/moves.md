@@ -97,6 +97,47 @@ fn main() {
 
 You cannot move an element out of a list, map or struct field, because the container would be left with a hole. Use `copy`, or an operation that removes it properly such as `pop!`, `remove!` or `take!!`. See [Values and copies](./values-and-copies.md#copying-out-of-a-container).
 
+## Taking a value apart
+
+A `const` or `var` pattern over a tuple or a plain struct gives each name its own part. Each one can be moved on by itself.
+
+```pelago
+struct reader {
+    name: string
+    data: [int]
+}
+
+fn main() {
+    const reader { name, data } = reader { name: "a", data: [1, 2] }
+    var kept: [[int]] = []
+    kept.push!(sink data)
+    print(name, kept)
+}
+```
+
+```text
+a [[1, 2]]
+```
+
+A struct with `deinit` is released as one value, and so are an `obj` and a list. A name taken from one of these only views it, so moving it on needs `copy`.
+
+```pelago error
+struct file {
+    lines: [string]
+    deinit { print("closed") }
+}
+
+fn main() {
+    var kept: [[string]] = []
+    const file { lines } = file { lines: ["x"] }
+    kept.push!(sink lines)
+}
+```
+
+```text
+main:9:21: error: `lines` is part of another value, so it cannot be moved out; write `copy lines`
+```
+
 ## Edge cases
 
 - A moved-from variable declared with `var` may be assigned a new value and then used again.

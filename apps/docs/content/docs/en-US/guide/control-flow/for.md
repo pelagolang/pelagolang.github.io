@@ -88,6 +88,23 @@ fn main() {
 `x` only views part of another value; bind it with `inout x` to change it
 ```
 
+## The source stays as it is
+
+A loop holds what it walks until it ends. Its body cannot grow, shrink, clear, replace or give away that list, map or text, and cannot call a closure that does. Writing plain data in place, such as `xs[i] = x + 1` on a list of `int`, is allowed.
+
+```pelago error
+fn main() {
+    var xs = ["a", "b"]
+    for x of xs {
+        xs.push!(copy x)
+    }
+}
+```
+
+```text
+`xs` cannot be changed while a `for` loop goes over it; collect the changes and make them after the loop, or loop over `copy xs`
+```
+
 ## Empty and reversed ranges
 
 A range whose start is not below its end has no elements, so the body never runs. `for i of 5..2` prints nothing. Walk backwards with a negative [step](./ranges.md#step) or `.iter().reversed()`.

@@ -11,5 +11,7 @@ A module is a list of declarations. Their **order does not matter**: a function 
 | `fn`, parameters, results, `never` | [Functions](./functions.md) |
 | `struct`, `enum`, `interface`, `impl`, `obj` | [Type declarations](./types.md) |
 | `import`, `use`, `pub import` | [Imports](./imports.md) |
+| `ext "C" fn` | [Foreign functions](./foreign-functions.md) |
+| `@export fn` | [Exported functions](./exported-functions.md) |
 
 Attributes such as `@inline_always` go before a declaration; see [Attributes](../../guide/attributes/index.md).
