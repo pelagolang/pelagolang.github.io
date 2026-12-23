@@ -95,7 +95,7 @@ fn main() {
 }
 ```
 
-`std.ffi` has `sizeOf<T>()` and `alignOf<T>()`, and `read<T>` reads a whole struct that C keeps behind a pointer. A C variadic function takes no struct by value. C global variables are not supported.
+`std.ffi` has `sizeOf<T>()` and `alignOf<T>()`, and `read<T>` reads a whole struct that C keeps behind a pointer. A C variadic function takes no struct by value.
 
 ### Packed and aligned structs
 
@@ -152,6 +152,21 @@ A `@packed`, `@align` or `@union` struct, or a struct that holds one, is not pas
 ext "C" fn packed_step(inout p: head)
 ```
 
+## Global variables
+
+`ext "C" var name: T` declares a variable that a C library keeps. The program reads and writes C's own storage, not a copy. `@link` and `@symbol` work as they do on a function.
+
+```pelago frag
+ext "C" var optind: int32
+
+fn firstArgument() -> int32 = unsafe { optind }
+```
+
+- The type is one that C understands, including a `@c struct`, a fixed array and a C function pointer. There is no initial value.
+- Reading or writing it needs `unsafe`, because C may change it at any time and nothing stops two threads from doing so at once.
+- A variable that C declares `const` is declared with `var` too. Writing to it is a fault.
+- A variable that C keeps per thread, such as `errno`, cannot be declared this way. For `errno` use [`std.ffi`](../../library/std/system/ffi.md).
+
 ## Callbacks
 
 A foreign parameter may have a function type. The argument for it is the name of a top-level function, and C calls that function:
@@ -181,7 +196,7 @@ fn main() {
 
 - The function type takes any number of numbers, `bool`s, `char`s, `ptr`s or `@c struct`s by value and gives one of these or nothing.
 - The argument is a plain function: not a closure, a method, a generic or an `async fn`. To carry data into a callback, pass it through the `ptr` argument that C libraries provide for this.
-- A callback runs on the thread that made the foreign call. A thread that C creates itself must not call into Pelago yet.
+- A callback may run on the thread that made the foreign call or on a thread that C created, such as a pool or an audio thread. On a thread that C created it must not `spawn`, `await` or use channels; the compiler does not check this yet. Guard data that several threads share, as you would in C.
 
 ## C function pointers
 
