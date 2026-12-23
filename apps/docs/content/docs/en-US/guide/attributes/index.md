@@ -22,6 +22,8 @@ fn sum(xs: [int]) -> int { 0 }
 | `@inline_always` | `fn` | The function is copied into every call; the build fails if a call is left. | [inline_always](./inline-always.md) |
 | `@meta_limit(n)` | `const` | Raise the step budget of the compile-time call that initialises it. | [meta_limit](./meta-limit.md) |
 | `@c` | `struct` | Lay the struct out as C does, so it can cross a foreign call. | [Foreign functions](../../reference/declarations/foreign-functions.md) |
+| `@packed`, `@align(n)` | `@c struct` | Drop the padding, or raise the alignment to `n`. | [Foreign functions](../../reference/declarations/foreign-functions.md#packed-and-aligned-structs) |
+| `@union` | `@c struct` | Make the fields share the same bytes, as a C union does. | [Foreign functions](../../reference/declarations/foreign-functions.md#unions) |
 | `@link("name")`, `@symbol("name")` | `ext "C" fn` | Name the library and the exported symbol of a foreign function. | [Foreign functions](../../reference/declarations/foreign-functions.md) |
 | `@indirect` | `ext "C" fn` | Declare a function by its signature, to call an address. | [std.ffi.library](../../library/std/system/ffi-library.md) |
 | `@export`, `@export("name")` | `fn` | Let other languages call the function in a shared library. | [Exported functions](../../reference/declarations/exported-functions.md) |
