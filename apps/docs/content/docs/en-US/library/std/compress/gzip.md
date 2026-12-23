@@ -1,6 +1,6 @@
 ---
 title: std.compress.gzip
-description: Reading gzip data.
+description: Reading and writing gzip data.
 ---
 
 ```text
@@ -23,6 +23,34 @@ fn main() -> void ! compress_error {
 ```
 
 A file may hold several members one after another. `decompress` and `reader` give them all as one, as `gzip -d` does. The CRC-32 and length of each member are checked.
+
+## Writing a file
+
+```pelago
+import std.io
+import std.compress.gzip
+import { level } = std.compress
+
+fn pack(text: str) -> [byte] ! io_error {
+    var w = gzip.writer(io.cursorNew(), level.balanced)
+    io.writeAll(w!, text.bytes().toList()[..])?
+    const done = w.finish!!()?
+    ok(done.bytes())
+}
+
+fn main() -> void ! error {
+    const packed = pack("hello")?
+    print(gzip.decompress(packed, 1024)?)
+}
+```
+
+```text
+[104, 101, 108, 108, 111]
+```
+
+For a file, give the writer `fs.create(path)?` in place of the cursor. For bytes in memory, `gzip.compress(data, level)` does it in one call.
+
+To set the header, use `gzip.writerWith(inner, level, header)`, with a `gzip.header` holding the fields described below.
 
 ## Reading a file
 
