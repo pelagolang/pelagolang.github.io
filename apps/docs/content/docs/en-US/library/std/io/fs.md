@@ -100,7 +100,7 @@ AB23456789
 | Function | Result | Notes |
 | --- | --- | --- |
 | `fs.exists(path)` | `bool` | Whether the path exists. It never fails. |
-| `fs.metadata(path)` | `fs.file_info ! io_error` | A `size` in bytes and a `kind`: `fs.file_kind.file`, `dir` or `other`. A link is followed. |
+| `fs.metadata(path)` | `fs.file_info ! io_error` | A `size` in bytes and a `kind`: `fs.file_kind.file`, `dir` or `other`. A link is followed, so `kind` is never `symlink` here. |
 | `fs.createDir(path)` | `void ! io_error` | Make one folder. |
 | `fs.createDirs(path)` | `void ! io_error` | Make a folder and any missing parents. A folder that is already there, even one another process makes at the same moment, is not an error. |
 | `fs.removeFile(path)` | `void ! io_error` | Delete a file. |
@@ -112,6 +112,32 @@ AB23456789
 | `fs.readLink(path)` | `string ! io_error` | The text of a symbolic link, as it was made. A path that is not a link is an `invalid` error. On Windows only symbolic links are read (a junction is not one). |
 | `fs.canonicalize(p)` | `string ! io_error` | The real path: absolute, `.` and `..` resolved, every link replaced by what it points to. The path must exist. More than 40 links on the way (a loop) is an `other` error with code 40. Drive letters are kept on Windows. |
 | `fs.readDir(path)` | `[string] ! io_error` | The names in a folder, sorted. |
+| `fs.symlinkKind(path)` | `fs.file_kind ! io_error` | What the path itself is: `file`, `dir`, `other` or `symlink`. A link is not followed. |
+| `fs.walk(dir)` | `[fs.walk_entry] ! io_error` | Everything below a folder, depth first, each folder's names sorted and a folder before its contents. An entry has `path`, `name` and `kind`. Links are listed, never followed. |
+| `fs.removeAll(path)` | `void ! io_error` | Delete a file, or a folder with everything in it. A link is deleted, not what it points to. It stops at the first failure, and it is not safe against another program swapping a folder for a link while it runs. |
+| `fs.tempDir(prefix)` | `fs.temp_dir ! io_error` | A new folder in `env.tempDir()`. It is deleted, with its contents, when the value goes away. |
+| `fs.tempFile(prefix, suffix)` | `fs.temp_file ! io_error` | A new empty file in `env.tempDir()`, deleted when the value goes away. |
+
+On a temporary file or folder, `.path` is where it is and `.keep!()` leaves it on disk and returns the path.
+
+```pelago
+import std.fs
+import std.path
+
+fn main() -> void ! io_error {
+    var d = fs.tempDir("docs")?
+    fs.createDirs(path.join(d.path, "notes"))?
+    fs.writeText(path.join(d.path, "notes/a.txt"), "hello")?
+    for e of fs.walk(d.path)? {
+        print(e.name, e.kind is fs.file_kind.dir)
+    }
+}
+```
+
+```text
+notes true
+a.txt false
+```
 
 The path and folder calls, `readDir` included, work in the interpreter and on Linux (x86-64 and AArch64), Windows (x86-64 and ARM64) and macOS (AArch64). The macOS and Windows ARM64 paths are tested only by the project's CI jobs for those systems.
 

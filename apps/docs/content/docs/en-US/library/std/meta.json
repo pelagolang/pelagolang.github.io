@@ -4,13 +4,16 @@
     "index",
     "hashes",
     "crypto",
+    "public-key",
     "ciphers",
+    "collections",
     "io",
     "time",
     "random",
     "system",
     "net",
     "data",
+    "net",
     "math"
   ]
 }

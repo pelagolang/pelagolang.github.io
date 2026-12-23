@@ -1,6 +1,6 @@
 ---
 title: Networking
-description: Addresses, TCP, UDP and host names.
+description: IP addresses, TCP, UDP and host names.
 ---
 
 | Module | Holds |
@@ -10,6 +10,10 @@ description: Addresses, TCP, UDP and host names.
 | [`std.net.udp`](udp) | `socket`, for datagrams |
 | [`std.net.dns`](dns) | Host names to addresses |
 
-`std.net.ip` works everywhere. Sockets work in native programs on Linux, macOS and Windows; the interpreter (and so `run --sandbox`) has none, and their calls give an `io_error` there. TLS is not built yet.
+`std.net.ip` only parses, formats and compares, so it works everywhere. Sockets work in native programs on Linux, macOS and Windows. The interpreter has no sockets, so their calls give an `io_error` there; `pelago run` interprets on macOS, so use `pelago run --native` or `pelago build`. TLS is not built yet.
 
-Sockets are owned values: one is closed when it goes out of scope. A call that has to wait lets the program's other tasks run.
+A socket is closed when its value goes out of scope. A call that has to wait lets the program's other tasks run.
+
+## Errors
+
+Socket calls give an `io_error`. Besides `timedOut` and `notFound`, its `kind` can be `connectionRefused`, `connectionReset`, `addressInUse`, `addressUnavailable`, `hostUnreachable`, `notConnected` or `tooManyOpen`.

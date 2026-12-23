@@ -34,8 +34,32 @@ A `path` is a `.pel` file or a folder. With a folder, all the files in it are co
 | `--stats` | Print IR statistics; with `--interp`, also the number of steps taken. |
 | `--leak-check` | Report allocations that are still live at the end. |
 | `--timings` | Print the time each compiler phase took. |
+| `--cache` | Keep the executable and run it again while nothing changed. After a change, reuse the optimiser's work on unchanged functions. |
+| `--lib-path=<dir>` | Also look for the libraries of [foreign functions](../reference/declarations/foreign-functions.md) here. |
+| `--tier=1`, `--tier=auto` | Run inside the compiler: build quickly first, and with `auto` rebuild hot code with the optimiser while the program runs. A program that cannot run this way (it calls foreign functions, or uses files or the arguments) is built the ordinary way, and a note says so. |
+| `--sandbox` | Run code you do not trust. See [Sandbox](#sandbox). |
 
 `run` ends with the exit status of your program. A compile error ends it with status 1.
+
+### Sandbox
+
+`pelago run --sandbox <path>` runs the program in a separate process, in the interpreter, and prints what happened as one JSON object. The program cannot use files. These options set its limits:
+
+| Option | Limit |
+| --- | --- |
+| `--fuel=<n>` | How much work the program may do. |
+| `--memory-mb=<n>` | Memory. |
+| `--timeout-ms=<n>` | Time on the clock. |
+| `--cpu-secs=<n>` | Processor time. |
+| `--max-output=<n>` | Bytes of output. |
+
+The operating system also holds the process to these rules, as a second layer:
+
+| System | What the system refuses |
+| --- | --- |
+| Linux (x86-64, ARM64) | Opening files, the network and new processes. |
+| macOS | Files, the network and new processes. |
+| Windows | New processes and changing your files. Windows still lets the process read files and use the network. |
 
 ## `build`
 
@@ -48,6 +72,8 @@ A `path` is a `.pel` file or a folder. With a folder, all the files in it are co
 | `--leak-check` | Build with allocation counting; the program exits with status 3 and reports `leaked N allocation(s)` if memory remains. |
 | `--heap=pelago`, `--heap=asm` | Which memory allocator the program gets. Windows and macOS programs get the one written in Pelago by default, Linux programs the assembly one. **`--heap=pelago` is experimental on Linux.** |
 | `--stats`, `--timings` | Compiler diagnostics. |
+| `--cache` | Reuse the optimiser's work on functions that did not change since the last build. The executable is the same. |
+| `--lib-path=<dir>` | Also look for foreign libraries here; see [finding your own libraries](../reference/declarations/foreign-functions.md#finding-your-own-libraries). |
 
 See [Targets](./targets.md).
 

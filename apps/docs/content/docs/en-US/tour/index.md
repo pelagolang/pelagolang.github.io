@@ -213,7 +213,7 @@ Type parameters go in angle brackets. A bound such as `order` says what the type
 
 ```pelago
 fn largest<T: order>(a: T, b: T) -> T {
-    a > b ? a : b
+    a > b ? copy a : copy b
 }
 
 fn main() {
