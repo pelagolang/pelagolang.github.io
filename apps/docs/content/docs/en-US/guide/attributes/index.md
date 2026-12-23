@@ -24,6 +24,8 @@ fn sum(xs: [int]) -> int { 0 }
 | `@c` | `struct` | Lay the struct out as C does, so it can cross a foreign call. | [Foreign functions](../../reference/declarations/foreign-functions.md) |
 | `@packed`, `@align(n)` | `@c struct` | Drop the padding, or raise the alignment to `n`. | [Foreign functions](../../reference/declarations/foreign-functions.md#packed-and-aligned-structs) |
 | `@union` | `@c struct` | Make the fields share the same bytes, as a C union does. | [Foreign functions](../../reference/declarations/foreign-functions.md#unions) |
+| `@vector` | `@c struct` | Cross a foreign call as a C vector of 8 or 16 bytes. | [Foreign functions](../../reference/declarations/foreign-functions.md#128-bit-numbers-vectors-and-long-double) |
+| `@longdouble` | `@c struct` | Mark the struct as C's `long double`; `std.ffi.clongdouble` uses it. | [Foreign functions](../../reference/declarations/foreign-functions.md#128-bit-numbers-vectors-and-long-double) |
 | `@link("name")`, `@symbol("name")` | `ext "C" fn` | Name the library and the exported symbol of a foreign function. | [Foreign functions](../../reference/declarations/foreign-functions.md) |
 | `@indirect` | `ext "C" fn` | Declare a function by its signature, to call an address. | [std.ffi.library](../../library/std/system/ffi-library.md) |
 | `@export`, `@export("name")` | `fn` | Let other languages call the function in a shared library. | [Exported functions](../../reference/declarations/exported-functions.md) |
@@ -43,7 +45,7 @@ fn main() {
 ```
 
 ```text
-main:1:2: error: unknown attribute `@bogus`; the attributes are `@c`, `@packed`, `@align`, `@union`, `@link`, `@symbol`, `@indirect`, `@export`, `@derive`, `@json`, `@regex`, `@checkfree`, `@inline_always`, `@leaf`, `@meta_limit`
+main:1:2: error: unknown attribute `@bogus`; the attributes are `@c`, `@longdouble`, `@vector`, `@packed`, `@align`, `@union`, `@link`, `@symbol`, `@indirect`, `@export`, `@derive`, `@json`, `@regex`, `@checkfree`, `@inline_always`, `@leaf`, `@meta_limit`
 ```
 
 ```pelago error
