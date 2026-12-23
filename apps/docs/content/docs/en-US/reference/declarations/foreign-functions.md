@@ -48,7 +48,7 @@ pelago build --lib-path=vendor -o app main.pel
 
 A `@link` name that ends in `.o`, `.obj`, `.a` or `.lib` is a file that the compiler links into the program. There is no separate linker and no extra step.
 
-```pelago
+```pelago frag
 @link("shim.o")
 ext "C" fn twice(n: int32) -> int32
 ```
