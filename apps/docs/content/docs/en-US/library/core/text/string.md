@@ -52,6 +52,7 @@ These methods change their receiver, so they need a `var` and are called with `!
 | `pushStr!(text)` | Append text. |
 | `pushChar!(c)` | Append one character, encoded as UTF-8. |
 | `pushByte!(b)` | Append one raw byte. A byte that is not valid UTF-8 on its own makes the string invalid. |
+| `pushBytes!(text, from, to)` | Append the bytes `from..to` of `text`, which may cut a character. Stops when the range is outside `text`. |
 | `clear!()` | Empty the string. |
 
 Calling one on a `const` is the error ```a` is a `const`, so it cannot be changed; declare it with `var` ``.
@@ -113,7 +114,7 @@ a, b, c x+y+z
 
 ## Edge cases
 
-- A string can hold any bytes `pushByte!` puts in it. Slicing in the middle of a character is **not checked**: `"héllo"[0..2]` returns a view that ends inside `é`, and printing it shows a replacement character. Slice at positions you got from `find` or from `len` of a known prefix.
+- A string can hold any bytes `pushByte!` and `pushBytes!` put in it. A slice may not cut a character in two: `"héllo"[0..2]` ends inside `é` and stops with `stopped: slice splits a character`. Positions you got from `find`, or from `len` of a known prefix, are always safe.
 - `toUpper` and `toLower` change ASCII letters only: `"é".toUpper()` is `"é"` and `"straße".toUpper()` is `"STRAßE"`.
 - Strings compare by bytes, not by Unicode rules.
 

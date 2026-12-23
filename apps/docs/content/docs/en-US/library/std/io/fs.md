@@ -118,6 +118,50 @@ AB23456789
 | `fs.tempDir(prefix)` | `fs.temp_dir ! io_error` | A new folder in `env.tempDir()`. It is deleted, with its contents, when the value goes away. |
 | `fs.tempFile(prefix, suffix)` | `fs.temp_file ! io_error` | A new empty file in `env.tempDir()`, deleted when the value goes away. |
 
+## Times, permissions, links and locks
+
+| Function | Result | Notes |
+| --- | --- | --- |
+| `fs.times(path)` | `fs.file_times ! io_error` | When it was `modified` and `accessed` (a `time.moment` each), and `created` (`time.moment?`, `none` where the system does not say). |
+| `fs.permissionsOf(path)` | `fs.permissions ! io_error` | `mode`, the permission bits of Linux and macOS (420 is `rw-r--r--`; 0 on Windows), and `readOnly`. |
+| `fs.setMode(path, mode)` | `void ! io_error` | Set the bits, 0 to 4095. Windows has only the read-only mark, set when the owner's write bit (128) is off. |
+| `fs.setReadOnly(path, on)` | `void ! io_error` | Refuse writing, or let the owner write again. |
+| `fs.hardLink(target, link)` | `void ! io_error` | A second name for the same file, on the same file system. |
+| `fs.lock(f, exclusive)` | `void ! io_error` | Lock an open file, waiting while another holds it: exclusive for one holder, else shared. |
+| `fs.tryLock(f, exclusive)` | `bool ! io_error` | The same without waiting: `false` when it is held. |
+| `fs.unlock(f)` | `void ! io_error` | Give the lock back. Closing the file does too. |
+
+On Linux and macOS a lock is advisory: it stops only programs that ask for it. Waiting for a lock stops the thread.
+
+```pelago
+import std.fs
+import std.path
+
+fn main() -> void ! io_error {
+    const d = fs.tempDir("docs")?
+    const a = path.join(d.path, "a")
+    fs.writeText(a, "one")?
+    fs.hardLink(a, path.join(d.path, "b"))?
+    fs.writeText(a, "two")?
+    print(fs.readText(path.join(d.path, "b"))?)
+    fs.setReadOnly(a, true)?
+    const now = fs.permissionsOf(a)?
+    print(now.readOnly)
+    fs.setReadOnly(a, false)?
+    const first = fs.open(a)?
+    const second = fs.open(a)?
+    print(fs.tryLock(first, true)?)
+    print(fs.tryLock(second, true)?)
+}
+```
+
+```text
+two
+true
+true
+false
+```
+
 On a temporary file or folder, `.path` is where it is and `.keep!()` leaves it on disk and returns the path.
 
 ```pelago

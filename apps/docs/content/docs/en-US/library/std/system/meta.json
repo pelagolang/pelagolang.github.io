@@ -5,6 +5,8 @@
     "os",
     "os-raw",
     "env",
+    "process",
+    "signal",
     "ffi",
     "ffi-library"
   ],

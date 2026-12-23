@@ -21,7 +21,7 @@ Matching works on bytes, so `.` and classes see UTF-8 text one byte at a time, u
 
 ## Unicode mode
 
-By default matching works on bytes. Start a pattern with `(?u)` (or a combined flag such as `(?ui)`) to match Unicode characters instead: `.` and classes take a whole character, `\b` and `\B` follow Unicode word characters, `\p{L}`-style general categories are available, and `(?i)` uses Python's case folds. Scripts (`\p{Greek}`), folds that expand to several characters, and lookahead or backreferences in Unicode mode at run time are not supported yet. At run time `(?u)` must be the first thing in the pattern; the `std.regexunicode` module holds the tables.
+By default matching works on bytes. Start a pattern with `(?u)` (or a combined flag such as `(?ui)`) to match Unicode characters instead: `.` and classes take a whole character, `\b` and `\B` follow Unicode word characters, `\p{L}`-style general categories and scripts such as `\p{Greek}` are available, and `(?i)` uses Python's case folds, so a fold never expands to several characters. Lookahead and backreferences are not supported yet in a Unicode pattern built at run time. At run time `(?u)` must be the first thing in the pattern; the `std.regexunicode` module holds the tables.
 
 ```pelago
 import std.regex
