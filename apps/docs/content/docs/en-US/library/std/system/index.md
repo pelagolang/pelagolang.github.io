@@ -13,3 +13,4 @@ The process and its surroundings.
 | [`std.process`](./process.md) | Running other programs: their input, output and how they ended. |
 | [`std.signal`](./signal.md) | Being told of Ctrl-C and other signals, and sending them. |
 | [`std.ffi`](./ffi.md) | Calling C: type names, C strings, memory by address and `errno`. |
+| [`std.ffi.library`](./ffi-library.md) | Loading a shared library while the program runs. |

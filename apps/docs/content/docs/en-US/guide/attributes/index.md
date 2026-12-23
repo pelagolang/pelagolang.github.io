@@ -23,6 +23,8 @@ fn sum(xs: [int]) -> int { 0 }
 | `@meta_limit(n)` | `const` | Raise the step budget of the compile-time call that initialises it. | [meta_limit](./meta-limit.md) |
 | `@c` | `struct` | Lay the struct out as C does, so it can cross a foreign call. | [Foreign functions](../../reference/declarations/foreign-functions.md) |
 | `@link("name")`, `@symbol("name")` | `ext "C" fn` | Name the library and the exported symbol of a foreign function. | [Foreign functions](../../reference/declarations/foreign-functions.md) |
+| `@indirect` | `ext "C" fn` | Declare a function by its signature, to call an address. | [std.ffi.library](../../library/std/system/ffi-library.md) |
+| `@export`, `@export("name")` | `fn` | Let other languages call the function in a shared library. | [Exported functions](../../reference/declarations/exported-functions.md) |
 | `@leaf` | `fn` | The build fails unless the optimised function makes no calls and keeps no stack slot. | [leaf](./leaf.md) |
 
 ## Unknown attributes
@@ -39,7 +41,7 @@ fn main() {
 ```
 
 ```text
-main:1:2: error: unknown attribute `@bogus`; the attributes are `@c`, `@link`, `@symbol`, `@derive`, `@json`, `@regex`, `@checkfree`, `@inline_always`, `@leaf`, `@meta_limit`
+main:1:2: error: unknown attribute `@bogus`; the attributes are `@c`, `@link`, `@symbol`, `@indirect`, `@export`, `@derive`, `@json`, `@regex`, `@checkfree`, `@inline_always`, `@leaf`, `@meta_limit`
 ```
 
 ```pelago error

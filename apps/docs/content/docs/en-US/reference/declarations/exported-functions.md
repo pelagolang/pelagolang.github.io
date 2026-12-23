@@ -1,0 +1,126 @@
+---
+title: Exported functions
+description: "Build a shared library in Pelago and call it from C, Python and other languages."
+---
+
+`@export` marks a function that other languages can call, and `pelago build --lib` builds a shared library of them with a C header.
+
+```text
+/// calc.pel
+@export
+fn pel_add(a: int, b: int) -> int = a + b
+
+@export("pel_half")
+fn half(x: float64) -> float64 = x / 2.0
+```
+
+```text
+pelago build --lib calc.pel
+```
+
+| System | Library | Header |
+| --- | --- | --- |
+| Linux | `libcalc.so` | `calc.h` |
+| Windows | `calc.dll` | `calc.h` |
+| macOS | `libcalc.dylib` | `calc.h` |
+
+`-o` names the library, and the header is written beside it. `--target` and `--arch` build for another system.
+
+## Calling it from C
+
+```c
+#include <stdio.h>
+#include "calc.h"
+
+int main(void) {
+    printf("%lld %g\n", (long long)pel_add(2, 3), pel_half(3.0));
+    return 0;
+}
+```
+
+On Linux and macOS, link with the library and tell the program where to find it:
+
+```bash
+cc main.c -L. -lcalc -Wl,-rpath,. -o main
+```
+
+On Windows, keep the DLL beside the program. `pelago build --lib` writes no import library (`.lib`), so link against the DLL itself with MinGW, or load it with `LoadLibrary`.
+
+## Calling it from Python
+
+```python
+import ctypes
+
+calc = ctypes.CDLL("./libcalc.so")
+calc.pel_add.argtypes = [ctypes.c_int64, ctypes.c_int64]
+calc.pel_add.restype = ctypes.c_int64
+print(calc.pel_add(2, 3))
+```
+
+## What can be exported
+
+A top-level function with a body, with any number of parameters. It has no type parameters, is not `async` and takes no `sink` parameter. Its symbol is the function's name, or the name given in `@export("name")`.
+
+| Pelago | C parameter | C result |
+| --- | --- | --- |
+| `int`, `int64` | `int64_t` | `int64_t` |
+| `int32`, `int16`, `int8` | `int32_t`, `int16_t`, `int8_t` | the same |
+| `uint64`, `uint32`, `uint16`, `uint8` | `uint64_t`, `uint32_t`, `uint16_t`, `uint8_t` | the same |
+| `float64`, `float32` | `double`, `float` | the same |
+| `bool`, `ptr` | `bool`, `void *` | the same |
+| a `@c struct` | the struct, by value | the same |
+| a [C function pointer](./foreign-functions.md#c-function-pointers) | a function pointer type, declared in the header | the same |
+| `string` | `const char *` | `char *`, which the caller frees |
+| `slice<T>` | `const T *name, int64_t name_len` | not supported |
+| `inout` `slice<T>` | `T *name, int64_t name_len` | not supported |
+
+The header declares the `@c struct`s the functions use.
+
+```text
+@c
+struct point {
+    x: float64
+    y: float64
+}
+
+@export
+fn middle(points: slice<point>) -> point {
+    var sum = point { x: 0.0, y: 0.0 }
+    for p of points {
+        sum.x += p.x
+        sum.y += p.y
+    }
+    const n = points.len() to float64
+    point { x: sum.x / n, y: sum.y / n }
+}
+
+@export
+fn greet(name: string) -> string = "hello, " + name
+
+@export
+fn twice(inout xs: slice<int32>) {
+    for i of 0..xs.len() {
+        xs[i] = xs[i] * 2
+    }
+}
+```
+
+## Strings, slices and who owns them
+
+- A `string` parameter is a zero-terminated text. The function gets its own copy, so the caller's memory is only read during the call. The text is not checked to be UTF-8, and the pointer must not be null.
+- A `string` result is a new zero-terminated block. Give it back with the function the header declares beside it: `greet_free(text)` for `greet`. Do not call C's `free` on it.
+- A slice is a view of the caller's elements, not a copy. With `inout` the function writes into them. A negative length stops the program.
+- To return many values, take an `inout` slice that the caller allocated.
+
+## Stops
+
+A stop (integer overflow, an index out of range, `panic`, a failed check) inside an exported function ends the **whole process**, the C or Python host included. The message goes to standard error and the exit status is 1. Nothing is returned to the host and it cannot catch it. Output the host had buffered and not yet flushed can be lost. A stack overflow is not reported by the library: it is whatever the host does with a crash.
+
+For an error the host should handle, return it: a status code, with the result written through an `inout` slice.
+
+## Rules of a library
+
+- One thread at a time runs Pelago code. Calls from several threads are safe and wait for each other.
+- Output from `print` is written when the outermost call returns.
+- A library cannot start threads yet, nor link C objects or static libraries.
+- A `main` function is not run.
