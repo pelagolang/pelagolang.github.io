@@ -13,3 +13,4 @@ description: Key agreement and signatures.
 | [`std.rsa`](./rsa.md) | Check RSA signatures and sign with PSS. |
 | [`std.montgomery`](./montgomery.md) | The arithmetic under P-256, P-384 and RSA. |
 | [`std.weierstrass`](./weierstrass.md) | The curve code under P-256 and P-384. |
+| [`std.mlkem`](./mlkem.md) | Post-quantum key agreement. |
