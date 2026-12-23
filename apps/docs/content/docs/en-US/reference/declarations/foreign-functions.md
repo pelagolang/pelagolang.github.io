@@ -101,7 +101,7 @@ fn main() {
 
 `int128` and `uint128` are C's `__int128` and `unsigned __int128`. `float128` is `__float128` on x86-64 Linux, and the `long double` of ARM64 Linux; C has no such type on macOS and Windows.
 
-A struct marked `@vector` crosses the boundary as one C vector, such as `__m128` or `float32x4_t`. Its fields are 8 or 16 bytes of one number type (`float32`, `float64` or a sized integer). Pelago adds no vector arithmetic to it.
+A struct marked `@vector` crosses the boundary as one C vector, such as `__m128` or `float32x4_t`. Its fields are 8 or 16 bytes of one number type (`float32`, `float64` or a sized integer). Pelago adds no vector arithmetic to it. On Windows an 8-byte vector is `__m64`; a library built with Clang's own 8-byte float vectors passes them differently and is not covered.
 
 ```text
 @vector struct f4 { v: [float32; 4] }
