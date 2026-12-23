@@ -22,7 +22,7 @@ bad digit at position 1
 
 ## `io_error` and `io_kind`
 
-A failed file or stream operation. `io_error` has a `kind: io_kind` for the cases a program tells apart, and a `message` for the person (it names the path when there is one). `code` is the operating system's error number, `0` when there is none (for example `invalidUtf8`). `io_kind` is an enum of fifteen cases:
+A failed file or stream operation. `io_error` has a `kind: io_kind` for the cases a program tells apart, and a `message` for the person (it names the path when there is one). `code` is the operating system's error number, `0` when there is none (for example `invalidUtf8`). `io_kind` is an enum of sixteen cases:
 
 | Kind | Meaning | Linux and macOS error number |
 | --- | --- | --- |
@@ -33,6 +33,7 @@ A failed file or stream operation. `io_error` has a `kind: io_kind` for the case
 | `isDirectory` | A directory where a file was expected. | 21 |
 | `invalid` | An invalid argument, such as a path with a zero byte. | 22 |
 | `invalidUtf8` | A text read found bytes that are not valid UTF-8. | none |
+| `invalidData` | The data is damaged, such as a bad compressed stream. | none |
 | `unexpectedEof` | The input ended before the operation was complete. | none |
 | `writeZero` | The sink accepted no bytes. | none |
 | `outOfSpace` | No space left on the device. | 28 |
