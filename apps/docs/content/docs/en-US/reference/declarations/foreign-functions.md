@@ -95,7 +95,62 @@ fn main() {
 }
 ```
 
-`std.ffi` has `sizeOf<T>()` and `alignOf<T>()`, and `read<T>` reads a whole struct that C keeps behind a pointer. A C variadic function takes no struct by value. C unions, packed structs and C global variables are not supported.
+`std.ffi` has `sizeOf<T>()` and `alignOf<T>()`, and `read<T>` reads a whole struct that C keeps behind a pointer. A C variadic function takes no struct by value. C global variables are not supported.
+
+### Packed and aligned structs
+
+`@packed` on a `@c struct` leaves out the padding, so each field starts where the one before it ends. `@align(n)`, where `n` is 1, 2, 4, 8 or 16, raises the alignment of the whole struct to at least `n` and rounds its size up to match. The two can be combined, as for a C struct declared both `packed` and `aligned`. There is no alignment of a single field.
+
+```pelago
+import std.ffi
+
+@c @packed struct head {
+    tag: uint8
+    len: uint32
+}
+
+@c @align(16) struct block {
+    n: int32
+}
+
+fn main() {
+    print(ffi.sizeOf<head>(), ffi.alignOf<head>())     /// 5 1
+    print(ffi.sizeOf<block>(), ffi.alignOf<block>())   /// 16 16
+}
+```
+
+### Unions
+
+A `@union` struct gives every field the same bytes. Its size is that of the largest field, rounded up to the largest alignment. A literal names exactly one field, and the rest of the bytes are zero. A union has no `init` and no field defaults.
+
+```pelago
+@c @union struct word {
+    bits: uint64
+    real: float64
+}
+
+fn main() {
+    var w = word { real: 1.0 }
+    print(w.bits)   /// 4607182418800017408
+    w.bits = 0
+    print(w.real)   /// 0
+}
+```
+
+No field of a union may be or hold a `bool` or a `char`, because some bytes are not a valid value of those types. Every other field is valid whatever was written, so reading one needs no `unsafe`.
+
+### These cross by address
+
+A `@packed`, `@align` or `@union` struct, or a struct that holds one, is not passed to or returned from C by value, since platforms disagree on how that is done. Take it with `inout`, which gives C its address:
+
+```pelago frag
+@c @packed struct head {
+    tag: uint8
+    len: uint32
+}
+
+ext "C" fn packed_step(inout p: head)
+```
 
 ## Callbacks
 

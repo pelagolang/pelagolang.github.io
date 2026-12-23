@@ -5,7 +5,9 @@
     "ip",
     "tcp",
     "udp",
-    "dns"
+    "dns",
+    "url",
+    "http"
   ],
   "defaultOpen": false
 }
