@@ -142,8 +142,28 @@ For an error the host should handle, return it: a status code, with the result w
 
 ## Rules of a library
 
-- One thread at a time runs Pelago code. Calls from several threads are safe and wait for each other.
+- One thread at a time runs Pelago code. Calls from several threads are safe and wait for each other, unless the library is [concurrent](#concurrent-libraries).
 - Output from `print` is written when the outermost call returns.
 - A library cannot start threads yet.
 - A shared library cannot link C objects or static libraries yet. A static library can.
 - A `main` function is not run.
+
+## Concurrent libraries
+
+```text
+pelago build --lib --concurrent calc.pel
+```
+
+With `--concurrent`, calls from several threads run at the same time instead of waiting for each other. It works for shared and static libraries.
+
+Nothing then guards what the calls share, so the build is refused when an exported function reaches:
+
+- a module `var`,
+- tasks, channels, locks or generators that keep state in the scheduler,
+- a value of the standard library that only one caller at a time can use.
+
+A `const` holding `atomic` is how callers share a number. Everything a call creates for itself (lists, maps, text, arenas) is its own.
+
+- `print` writes at once rather than when the call returns.
+- On Linux the library uses the heap written in Pelago, so it is somewhat larger than the default build.
+- The memory your program passes in is yours to guard: two calls that write one `inout` slice at once are a race.
