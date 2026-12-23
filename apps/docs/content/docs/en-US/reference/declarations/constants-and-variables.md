@@ -100,3 +100,29 @@ fn main() {
 ```
 
 The standard library is exempt: it guards its own variables.
+
+## Borrowing a module var
+
+A function can reach a module `var` without being passed it, so it could replace or clear one that its caller is still using. That is a compile error: while a call can change the variable, the variable cannot be passed to it, looped over around it, or viewed (a `str` view or a pattern binding) across it. Pass or loop over `copy` of it.
+
+```pelago
+var names: [string] = ["ada"]
+
+fn reset() {
+    names.clear!()
+}
+
+fn main() {
+    for n of copy names {
+        reset()
+        print(n)
+    }
+}
+```
+
+```text
+ada
+```
+
+Without `copy`, the loop is refused. The same holds for a local that a closure changes: it cannot be passed to the call that is also given the closure.
+
