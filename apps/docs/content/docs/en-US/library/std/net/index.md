@@ -16,4 +16,4 @@ A socket is closed when its value goes out of scope. A call that has to wait let
 
 ## Errors
 
-Socket calls give an `io_error`. Besides `timedOut` and `notFound`, its `kind` can be `connectionRefused`, `connectionReset`, `addressInUse`, `addressUnavailable`, `hostUnreachable`, `notConnected` or `tooManyOpen`.
+Socket calls give an `io_error`. Besides `timedOut` and `notFound`, its `kind` can be `connectionRefused`, `connectionReset`, `addressInUse`, `addressUnavailable`, `hostUnreachable`, `notConnected` or `tooManyOpen`. A call that is waiting when its task is [cancelled](../../../guide/concurrency/cancellation.md) gives `interrupted`.
