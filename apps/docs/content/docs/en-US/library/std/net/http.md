@@ -25,7 +25,7 @@ HTTP/1.1 over cleartext TCP. `https` is not available yet: it needs TLS. Like th
 
 A handler that sends nothing gives an empty `200`. One that fails before sending gives `500`; one that fails after starting a response cuts the connection.
 
-```pelago
+```pelago frag
 import std.http
 import std.net.ip
 
@@ -57,7 +57,7 @@ fn main() {
 
 Redirects are followed, up to 10; `authorization`, `cookie` and `proxy-authorization` are dropped when the server changes. Set `maxRedirects` to 0 to get the redirect itself. A client holds at most 64 connections to one host (`maxPerHost`); further requests wait. Change the limits with `http.clientDefaults()` and `http.clientWith(options)`.
 
-```pelago
+```pelago frag
 import std.http
 
 fn fetch() -> void ! http.http_error {
