@@ -11,7 +11,7 @@ import std.tls
 
 `tls.client(socket, name)` speaks TLS over a connected `tcp.stream`, checks that the server's certificate leads to a root this computer trusts and is for `name`, and gives an `io.reader` and `io.writer`. `clientWith` takes your own roots and ALPN protocols.
 
-```pelago
+```pelago frag
 import std.io
 import std.net.dns
 import std.tls
@@ -27,7 +27,7 @@ fn main() -> void ! error {
 
 A server loads its certificate chain and key from PEM and answers each accepted socket, inside the task that serves it:
 
-```pelago
+```pelago frag
 import std.fs
 import std.io
 import std.net.ip
