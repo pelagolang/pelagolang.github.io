@@ -1,6 +1,6 @@
 ---
 title: std.tls
-description: TLS 1.3 client and server.
+description: TLS 1.3 and 1.2 client and server.
 ---
 
 ```text
@@ -59,6 +59,8 @@ There is no switch that turns certificate checking off. For a test server or a p
 
 ## What is there, and what is not
 
-TLS 1.3 with ChaCha20-Poly1305 or AES-GCM, X25519 or P-256, Ed25519, ECDSA and RSA-PSS signatures, SNI and ALPN. Server keys may be Ed25519, P-256 or RSA.
+TLS 1.3, and TLS 1.2 for peers that need it, with ChaCha20-Poly1305 or AES-GCM. The key exchange is the post-quantum hybrid X25519MLKEM768 (TLS 1.3), X25519 or P-256. Signatures are Ed25519, ECDSA and RSA-PSS, plus PKCS#1 v1.5 in TLS 1.2. SNI and ALPN work in both versions. Server keys may be Ed25519, P-256 or RSA.
 
-Not yet: TLS 1.2, client certificates, session resumption and the post-quantum key exchange. **Revocation is not checked.**
+In TLS 1.2 only the ECDHE suites with authenticated encryption are spoken, the extended master secret is required and renegotiation is refused.
+
+Not yet: client certificates and session resumption. **Revocation is not checked.**
