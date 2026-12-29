@@ -44,6 +44,8 @@ This example is for Linux and macOS. On Windows `echo` belongs to the shell, so 
 
 A `process.stream` is `inherit` (the same place as this program's, the default), `piped` (a pipe this program reads or writes), `discard` (nowhere) or, for `stderr`, `merge` (to where the output goes).
 
+A started program gets these three streams and none of the files or connections this program has open. A zero byte in the program's name, an argument, a variable or the folder is an `invalid` error, because the system would cut the text there.
+
 ## Start it
 
 | Method | Result | Notes |
