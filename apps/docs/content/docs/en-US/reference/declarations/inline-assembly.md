@@ -86,4 +86,4 @@ Reserved: `rsp` and `rbp` on x86-64; `x18`, `x29`, `x30` and `sp` on AArch64.
 
 ## Safety and where it runs
 
-`asm` needs `unsafe`. It runs in `build`, `run` and `build --jit`. The interpreter (`run --interp`), the sandbox and compile-time code refuse it.
+`asm` needs `unsafe`, and a `@noalloc` function cannot contain it. It runs in `build`, `run` and `build --jit`. The interpreter (`run --interp`), the sandbox and compile-time code refuse it.
