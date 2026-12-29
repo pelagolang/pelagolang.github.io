@@ -1,6 +1,6 @@
 ---
 title: Attributes
-description: "Attributes are @name notes before an item: the ones the compiler acts on today (derive, checkfree, inline_always, leaf) and the library's (json), and what happens to an unknown one."
+description: "Attributes are @name notes before an item: the ones the compiler acts on today (derive, checkfree, inline_always, leaf, noalloc, nowait, pure) and the library's (json), and what happens to an unknown one."
 ---
 
 An attribute is a note written before a declaration: `@name`, or `@name(arguments)`. It does not change what the program means. It asks the compiler to generate code (`@derive`) or to check a promise about optimised code (`@checkfree`, `@leaf`, `@inline_always`).
@@ -30,6 +30,8 @@ fn sum(xs: [int]) -> int { 0 }
 | `@indirect` | `ext "C" fn` | Declare a function by its signature, to call an address. | [std.ffi.library](../../library/std/system/ffi-library.md) |
 | `@export`, `@export("name")` | `fn` | Let other languages call the function in a shared library. | [Exported functions](../../reference/declarations/exported-functions.md) |
 | `@leaf` | `fn` | The build fails unless the optimised function makes no calls and keeps no stack slot. | [leaf](./leaf.md) |
+| `@noalloc`, `@nowait`, `@pure` | `fn`, methods | The function never allocates, never waits, or never touches the outside world. | [promises](./promises.md) |
+| `@assume(noalloc, nowait)` | `unsafe ext fn` | Take a C function's promise on trust. | [promises](./promises.md#c-functions) |
 
 ## Unknown attributes
 
@@ -45,7 +47,7 @@ fn main() {
 ```
 
 ```text
-main:1:2: error: unknown attribute `@bogus`; the attributes are `@c`, `@longdouble`, `@vector`, `@packed`, `@align`, `@union`, `@link`, `@symbol`, `@indirect`, `@export`, `@derive`, `@json`, `@regex`, `@checkfree`, `@inline_always`, `@leaf`, `@meta_limit`
+main:1:2: error: unknown attribute `@bogus`; the attributes are `@assume`, `@c`, `@longdouble`, `@vector`, `@packed`, `@align`, `@union`, `@link`, `@symbol`, `@indirect`, `@export`, `@derive`, `@json`, `@regex`, `@checkfree`, `@inline_always`, `@leaf`, `@noalloc`, `@nowait`, `@pure`, `@meta_limit`
 ```
 
 ```pelago error

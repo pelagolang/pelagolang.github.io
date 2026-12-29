@@ -150,6 +150,12 @@ To limit what an untrusted program can do, pass `--sandbox` in `args`; see [Sand
 | `pelago highlight <file>` | Colour a file: `--ansi`, `--html`, `--html-page` or `--plain`, with `--theme dark` or `--theme light`. |
 | `pelago grammar` | The TextMate grammar used by editors. |
 
+## Capabilities
+
+`pelago capabilities <dir>` lists what a package's source can reach: the network, files, processes, the environment, the clock, random bytes, `unsafe`, C code and raw system calls, each with the file and line. `--json` gives the same as data. With `unsafe`, C or raw system calls the package can do anything. It reads the source, so it counts code that may never run: it is an aid to review, not a sandbox.
+
+`islet capabilities` does this for every locked dependency, and `islet update` reports capabilities a new version adds.
+
 ## Exit status
 
 | Status | Meaning |

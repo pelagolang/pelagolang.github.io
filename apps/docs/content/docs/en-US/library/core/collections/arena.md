@@ -97,3 +97,23 @@ kept
 A mark can be released to more than once. Releasing to an earlier mark removes the later ones, and `reset!` removes them all.
 
 In a program that calls `release!`, reading a value made before an earlier release is a little slower than reading a new one. A program that never calls it pays nothing.
+
+## fixedarena
+
+A `fixedarena(bytes)` has its size set when it is made and never grows, so putting a value in it allocates nothing. Code that promises [`@noalloc`](../../../guide/attributes/promises.md) can use one made outside it. A value that does not fit stops the program.
+
+It takes plain values only: no `string`, list, object or type with a `deinit`, so `reset!` has nothing to drop. It has `new`, `alloc`, `get`, `set!`, `reset!`, `used` and `capacity`.
+
+```pelago
+struct point { x: int, y: int }
+
+fn main() {
+    var a = fixedarena(64)
+    const p = a.new!(point { x: 1, y: 2 })
+    print("#(a.get(p).y) #(a.used()) #(a.capacity())")
+}
+```
+
+```text
+2 16 64
+```
