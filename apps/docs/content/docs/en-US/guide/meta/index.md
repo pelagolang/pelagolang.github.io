@@ -8,6 +8,7 @@ This chapter covers the parts of Pelago that are about the build rather than the
 | Feature | What it is | State | Page |
 | --- | --- | --- | --- |
 | `meta fn`, `meta call()` | Run ordinary Pelago code while compiling and use the result as a constant. | Works | [meta](./meta.md) |
+| `meta embedText`, `embedBytes`, `embedDir` | Put a file or folder into the program. | Works | [Embedding files](./embed.md) |
 | `test "name" { ... }` | A named block of checks. | Run by `pelago test` | [test](./test.md) |
 | `unsafe`, `ext`, `macro` | Low-level code, foreign functions and macros. | `unsafe` and `ext` work; `macro` is only reserved | [Reserved words](./reserved.md) |
 
