@@ -48,6 +48,8 @@ const fail = (file, line, msg) => {
 };
 
 for (const file of files(root)) {
+  // Error code pages are copied from pelagolang/pelago, whose tests run their programs.
+  if (relative(root, file).replace(/\\/g, "/").startsWith("reference/errors/")) continue;
   const bs = blocks(readFileSync(file, "utf8"));
   bs.forEach((b, i) => {
     const [lang, kind] = b.info.split(/\s+/);
