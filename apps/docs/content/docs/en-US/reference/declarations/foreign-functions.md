@@ -99,7 +99,7 @@ fn main() {
 
 ### Packed and aligned structs
 
-`@packed` on a `@c struct` leaves out the padding, so each field starts where the one before it ends. `@align(n)`, where `n` is 1, 2, 4, 8 or 16, raises the alignment of the whole struct to at least `n` and rounds its size up to match. The two can be combined, as for a C struct declared both `packed` and `aligned`. There is no alignment of a single field.
+`@packed` on a `@c struct` leaves out the padding, so each field starts where the one before it ends. `@align(n)`, where `n` is 1, 2, 4, 8 or 16, raises the alignment of the whole struct to at least `n` and rounds its size up to match. The two can be combined, as for a C struct declared both `packed` and `aligned`. `@align(n)` on a field raises the alignment of that field, as C's `aligned` does on a member. A `@c struct` with a field aligned to 16 behaves like an `@align(16)` struct. On Windows a bit field takes no alignment of its own, as with Microsoft's compiler.
 
 ```pelago
 import std.ffi
@@ -205,7 +205,7 @@ A struct marked `@vector` crosses the boundary as one C vector, such as `__m128`
 ext "C" fn add4(a: f4, b: f4) -> f4
 ```
 
-C's `long double` is `ffi.clongdouble` from [`std.ffi`](../../library/std/system/ffi.md), with `ffi.toLongDouble` and `ffi.fromLongDouble` to convert from and to `float128`. It is a `double` on Windows and ARM64 macOS, binary128 on ARM64 Linux, and the 80-bit x87 format on x86-64 Linux and macOS, where converting from `float128` rounds. Libraries built with MinGW use the 80-bit format on Windows and are not covered.
+C's `long double` is `ffi.clongdouble` from [`std.ffi`](../../library/std/system/ffi.md), with `ffi.toLongDouble` and `ffi.fromLongDouble` to convert from and to `float128`. It is a `double` on Windows and ARM64 macOS, binary128 on ARM64 Linux, and the 80-bit x87 format on x86-64 Linux and macOS, where converting from `float128` rounds. A library built with MinGW's GCC on Windows x86-64 uses the 80-bit format instead: declare it with `ffi.mingwlongdouble`, converted by `ffi.toMingwLongDouble` and `ffi.fromMingwLongDouble`.
 
 These three cannot be fields of a `@c struct`.
 
