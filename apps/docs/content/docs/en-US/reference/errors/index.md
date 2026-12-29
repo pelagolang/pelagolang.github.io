@@ -157,6 +157,7 @@ pelago explain E0201
 | [E0601](./E0601.md) | a `@leaf` function that makes a call or keeps a stack slot |
 | [E0602](./E0602.md) | a `@checkfree` function that keeps an index test |
 | [E0603](./E0603.md) | an `@inline_always` function with a call left to it |
+| [E0604](./E0604.md) | a `@noalloc` function that can allocate or free |
 
 ## Packages and compile-time code
 
@@ -173,6 +174,9 @@ pelago explain E0201
 
 | Code | Meaning |
 | --- | --- |
+| [W0201](./W0201.md) | a use of a deprecated name |
+| [W0202](./W0202.md) | `@deprecated` written in a comment, where it does nothing |
+| [W0203](./W0203.md) | a `pelago.yaml` setting that does nothing |
 | [W0401](./W0401.md) | a case that can never match |
 | [W0701](./W0701.md) | a note printed by compile-time code |
 | [W0702](./W0702.md) | a `@regex` pattern that needs the budgeted search |
