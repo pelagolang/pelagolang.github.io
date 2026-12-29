@@ -109,6 +109,7 @@ pelago explain E0201
 | [E0341](./E0341.md) | a type that contains itself without a `box` |
 | [E0342](./E0342.md) | a type that cannot be worked out |
 | [E0343](./E0343.md) | a built-in or generic type written wrongly |
+| [E0344](./E0344.md) | a mistake in an `asm` block |
 
 ## Interfaces and switch
 

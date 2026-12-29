@@ -11,7 +11,7 @@ description: "unsafe, linear, once, async, await, test, asm, volatile and atomic
 | `async` | hard | Makes a function run as a task; the call starts it. | [async](../../guide/concurrency/async.md) |
 | `await` | hard | Waits for an `async` call and takes its result. | [async](../../guide/concurrency/async.md) |
 | `test` | soft | A test block. `pelago test` runs the ones in a `tests/` folder. | [test](../../guide/meta/test.md) |
-| `asm` | soft | Reserved. | |
+| `asm` | soft | Starts a block of processor instructions, inside `unsafe`. | [Inline assembly](../declarations/inline-assembly.md) |
 | `volatile` | soft | Reserved. | |
 | `atomic` | soft | Reserved for atomic operations. | [Concurrency](../../guide/concurrency/index.md) |
 
