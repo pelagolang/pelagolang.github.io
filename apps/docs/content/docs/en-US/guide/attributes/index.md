@@ -22,7 +22,7 @@ fn sum(xs: [int]) -> int { 0 }
 | `@inline_always` | `fn` | The function is copied into every call; the build fails if a call is left. | [inline_always](./inline-always.md) |
 | `@meta_limit(n)` | `const` | Raise the step budget of the compile-time call that initialises it. | [meta_limit](./meta-limit.md) |
 | `@c` | `struct` | Lay the struct out as C does, so it can cross a foreign call. | [Foreign functions](../../reference/declarations/foreign-functions.md) |
-| `@packed`, `@align(n)` | `@c struct` | Drop the padding, or raise the alignment to `n`. | [Foreign functions](../../reference/declarations/foreign-functions.md#packed-and-aligned-structs) |
+| `@packed`, `@align(n)` | `@c struct`; `@align(n)` also on a field | Drop the padding, or raise the alignment to `n`. | [Foreign functions](../../reference/declarations/foreign-functions.md#packed-and-aligned-structs) |
 | `@union` | `@c struct` | Make the fields share the same bytes, as a C union does. | [Foreign functions](../../reference/declarations/foreign-functions.md#unions) |
 | `@vector` | `@c struct` | Cross a foreign call as a C vector of 8 or 16 bytes. | [Foreign functions](../../reference/declarations/foreign-functions.md#128-bit-numbers-vectors-and-long-double) |
 | `@longdouble` | `@c struct` | Mark the struct as C's `long double`; `std.ffi.clongdouble` uses it. | [Foreign functions](../../reference/declarations/foreign-functions.md#128-bit-numbers-vectors-and-long-double) |
