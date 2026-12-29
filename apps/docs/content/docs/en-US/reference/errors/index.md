@@ -134,11 +134,11 @@ pelago explain E0201
 | --- | --- |
 | [E0501](./E0501.md) | a value used after it was moved |
 | [E0502](./E0502.md) | a view used after its source changed or moved |
-| [E0503](./E0503.md) | a borrow that would outlive what it points to |
+| [E0503](./E0503.md) | a view that would outlive what it points to |
 | [E0504](./E0504.md) | a `linear` value that is not consumed |
 | [E0505](./E0505.md) | a `linear` value where it cannot be |
 | [E0506](./E0506.md) | a list changed while a loop goes over it |
-| [E0507](./E0507.md) | moving out a value that is only borrowed |
+| [E0507](./E0507.md) | moving out a value that is not owned here |
 | [E0508](./E0508.md) | changing something that is read-only |
 | [E0509](./E0509.md) | a closure that needs a different capture |
 | [E0510](./E0510.md) | a once-only closure used where it could run twice |
@@ -158,6 +158,9 @@ pelago explain E0201
 | [E0601](./E0601.md) | a `@leaf` function that makes a call or keeps a stack slot |
 | [E0602](./E0602.md) | a `@checkfree` function that keeps an index test |
 | [E0603](./E0603.md) | an `@inline_always` function with a call left to it |
+| [E0604](./E0604.md) | a `@noalloc` function that can allocate or free |
+| [E0605](./E0605.md) | a `@nowait` function that can sleep, block or yield |
+| [E0606](./E0606.md) | a `@pure` function that reaches the outside world or shared state |
 
 ## Packages and compile-time code
 
@@ -174,6 +177,9 @@ pelago explain E0201
 
 | Code | Meaning |
 | --- | --- |
+| [W0201](./W0201.md) | a use of a deprecated name |
+| [W0202](./W0202.md) | `@deprecated` written in a comment, where it does nothing |
+| [W0203](./W0203.md) | a `pelago.yaml` setting that does nothing |
 | [W0401](./W0401.md) | a case that can never match |
 | [W0701](./W0701.md) | a note printed by compile-time code |
 | [W0702](./W0702.md) | a `@regex` pattern that needs the budgeted search |

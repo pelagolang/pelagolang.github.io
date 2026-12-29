@@ -97,6 +97,8 @@ These need a `var` and are called with `!`.
 | `reverse!()` | | Reverse in place. |
 | `sort!()` | | Sort ascending in place. Needs `order`. |
 | `sortBy!(f)` | | Sort with `f(a, b)` returning a negative, zero or positive `int`. |
+| `sortUnstable!()` | | Sort ascending in place without allocating. Equal elements may change order. Needs `order`. |
+| `sortUnstableBy!(f)` | | The same, with `f(a, b)` as in `sortBy!`. |
 
 ```pelago
 fn main() {
