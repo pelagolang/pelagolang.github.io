@@ -6,7 +6,7 @@ description: "pelago test: test blocks, tests/ folders, filters, JSON output, ho
 `pelago test <path>` runs the tests of a file or a package and reports which ones stopped. A test passes when it ends and fails when the program stops: a failed `assert`, a `panic`, or a trap such as an arithmetic overflow or an index out of range.
 
 ```text
-pelago test [--filter text] [--list] [--json] <path>
+pelago test [--filter text] [--list] [--json] [--interp | --native | --compare] [--no-opt] <path>
 ```
 
 ## Writing tests
@@ -50,7 +50,7 @@ pelago test .
 
 Give the path of the package folder. A single file, or the `tests/` folder itself, has no tests to find.
 
-Each test runs on its own, in the interpreter. The output of a test is kept and shown only when the test fails, so passing tests stay quiet.
+Each test runs on its own. The output of a test is kept and shown only when the test fails, so passing tests stay quiet.
 
 ```text
 ok    tests.math: adds
@@ -74,7 +74,18 @@ A package is checked only when it contains at least one test. A path with no tes
 | `--list` | Print the labels of the tests and run none. |
 | `--json` | Print the results as one JSON array. With `--list`, the tests without results. |
 
-`--native` is not available yet: tests run in the interpreter.
+## Native and interpreted runs
+
+On Linux and Windows the tests run as native code, as `pelago run` does: the package is built once and every test is a process of its own. On macOS they run in the interpreter.
+
+| Option | Effect |
+| --- | --- |
+| `--native` | Run as native code, on macOS too. |
+| `--interp` | Run in the interpreter, without building first. |
+| `--compare` | Run every test both ways. A test on which they differ, in outcome or output, fails: that points at a compiler bug. |
+| `--no-opt` | Test the unoptimised build. |
+
+A test that ends the program with `os.exit` and a status other than 0 fails.
 
 ## JSON output
 
