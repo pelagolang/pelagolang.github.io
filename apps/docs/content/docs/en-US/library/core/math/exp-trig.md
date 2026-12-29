@@ -61,7 +61,21 @@ fn main() {
 
 ## Other float types
 
-These are for `float`. `float32` and the wide floats do not have them yet; see [Wide and narrow floats](../wide-floats.md).
+`float32`, `float16`, `float128` and `float256` have the same methods. `float32` works them out in `float` and rounds once. For the others see [Wide and narrow floats](../wide-floats.md).
+
+## Hyperbolic functions
+
+`sinh`, `cosh` and `tanh` are methods too.
+
+```pelago
+fn main() {
+    print(1.0.sinh(), 1.0.cosh(), 1.0.tanh())
+}
+```
+
+```text
+1.1752011936438014 1.5430806348152437 0.7615941559557649
+```
 
 ## Related
 

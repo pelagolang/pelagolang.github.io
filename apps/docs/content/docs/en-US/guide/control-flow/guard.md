@@ -65,4 +65,4 @@ main:2:22: error: the `else` block of a `guard` must leave: end it with `return`
 
 ## Related
 
-[if and else](./if-else.md), [Pattern matching](../switch/index.md), [Errors and options](../errors.md)
+[if and else](./if-else.md), [Pattern matching](../switch/index.md), [Errors and options](../errors/index.md)

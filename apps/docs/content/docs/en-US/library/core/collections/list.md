@@ -224,4 +224,4 @@ fn main() {
 
 ## Related
 
-[`iter`](./iter.md), [`map`](./map.md), [`set`](./set.md), [Text](../text/index.md) (`join`), [Collections guide](../../../guide/collections.md)
+[`iter`](./iter.md), [`map`](./map.md), [`set`](./set.md), [Text](../text/index.md) (`join`), [Collections guide](../../../guide/collections/index.md)

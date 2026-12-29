@@ -98,4 +98,4 @@ ok(10) true
 
 ## Related
 
-[`option`](./option.md), [Error types](./errors.md), [Errors and options (guide)](../../../guide/errors.md)
+[`option`](./option.md), [Error types](./errors.md), [Errors and options (guide)](../../../guide/errors/index.md)

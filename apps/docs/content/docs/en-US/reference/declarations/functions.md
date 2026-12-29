@@ -76,5 +76,5 @@ The second call reaches `panic`, which prints its message and stops the program 
 
 ## Related
 
-- [Functions guide](../../guide/functions.md)
-- [Error handling](../../guide/errors.md)
+- [Functions guide](../../guide/functions/index.md)
+- [Error handling](../../guide/errors/index.md)

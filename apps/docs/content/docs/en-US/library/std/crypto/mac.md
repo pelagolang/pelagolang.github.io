@@ -1,6 +1,6 @@
 ---
 title: std.mac
-description: HMAC over any hasher.
+description: HMAC over any hasher, AES-CMAC and GMAC.
 ---
 
 ```text
@@ -42,6 +42,35 @@ true
 
 Always check a tag with `verify` (or `hash.equalConstTime`), never with `==`.
 
-## What is not there yet
+## AES-CMAC and GMAC
 
-`std.mac` itself has only HMAC. Some hashes have a keyed mode built in, so they need no HMAC: [KMAC](../hashes/sha3.md#cshake-and-kmac), keyed [BLAKE2](../hashes/blake2.md) and keyed [BLAKE3](../hashes/blake3.md). [Poly1305](./poly1305.md) is a separate one-time MAC. CMAC and GMAC are planned.
+These are built on AES rather than on a hash. The key is 16, 24 or 32 bytes and the tag is 16 bytes.
+
+| Function | Result | Notes |
+| --- | --- | --- |
+| `mac.cmac(key, msg)` | `[byte]` | AES-CMAC (RFC 4493, SP 800-38B). |
+| `mac.verifyCmac(key, msg, tag)` | `bool` | Compares in constant time. |
+| `mac.gmac(key, nonce, msg)` | `[byte]` | GMAC (SP 800-38D): AES-GCM with nothing to encrypt. |
+| `mac.verifyGmac(key, nonce, msg, tag)` | `bool` | Compares in constant time. |
+
+A GMAC `nonce` is 12 bytes and **must never repeat under one key**, or tags can be forged. If you cannot guarantee that, use `cmac` or HMAC.
+
+```pelago
+import std.hash
+import std.mac
+
+fn main() {
+    const key = "0123456789abcdef".bytes().toList()
+    const msg = "message".bytes().toList()
+    const tag = mac.cmac(key, msg)
+    print(tag.len(), mac.verifyCmac(key, msg, tag))
+}
+```
+
+```text
+16 true
+```
+
+## Other keyed hashes
+
+Some hashes have a keyed mode built in, so they need no HMAC: [KMAC](../hashes/sha3.md#cshake-and-kmac), keyed [BLAKE2](../hashes/blake2.md) and keyed [BLAKE3](../hashes/blake3.md). [Poly1305](./poly1305.md) is a separate one-time MAC.

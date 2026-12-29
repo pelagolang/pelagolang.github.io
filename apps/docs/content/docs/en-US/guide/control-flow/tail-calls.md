@@ -58,4 +58,4 @@ false
 
 ## Related
 
-[Functions](../functions.md#tail-calls), [defer](./defer.md)
+[Functions](../functions/index.md#tail-calls), [defer](./defer.md)

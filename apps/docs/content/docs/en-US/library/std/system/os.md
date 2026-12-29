@@ -1,17 +1,22 @@
 ---
 title: std.os
-description: "The process: arguments, exit status, process id and host name."
+description: "The process: arguments, executable path, platform constants, exit status, process id and host name."
 ---
 
 ```text
 import std.os
 ```
 
-`std.os` is about the running program as the system sees it. The arguments come from the parameter of `main`, not from a function. Environment variables and the current directory are in [std.env](./env.md).
+`std.os` is about the running program as the system sees it. Environment variables and the current directory are in [std.env](./env.md).
 
 | Item | Result | Notes |
 | --- | --- | --- |
 | `main(args: [string])` | | `main` may declare a list of strings as its parameter. The first element is the program name. |
+| `os.args()` | `[string]` | The same list, from anywhere in the program. |
+| `os.executablePath()` | `string ! io_error` | The file the running program was started from. |
+| `os.name`, `os.arch` | `str` | The system and processor the program was built for: `"linux"`, `"macos"` or `"windows"`; `"x86_64"` or `"aarch64"`. |
+| `os.pathSeparator`, `os.lineEnding` | `str` | `/` and a newline on Linux and macOS; `\\` and a carriage return with a newline on Windows. |
+| `os.success`, `os.failure` | `int` | The exit statuses `0` and `1`. |
 | `os.exit(code)` | `never` | End the program at once with this status. |
 | `os.pid()` | `int` | The number the system gave this process. It stays the same for the whole run. |
 | `os.hostname()` | `string ! io_error` | The name this machine calls itself, at most 64 bytes as the system keeps it. |
@@ -36,7 +41,30 @@ fn main(args: [string]) {
 usage: greet <name>
 ```
 
-Arguments work in the interpreter and on Linux, Windows and macOS builds.
+`os.args()` gives the same list to code that `main` did not pass it to. Arguments work in the interpreter and on Linux, Windows and macOS builds.
+
+## The executable and the platform
+
+```pelago
+import std.os
+
+fn main() -> void ! io_error {
+    const path = os.executablePath()?
+    print(path.len() > 0)
+    print(os.name == "linux" || os.name == "macos" || os.name == "windows")
+    print(os.arch == "x86_64" || os.arch == "aarch64")
+    print(os.args().len() >= 0)
+}
+```
+
+```text
+true
+true
+true
+true
+```
+
+The constants describe the target of the build, so a program cross-built for Windows reports `"windows"`. In the interpreter, `os.executablePath()` is the `pelago` program itself.
 
 ## Exiting
 
@@ -92,11 +120,10 @@ Call it after a burst, not in a loop: reusing a trimmed span costs page faults a
 
 ## Not available yet
 
-- `os.args()` as a function, the executable path.
-- Platform constants such as the operating system, the architecture, the path separator and the line ending.
-- Signals, `abort`, exit-code constants and a typed OS error.
-- Running other programs (`std.process`: spawn, pipes, wait, kill).
+- `abort`, exit statuses beyond success and failure, and a typed OS error.
+
+Signals are in [`std.signal`](./signal.md) and running other programs is in [`std.process`](./process.md).
 
 ## Related
 
-[std.env](./env.md), [std.fs](../io/fs.md), [Errors](../../../guide/errors.md)
+[std.env](./env.md), [std.fs](../io/fs.md), [Errors](../../../guide/errors/index.md)

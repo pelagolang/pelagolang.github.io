@@ -11,7 +11,7 @@ This page explains the choices behind the language and what to expect from the c
 
 **Cleanup is deterministic.** There is no garbage collector and no runtime to ship. A value is released when its owner leaves scope, `deinit` runs at that moment, and `defer` runs when its block ends.
 
-**Faults stop the program instead of corrupting it.** Integer overflow, a division by zero and an index out of range end the program with a message and a non-zero status. Everything that can reasonably fail on a good day (parsing input, opening a file) is a `result` in the type, so the compiler makes you handle it. See [Errors and options](./guide/errors.md).
+**Faults stop the program instead of corrupting it.** Integer overflow, a division by zero and an index out of range end the program with a message and a non-zero status. Everything that can reasonably fail on a good day (parsing input, opening a file) is a `result` in the type, so the compiler makes you handle it. See [Errors and options](./guide/errors/index.md).
 
 **One tool, no moving parts.** The `pelago` command checks, runs, builds, formats and serves editors. The native backend writes executables directly, with no assembler, linker or C library involved, so cross-compiling needs nothing installed.
 

@@ -33,4 +33,4 @@ some(4)
 ## Related
 
 - [option](../../library/core/options/option.md)
-- [Error handling](../../guide/errors.md)
+- [Error handling](../../guide/errors/index.md)

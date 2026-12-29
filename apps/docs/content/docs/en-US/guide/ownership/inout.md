@@ -104,7 +104,7 @@ Methods that change their receiver end in `!`: `push!`, `pop!`, `insert!`, `sort
 
 ## Where else the mark appears
 
-`for x! of xs` changes each element in place, `switch xs! { ... }` and patterns can bind with the mark, and closure captures use it, as in `[total!] x ~> total += x`. See [for](../control-flow/for.md) and [Functions](../functions.md).
+`for x! of xs` changes each element in place, `switch xs! { ... }` and patterns can bind with the mark, and closure captures use it, as in `[total!] x ~> total += x`. See [for](../control-flow/for.md) and [Functions](../functions/index.md).
 
 ## Edge cases
 
@@ -114,4 +114,4 @@ Methods that change their receiver end in `!`: `push!`, `pop!`, `insert!`, `sort
 
 ## Related
 
-- [Read access](./read-access.md), [sink](./sink.md), [Functions](../functions.md)
+- [Read access](./read-access.md), [sink](./sink.md), [Functions](../functions/index.md)

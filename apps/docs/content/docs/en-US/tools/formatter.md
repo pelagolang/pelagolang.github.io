@@ -16,9 +16,11 @@ pelago fmt main.pel util.pel
 
 ## What it does
 
-The formatter works on the token stream. It fixes indentation, removes trailing spaces, collapses runs of blank lines and puts one space after commas. It does not change comments, and it does not reflow long lines yet.
+The formatter works on the token stream. It fixes indentation, removes trailing spaces, collapses runs of blank lines and puts one space after commas. It does not change comments.
 
-Before it writes a file, it checks that the result has exactly the same tokens as the original, so formatting cannot change what a program means. A file with syntax errors is left alone and reported as skipped.
+A line longer than the width (100, or `fmt.width` in [`pelago.yaml`](./pelago-yaml.md)) is broken at its outermost `( )` or `[ ]` list, one element per line with a trailing comma. When there is no list to break, it is broken after a top-level `||`, `&&`, `??`, `+` or `-`. Lines that hold comments or long text, and lines nothing can shorten, are left as they are.
+
+Before it writes a file, it checks that the result still means the same program. A file with syntax errors is left alone and reported as skipped.
 
 ## Checking in CI
 

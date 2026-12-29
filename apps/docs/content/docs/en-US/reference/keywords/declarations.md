@@ -5,9 +5,9 @@ description: "var, const, fn, struct, enum, interface, impl, obj, type, mod, imp
 
 | Word | Kind | Meaning | Read more |
 | --- | --- | --- | --- |
-| `var` | hard | A variable that can be changed. | [Variables](../../guide/values.md) |
-| `const` | hard | A variable that cannot be changed, all the way down. | [Variables](../../guide/values.md) |
-| `fn` | hard | Declares a function. | [Functions](../../guide/functions.md) |
+| `var` | hard | A variable that can be changed. | [Variables](../../guide/values/index.md) |
+| `const` | hard | A variable that cannot be changed, all the way down. | [Variables](../../guide/values/index.md) |
+| `fn` | hard | Declares a function. | [Functions](../../guide/functions/index.md) |
 | `struct` | hard | A bundle of named fields; a value. | [Structs](../../guide/types/struct.md) |
 | `enum` | hard | A type that is exactly one of several named cases. | [Enums](../../guide/types/enum.md) |
 | `interface` | hard | A list of functions a type promises to provide. | [Interfaces](../../guide/types/interface.md) |

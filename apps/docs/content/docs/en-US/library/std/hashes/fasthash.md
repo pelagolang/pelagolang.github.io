@@ -51,4 +51,4 @@ Checked against the published values and a Python port of each specification.
 
 ## What is not there yet
 
-XXH3 and XXH128, MurmurHash3, wyhash, CityHash and HighwayHash.
+wyhash, CityHash and HighwayHash.
