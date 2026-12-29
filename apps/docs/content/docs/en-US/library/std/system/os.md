@@ -18,6 +18,7 @@ import std.os
 | `os.pathSeparator`, `os.lineEnding` | `str` | `/` and a newline on Linux and macOS; `\\` and a carriage return with a newline on Windows. |
 | `os.success`, `os.failure` | `int` | The exit statuses `0` and `1`. |
 | `os.exit(code)` | `never` | End the program at once with this status. |
+| `os.abort()` | `never` | End the program as a crash. |
 | `os.pid()` | `int` | The number the system gave this process. It stays the same for the whole run. |
 | `os.hostname()` | `string ! io_error` | The name this machine calls itself, at most 64 bytes as the system keeps it. |
 | `os.trimMemory()` | `int` | Give the pages of freed memory back to the system; returns the bytes given back. |
@@ -72,6 +73,8 @@ The constants describe the target of the build, so a program cross-built for Win
 
 `os.exit` has the type `never`, so the compiler knows the code after it is not reached. Use the status to tell scripts whether the tool worked: 0 for success and non-zero for failure. Returning from `main` ends the program normally and runs cleanup; use `os.exit` only where that is not wanted.
 
+`os.abort()` ends the program as a crash. On Linux and macOS it is killed by `SIGABRT`, so a debugger stops there and a core dump is written where the system writes them; a shell shows status 134. On Windows it ends with status 3. What was printed is written out first, and `defer` and `deinit` do not run. Under `pelago run --interp` the program just ends with that status.
+
 ## Process id and host name
 
 ```pelago
@@ -120,7 +123,7 @@ Call it after a burst, not in a loop: reusing a trimmed span costs page faults a
 
 ## Not available yet
 
-- `abort`, exit statuses beyond success and failure, and a typed OS error.
+- Exit statuses beyond success and failure, and a typed OS error.
 
 Signals are in [`std.signal`](./signal.md) and running other programs is in [`std.process`](./process.md).
 
