@@ -20,6 +20,8 @@ The names read like the C header and stay right on every target.
 | `cshort`, `cushort` | `int16`, `uint16` | |
 | `clonglong`, `culonglong` | `int64`, `uint64` | |
 | `clong`, `culong` | 32 bits on Windows, 64 bits on Linux and macOS | The one that differs between systems. |
+| `clongdouble` | depends on the target | `long double`, with `toLongDouble` and `fromLongDouble`. See [Foreign functions](../../../reference/declarations/foreign-functions.md#128-bit-numbers-vectors-and-long-double). |
+| `mingwlongdouble` | x86-64 Windows only | MinGW's 80-bit `long double`, with `toMingwLongDouble` and `fromMingwLongDouble`. |
 | `csize`, `cssize` | `uint64`, `int64` | `size_t` and `ssize_t` (the targets have 64-bit addresses). |
 
 ## Text for C
