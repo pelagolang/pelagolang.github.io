@@ -76,9 +76,28 @@ The operating system also holds the process to these rules, as a second layer:
 | `--stats`, `--timings` | Compiler diagnostics. |
 | `--cache` | Reuse the optimiser's work on functions that did not change since the last build. The executable is the same. |
 | `--profile-use=<file>` | Build with a [profile](#profile-guided-builds). |
+| `--jit` | Make an executable that compiles its program when it starts. See [Compiling at start](#compiling-at-start). |
 | `--lib-path=<dir>` | Also look for foreign libraries here; see [finding your own libraries](../reference/declarations/foreign-functions.md#finding-your-own-libraries). |
 
 See [Targets](./targets.md).
+
+## Compiling at start
+
+`pelago build --jit` writes one executable that holds your program in the compiler's intermediate form, with a small
+code generator. When it starts, it compiles the program and runs it.
+
+```
+pelago build --jit -o sim sim.pel
+./sim
+```
+
+It prints and exits as a normal build does. It is not faster: it pays for compiling each time it starts, a few
+milliseconds for a small program, and the file is about 2 MB, where a normal build is often a few kilobytes.
+Use a plain `build` unless you have a reason not to.
+
+It builds for the machine you are on only: Linux and Windows (x86-64 and ARM64), and macOS on Apple Silicon, where the
+program cannot use arguments or files. It does not work with foreign functions, `--lib`, `--leak-check`, `--cache` or
+`--profile-use`.
 
 ## Profile-guided builds
 
