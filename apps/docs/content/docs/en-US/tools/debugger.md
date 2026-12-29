@@ -37,7 +37,7 @@ A launch configuration has the type `pelago` and these properties.
 | `program` | A `.pel` file or a package folder. Required. In VS Code the default is `${file}`. |
 | `args` | Arguments for `main`, as a list of strings. |
 | `stopOnEntry` | `true` to stop at the first line. The default is `false`. |
-| `test` | The label of one test block to run instead of `main`, such as `math: adds`. The labels are the ones `pelago test --list` prints. |
+| `test` | The label of one test block to run instead of `main`, such as `tests.math: adds`. The labels are the ones `pelago test --list` prints. |
 
 ```json
 {

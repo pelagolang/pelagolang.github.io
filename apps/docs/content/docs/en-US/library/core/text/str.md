@@ -5,7 +5,7 @@ description: "A view of UTF-8 text owned by something else, and every method tha
 
 `str` is a borrowed view of text: a pointer and a length, with no ownership. It is what slicing, `trim`, `split`, `lines` and `stripPrefix` return, so a pipeline of them copies nothing. Every method below also works on a [`string`](./string.md); a `string` can be passed wherever a `str` is expected.
 
-A `str` is valid while the text it views is alive. Keep the owning `string` around as long as you use the pieces.
+A `str` is valid while the text it views is alive. Keep the owning `string` around as long as you use the pieces. The compiler checks this: see [Views and lending](../../../guide/ownership/views.md).
 
 ## Size
 

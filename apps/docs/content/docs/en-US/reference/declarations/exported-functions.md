@@ -44,7 +44,13 @@ On Linux and macOS, link with the library and tell the program where to find it:
 cc main.c -L. -lcalc -Wl,-rpath,. -o main
 ```
 
-On Windows, keep the DLL beside the program. `pelago build --lib` writes no import library (`.lib`), so link against the DLL itself with MinGW, or load it with `LoadLibrary`.
+On Windows, `pelago build --lib` also writes an import library, `calc.lib`, beside `calc.dll`. Link with it, and keep the DLL beside the program:
+
+```powershell
+cl main.c calc.lib
+```
+
+MinGW takes the same `calc.lib`, or the DLL itself. You can also load the DLL with `LoadLibrary`.
 
 ## Static libraries
 

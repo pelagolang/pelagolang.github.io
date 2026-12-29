@@ -95,7 +95,7 @@ fn main() {
 }
 ```
 
-`std.ffi` has `sizeOf<T>()` and `alignOf<T>()`, and `read<T>` reads a whole struct that C keeps behind a pointer. A C variadic function takes no struct by value. C global variables are not supported.
+`std.ffi` has `sizeOf<T>()` and `alignOf<T>()`, and `read<T>` reads a whole struct that C keeps behind a pointer. A C variadic function takes no struct by value.
 
 ### Packed and aligned structs
 
@@ -139,9 +139,35 @@ fn main() {
 
 No field of a union may be or hold a `bool` or a `char`, because some bytes are not a valid value of those types. Every other field is valid whatever was written, so reading one needs no `unsafe`.
 
+### Bit fields
+
+`name: type : width` is one of C's bit fields. It takes `width` bits, is laid out as the target's C compiler lays it out, and reads and writes like any other field:
+
+```pelago
+@c struct header {
+    version: uint32 : 4 = 4
+    length: uint32 : 12
+    id: uint32 : 16
+}
+
+fn main() {
+    var h = header { length: 1500, id: 7 }
+    h.length += 4
+    print(h.version, h.length, h.id)   /// 4 1504 7
+}
+```
+
+- The type is a sized integer or `bool`, and the width is at least 1 and at most the size of the type (1 for `bool`).
+- `_: uint32 : 3` is padding with no name. `_: uint32 : 0` moves what follows to the next `uint32` boundary.
+- A value that does not fit stops the program, like any other overflow. A signed field of 5 bits holds -16 to 15.
+- A bit field has no address, so it cannot be passed by `inout`. Copy it to a variable and assign it back.
+- A struct with bit fields crosses to C by address, as below.
+
+GCC and Clang on one side and Microsoft's compiler on the other place bit fields differently when neighbouring fields have types of different sizes. Pelago follows the one for the system you build for, so the same declaration can have another size on Windows.
+
 ### These cross by address
 
-A `@packed`, `@align` or `@union` struct, or a struct that holds one, is not passed to or returned from C by value, since platforms disagree on how that is done. Take it with `inout`, which gives C its address:
+A `@packed`, `@align` or `@union` struct, one with bit fields, or a struct that holds any of these, is not passed to or returned from C by value, since platforms disagree on how that is done. Take it with `inout`, which gives C its address:
 
 ```pelago frag
 @c @packed struct head {
@@ -151,6 +177,21 @@ A `@packed`, `@align` or `@union` struct, or a struct that holds one, is not pas
 
 ext "C" fn packed_step(inout p: head)
 ```
+
+## Global variables
+
+`ext "C" var name: T` declares a variable that a C library keeps. The program reads and writes C's own storage, not a copy. `@link` and `@symbol` work as they do on a function.
+
+```pelago frag
+ext "C" var optind: int32
+
+fn firstArgument() -> int32 = unsafe { optind }
+```
+
+- The type is one that C understands, including a `@c struct`, a fixed array and a C function pointer. There is no initial value.
+- Reading or writing it needs `unsafe`, because C may change it at any time and nothing stops two threads from doing so at once.
+- A variable that C declares `const` is declared with `var` too. Writing to it is a fault.
+- A variable that C keeps per thread, such as `errno`, cannot be declared this way. For `errno` use [`std.ffi`](../../library/std/system/ffi.md).
 
 ## 128-bit numbers, vectors and `long double`
 
@@ -205,7 +246,7 @@ fn main() {
 
 - The function type takes any number of numbers, `bool`s, `char`s, `ptr`s or `@c struct`s by value and gives one of these or nothing.
 - The argument is a plain function: not a closure, a method, a generic or an `async fn`. To carry data into a callback, pass it through the `ptr` argument that C libraries provide for this.
-- A callback runs on the thread that made the foreign call. A thread that C creates itself must not call into Pelago yet.
+- A callback may run on the thread that made the foreign call or on a thread that C created, such as a pool or an audio thread. On a thread that C created it must not `spawn`, `await` or use channels; the compiler does not check this yet. Guard data that several threads share, as you would in C.
 
 ## C function pointers
 
