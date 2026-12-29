@@ -3,9 +3,10 @@ title: test
 description: "test blocks: naming checks inside the source file, how pelago test runs them, and assert."
 ---
 
-A `test` block is a named group of checks written next to the code it checks:
+A `test` block is a named group of checks, written in a file of a `tests/` folder:
 
 ```pelago frag
+/// tests/sums.pel
 test "addition works" {
     assert(1 + 1 == 2)
 }
@@ -15,7 +16,7 @@ test "addition works" {
 
 ## Running tests
 
-`pelago test <path>` runs every `test` block of a file or package, each on its own, and a test passes when it ends. A program that is built or run ignores its `test` blocks. The options, the output and the `tests/` folder form are in [Testing](../../tools/test.md).
+`pelago test <path>` runs every `test` block in the `tests/` folders of a package, each on its own, and a test passes when it ends. A block anywhere else is type checked but never run. The options, the output and the whole-file form are in [Testing](../../tools/test.md).
 
 `test` is a soft keyword: it starts a test only when a string follows it, so `test` is still a fine name for a variable.
 
