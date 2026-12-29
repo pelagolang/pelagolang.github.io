@@ -99,7 +99,7 @@ fn main() {
 
 ### Packed and aligned structs
 
-`@packed` on a `@c struct` leaves out the padding, so each field starts where the one before it ends. `@align(n)`, where `n` is 1, 2, 4, 8 or 16, raises the alignment of the whole struct to at least `n` and rounds its size up to match. The two can be combined, as for a C struct declared both `packed` and `aligned`. `@align(n)` on a field raises the alignment of that field, as C's `aligned` does on a member. A `@c struct` with a field aligned to 16 behaves like an `@align(16)` struct. On Windows a bit field takes no alignment of its own, as with Microsoft's compiler.
+`@packed` on a `@c struct` leaves out the padding, so each field starts where the one before it ends. `@align(n)`, where `n` is 1, 2, 4, 8 or 16, raises the alignment of the whole struct to at least `n` and rounds its size up to match. The two can be combined, as for a C struct declared both `packed` and `aligned`. `@align(n)` on a field raises the alignment of that field, as C's `aligned` does on a member. A `@c struct` with a field aligned to 16 behaves like an `@align(16)` struct. On Windows a bit field takes no alignment of its own, as with Microsoft's compiler. The compiler refuses any other number in `@align(n)`, on a field as on a struct, and refuses `@packed` on a single field: it goes on a `@c struct`, where it packs every field.
 
 ```pelago
 import std.ffi
