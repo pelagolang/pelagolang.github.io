@@ -16,6 +16,10 @@ deadlock: waiting for a value that nobody can provide
 deadlock: waiting for a task to finish that nobody can provide
 ```
 
+## Waiting on sockets
+
+A task that waits on a [socket](../../library/std/net/index.md) is parked too. On Linux and macOS the scheduler asks the system for socket news itself: an idle worker sleeps until news comes, and busy workers look now and then, so sockets are served while other tasks compute. On Windows one of the waiting tasks does the asking, through a completion port.
+
 ## Ending the program
 
 Returning from `main` ends the program. A task that was started with a plain `spawn` and never joined is abandoned at that point: it does not keep running after `main`. Join what you need, or start it inside a `scope`, which always waits.
