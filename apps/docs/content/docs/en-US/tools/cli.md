@@ -17,6 +17,7 @@ A `path` is a `.pel` file or a folder. With a folder, all the files in it are co
 | Command | What it does |
 | --- | --- |
 | `pelago check <path>` | Parse, resolve names and check types. Prints the errors and a summary such as `18 modules, 1856 definitions, 0 errors`. |
+| `pelago explain [code]` | What an error code means, with a failing program and the fixed one. See [Error codes](../reference/errors/index.md). |
 | `pelago run <path>` | Build machine code in memory and run `main`. |
 | `pelago build [-o out] <path>` | Write a native executable. |
 | `pelago fmt [--check] <path>...` | Format source files. See [Formatter](./formatter.md). |
