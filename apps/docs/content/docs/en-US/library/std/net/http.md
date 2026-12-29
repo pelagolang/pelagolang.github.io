@@ -7,7 +7,7 @@ description: An HTTP/1.1 client and server.
 import std.http
 ```
 
-HTTP/1.1 over cleartext TCP. `https` is not available yet: it needs TLS. Like the rest of `std.net`, it works in native programs, not in the interpreter.
+HTTP/1.1 over TCP, or over TLS 1.3 for `https`. Like the rest of `std.net`, it works in native programs, not in the interpreter.
 
 ## Server
 
@@ -73,6 +73,29 @@ fn main() {
     }
 }
 ```
+
+## HTTPS
+
+The client speaks TLS for any `https://` address, and checks the server's certificate and name against the roots the computer trusts. `http.clientTrusting(options, roots)` trusts your own `x509.roots` instead, for a private certificate authority. A handshake that fails gives an error of kind `badCertificate`.
+
+To serve HTTPS, use `http.listenTls(at, certificates, key)` in place of `listen`. Both texts are PEM, with the leaf certificate first. A bad certificate or key is refused at once. `listenTlsWith` also takes server options.
+
+```pelago frag
+import std.http
+import std.net.ip
+
+fn hello(inout x: http.exchange) -> void ! error {
+    x.text!(200, "hello")?
+}
+
+fn serve(certificates: str, key: str) -> void ! http.http_error {
+    const at = ip.endpoint { address: ip.localhost(), port: 8443 }
+    var server = http.listenTls(at, certificates, key)?
+    server.serve!(hello, 0)?
+}
+```
+
+There are no client certificates and no ALPN yet.
 
 ## Limits and safety
 
