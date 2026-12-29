@@ -114,7 +114,7 @@ AB23456789
 | `fs.readDir(path)` | `[string] ! io_error` | The names in a folder, sorted. |
 | `fs.symlinkKind(path)` | `fs.file_kind ! io_error` | What the path itself is: `file`, `dir`, `other` or `symlink`. A link is not followed. |
 | `fs.walk(dir)` | `[fs.walk_entry] ! io_error` | Everything below a folder, depth first, each folder's names sorted and a folder before its contents. An entry has `path`, `name` and `kind`. Links are listed, never followed. |
-| `fs.removeAll(path)` | `void ! io_error` | Delete a file, or a folder with everything in it. A link is deleted, not what it points to. It stops at the first failure, and it is not safe against another program swapping a folder for a link while it runs. |
+| `fs.removeAll(path)` | `void ! io_error` | Delete a file, or a folder with everything in it. A link is deleted, not what it points to. It stops at the first failure. It walks the tree through open folders, so another program that swaps a folder for a link while it runs cannot lead it outside the tree. |
 | `fs.tempDir(prefix)` | `fs.temp_dir ! io_error` | A new folder in `env.tempDir()`. It is deleted, with its contents, when the value goes away. |
 | `fs.tempFile(prefix, suffix)` | `fs.temp_file ! io_error` | A new empty file in `env.tempDir()`, deleted when the value goes away. |
 
