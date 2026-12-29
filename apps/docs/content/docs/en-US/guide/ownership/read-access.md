@@ -59,8 +59,8 @@ The only place a reference exists is inside a call. You cannot declare a variabl
 ## Edge cases
 
 - A read parameter can be passed to another function that wants `inout` or `sink` only by making a `copy`.
-- Closures read captured variables by default. See [Functions](../functions.md).
+- Closures read captured variables by default. See [Functions](../functions/index.md).
 
 ## Related
 
-- [inout](./inout.md), [sink](./sink.md), [Functions](../functions.md)
+- [inout](./inout.md), [sink](./sink.md), [Functions](../functions/index.md)

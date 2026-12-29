@@ -93,9 +93,12 @@ Printing gives the **shortest text that reads back as the same value**, so `0.1`
 
 `toFloat32()` and `toFloat16()` round to a smaller float. `to` does not, because it never loses information.
 
+## Maths
+
+`pow`, `exp`, `ln`, `log2`, `log10`, `log(base)`, the trigonometric and hyperbolic functions and `fma(b, c)` work as on [`float`](./float.md). See [Wide and narrow floats](../wide-floats.md) for their accuracy.
+
 ## Not finished
 
-- `pow` with a float exponent, `exp`, `log`, the trigonometric functions and a fused multiply-add.
 - Speed: plain loops, correct first.
 
 ## Related

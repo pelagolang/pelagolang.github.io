@@ -26,25 +26,25 @@ Here the loop runs `i` over `0..xs.len()`, so the optimiser proves every `xs[i]`
 
 ## When the test cannot be removed
 
-```pelago frag
+```pelago error
 @checkfree
 fn at(xs: [int], i: int) -> int = xs[i]
 
 fn main() { print(at([1, 2], 1)) }
 ```
 
-Building it (`pelago build main.pel`) stops with:
+`pelago check` and `pelago build` both report:
 
 ```text
-main:2:4: error: `at` is `@checkfree` but keeps 1 index test(s) the optimiser could not prove
+error[E0602]: `at` is `@checkfree` but keeps 1 index test(s) the optimiser could not prove
 ```
 
-Nothing is known about `i`, so the test stays, and the attribute turns that into a build error. Walk the list with `for x of xs`, loop over `0..xs.len()`, or check the index yourself first.
+Nothing is known about `i`, so the test stays, and the attribute turns that into an error. A note marks the line of the index. Walk the list with `for x of xs`, loop over `0..xs.len()`, or check the index yourself first.
 
 ## Notes
 
 - The function is kept as a function of its own: it is never inlined into callers.
-- It is judged on the optimised code, so it needs `pelago build` or `pelago run` with optimisation (the default). `--no-opt` leaves every test in place.
+- It is judged on the optimised code. `pelago check` and the editor (on open and save) optimise such a program to judge it, and so do `pelago build` and `pelago run` by default. With `--no-opt` it is not judged.
 - The attribute checks **index tests only**. Overflow checks on arithmetic are not affected: they keep their exact stop semantics.
 
 ## Related

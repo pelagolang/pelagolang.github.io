@@ -17,7 +17,7 @@ So that reading a line of code tells you what it can change or consume, without 
 
 ## Does Pelago have exceptions or null?
 
-No. A function that can fail returns a result (`T ! E`), a value that may be missing is an option (`T?`), and `?` passes a failure up. Faults that are bugs, such as overflow or an out-of-range index, stop the program with a message. See [Errors and options](./guide/errors.md).
+No. A function that can fail returns a result (`T ! E`), a value that may be missing is an option (`T?`), and `?` passes a failure up. Faults that are bugs, such as overflow or an out-of-range index, stop the program with a message. See [Errors and options](./guide/errors/index.md).
 
 ## Why does integer overflow stop my program?
 

@@ -66,4 +66,4 @@ The closure's last value is the task's result, and `join!!()` returns it. Return
 
 ## Related
 
-- [Channels](./channels.md), [Scopes](./scopes.md), [Cancellation](./cancellation.md), [Functions](../functions.md)
+- [Channels](./channels.md), [Scopes](./scopes.md), [Cancellation](./cancellation.md), [Functions](../functions/index.md)

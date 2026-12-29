@@ -52,6 +52,10 @@ The app is a static export (`output: 'export'`): `npm run build` writes plain fi
 
 Set `SITE_URL` for absolute URLs in the page metadata; no domain is hard-coded.
 
+## Error code pages
+
+`content/docs/en-US/reference/errors/` is written by `scripts/sync-errors.mjs` from `docs/errors/` in `pelagolang/pelago`. Edit the pages there, then run the script; CI fails when the two differ.
+
 ## Links between pages
 
 Link to the Markdown file, not to a bare name: `[Ownership](./ownership.md)`, `[Types](../guide/types.md)`, `[Tour](../tour/index.md)`. A bare `./ownership` is left alone and the browser resolves it against the page URL, which gives a 404. The build rewrites a file link to the page in the reader's language and stops with an error when the file does not exist. `/docs/...` also works, and a path such as `/benchmarks/` is a page of the marketing site. `node scripts/check-links.mjs` (after `npm run build`) checks every link in the built pages, and CI runs it.

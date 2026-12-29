@@ -17,10 +17,11 @@ A `path` is a `.pel` file or a folder. With a folder, all the files in it are co
 | Command | What it does |
 | --- | --- |
 | `pelago check <path>` | Parse, resolve names and check types. Prints the errors and a summary such as `18 modules, 1856 definitions, 0 errors`. |
+| `pelago explain [code]` | What an error code means, with a failing program and the fixed one. See [Error codes](../reference/errors/index.md). |
 | `pelago run <path>` | Build machine code in memory and run `main`. |
 | `pelago build [-o out] <path>` | Write a native executable. |
 | `pelago fmt [--check] <path>...` | Format source files. See [Formatter](./formatter.md). |
-| `pelago test [--filter text] [--list] [--json] <path>` | Run the `test` blocks and the `tests/` files of a package. See [Testing](./test.md). |
+| `pelago test [--filter text] [--list] [--json] <path>` | Run the tests in the `tests/` folders of a package. See [Testing](./test.md). |
 | `pelago dap` | Run the debug adapter on standard input and output. See [Debugger](./debugger.md). |
 | `pelago lsp` | Run the language server on standard input and output. See [Language server](./language-server.md). |
 | `pelago serve` | Stay running and take requests to check, build, run or test. See [Serve](#serve). |
@@ -76,9 +77,28 @@ The operating system also holds the process to these rules, as a second layer:
 | `--stats`, `--timings` | Compiler diagnostics. |
 | `--cache` | Reuse the optimiser's work on functions that did not change since the last build. The executable is the same. |
 | `--profile-use=<file>` | Build with a [profile](#profile-guided-builds). |
+| `--jit` | Make an executable that compiles its program when it starts. See [Compiling at start](#compiling-at-start). |
 | `--lib-path=<dir>` | Also look for foreign libraries here; see [finding your own libraries](../reference/declarations/foreign-functions.md#finding-your-own-libraries). |
 
 See [Targets](./targets.md).
+
+## Compiling at start
+
+`pelago build --jit` writes one executable that holds your program in the compiler's intermediate form, with a small
+code generator. When it starts, it compiles the program and runs it.
+
+```
+pelago build --jit -o sim sim.pel
+./sim
+```
+
+It prints and exits as a normal build does. It is not faster: it pays for compiling each time it starts, a few
+milliseconds for a small program, and the file is about 2 MB, where a normal build is often a few kilobytes.
+Use a plain `build` unless you have a reason not to.
+
+It builds for the machine you are on only: Linux and Windows (x86-64 and ARM64), and macOS on Apple Silicon, where the
+program cannot use arguments or files. It does not work with foreign functions, `--lib`, `--leak-check`, `--cache` or
+`--profile-use`.
 
 ## Profile-guided builds
 

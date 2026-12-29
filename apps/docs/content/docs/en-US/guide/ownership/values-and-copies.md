@@ -113,4 +113,4 @@ fn main() {
 ## Related
 
 - [Moves](./moves.md), [Read access](./read-access.md), [Cleanup](./cleanup.md)
-- [Collections](../collections.md)
+- [Collections](../collections/index.md)

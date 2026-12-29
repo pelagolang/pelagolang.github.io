@@ -27,4 +27,4 @@ Concurrent code in Pelago builds on the [ownership rules](../ownership/index.md)
 
 ## Related
 
-- [Ownership](../ownership/index.md), [Functions](../functions.md) (closures and capture lists), [time](../../library/std/time/index.md)
+- [Ownership](../ownership/index.md), [Functions](../functions/index.md) (closures and capture lists), [time](../../library/std/time/index.md)

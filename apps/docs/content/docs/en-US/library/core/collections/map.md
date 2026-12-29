@@ -94,4 +94,4 @@ true {:} true
 
 ## Related
 
-[`set`](./set.md), [`list`](./list.md), [`iter`](./iter.md), [Collections guide](../../../guide/collections.md)
+[`set`](./set.md), [`list`](./list.md), [`iter`](./iter.md), [Collections guide](../../../guide/collections/index.md)

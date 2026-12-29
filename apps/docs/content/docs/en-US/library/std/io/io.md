@@ -118,4 +118,4 @@ Text typed into a console reaches the program as UTF-8, whatever the console's c
 
 ## Related
 
-[std.fs](./fs.md), [Errors without exceptions](../../../guide/errors.md), [Error types](../../core/options/errors.md)
+[std.fs](./fs.md), [Errors without exceptions](../../../guide/errors/index.md), [Error types](../../core/options/errors.md)

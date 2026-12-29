@@ -20,7 +20,7 @@ Built and run, it prints:
 
 ## When the promise fails
 
-```pelago frag
+```pelago error
 @leaf
 fn f(n: int) -> int {
     print(n)
@@ -30,13 +30,13 @@ fn f(n: int) -> int {
 fn main() { print(f(1)) }
 ```
 
-Building it (`pelago build main.pel`) stops with:
+`pelago check` and `pelago build` both report:
 
 ```text
-main:2:4: error: `f` is `@leaf` but makes a call or keeps a stack slot
+error[E0601]: `f` is `@leaf` but makes a call or keeps a stack slot
 ```
 
-`print` is a call, so `f` is not a leaf.
+Printing needs a buffer on the stack, so `f` is not a leaf. A note under the error says what is left: a call, or a value kept on the stack, with its line when the compiler knows it.
 
 ## Related
 

@@ -11,29 +11,24 @@ pelago test [--filter text] [--list] [--json] <path>
 
 ## Writing tests
 
-There are two ways to write one, and a package can use both.
+Tests live in a `tests/` folder, at any level of the package. There are two ways to write one, and a package can use both.
 
-**A `test` block** is a named group of checks next to the code it checks. The name is a string. A block without a name is allowed, and is listed by its line number.
+**A `test` block** is a named group of checks in a file of that folder. The name is a string. A block without a name is allowed, and is listed by its line number. Test blocks are written at the top level of a file.
 
-```pelago
-fn add(a: int, b: int) -> int = a + b
+```pelago frag
+/// tests/math.pel
+fn double(x: int) -> int = x * 2
 
-test "adds" {
-    assert(add(1, 2) == 3)
-}
-
-fn main() {
-    print(add(1, 2))
+test "doubles" {
+    assert(double(2) == 4)
 }
 ```
 
-```text
-3
-```
+`pelago test` does not run a block that is written anywhere else, such as beside the code it checks. `pelago check`, `run` and `build` still type check such a block, and never run it.
 
-A program that is built or run ignores its `test` blocks, so tests cost nothing in the executable. Test blocks are written at the top level of a file. Everything else in the file is visible to them, private functions included.
+A test file imports the code it checks, so what it uses has to be `pub`. For a `math.pel` at the root of the package, `tests/math.pel` starts with `import { add } = ..math`.
 
-**A file in a `tests/` folder** is a test as a whole: its `main` is the test, and the file passes when `main` ends. Use this form for tests that need their own set-up, or that should read like a program. The folder can be at any level of the package, and the file may import the rest of the package like any other module.
+**A file in a `tests/` folder** is a test as a whole: its `main` is the test, and the file passes when `main` ends. This applies to a file without `test` blocks. Use this form for tests that need their own set-up, or that should read like a program. The file may import the rest of the package like any other module.
 
 ```pelago
 fn main() {
@@ -51,22 +46,23 @@ ok
 
 ```sh
 pelago test .
-pelago test src/math.pel
 ```
+
+Give the path of the package folder. A single file, or the `tests/` folder itself, has no tests to find.
 
 Each test runs on its own, in the interpreter. The output of a test is kept and shown only when the test fails, so passing tests stay quiet.
 
 ```text
-ok    math: adds
-FAIL  math: fails on purpose
-      assertion failed at ./math.pel:8
+ok    tests.math: adds
+FAIL  tests.math: fails on purpose
+      assertion failed at ./tests/math.pel:8
           8 |     assert(add(1, 1) == 3)
 ok    tests.smoke
 
 3 tests: 2 passed, 1 failed
 ```
 
-A test is labelled `module: name`, `module:line` for an unnamed block, or just the module for a file in `tests/`. The exit status is `0` when every test passed, `1` when a test failed or the package does not compile, and `2` for a usage error or a path that cannot be read.
+A block is labelled `module: name`, or `module:line` when unnamed. A file without blocks is labelled by its module. The exit status is `0` when every test passed, `1` when a test failed or the package does not compile, and `2` for a usage error or a path that cannot be read.
 
 A package is checked only when it contains at least one test. A path with no tests prints `no tests` and exits with `0`.
 
@@ -74,7 +70,7 @@ A package is checked only when it contains at least one test. A path with no tes
 
 | Option | Effect |
 | --- | --- |
-| `--filter text` | Run only the tests whose label contains `text`. `--filter adds` runs `math: adds`; `--filter tests.` runs every file in a `tests/` folder. |
+| `--filter text` | Run only the tests whose label contains `text`. `--filter adds` runs `tests.math: adds`; `--filter tests.smoke` runs that file. |
 | `--list` | Print the labels of the tests and run none. |
 | `--json` | Print the results as one JSON array. With `--list`, the tests without results. |
 
@@ -85,14 +81,14 @@ A package is checked only when it contains at least one test. A path with no tes
 `--json` prints one object per test, in source order.
 
 ```json
-[{"name":"adds","module":"math","file":"./math.pel","line":3,"outcome":"passed","message":"","output":""},
- {"name":"fails on purpose","module":"math","file":"./math.pel","line":7,"outcome":"failed","message":"assertion failed at ./math.pel:8","output":""}]
+[{"name":"adds","module":"tests.math","file":"./tests/math.pel","line":3,"outcome":"passed","message":"","output":""},
+ {"name":"fails on purpose","module":"tests.math","file":"./tests/math.pel","line":7,"outcome":"failed","message":"assertion failed at ./tests/math.pel:8","output":""}]
 ```
 
 | Field | Meaning |
 | --- | --- |
-| `name` | The name of the block; empty for an unnamed block and for a file in `tests/`. |
-| `module` | The module path, such as `math` or `geometry.shapes`. |
+| `name` | The name of the block; empty for an unnamed block and for a file without blocks. |
+| `module` | The module path, such as `tests.math` or `geometry.tests.shapes`. |
 | `file`, `line` | Where the test is written. |
 | `outcome` | `passed` or `failed`. |
 | `message` | Why it failed, with the line of the failure; empty when it passed. |
@@ -109,4 +105,4 @@ See [Editors](../getting-started/editors.md) and [Debugger](./debugger.md).
 
 ## Related
 
-[test blocks](../guide/meta/test.md), [Command line](./cli.md), [Errors](../guide/errors.md)
+[test blocks](../guide/meta/test.md), [Command line](./cli.md), [Errors](../guide/errors/index.md)
