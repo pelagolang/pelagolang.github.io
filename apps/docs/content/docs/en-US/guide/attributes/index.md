@@ -21,6 +21,7 @@ fn sum(xs: [int]) -> int { 0 }
 | `@checkfree` | `fn` | The build fails if an index test is left in the optimised function. | [checkfree](./checkfree.md) |
 | `@inline_always` | `fn` | The function is copied into every call; the build fails if a call is left. | [inline_always](./inline-always.md) |
 | `@meta_limit(n)` | `const` | Raise the step budget of the compile-time call that initialises it. | [meta_limit](./meta-limit.md) |
+| `@deprecated("why", since: "1.2.0")` | declarations, fields, cases, `pub import` | Uses of the name get a warning, often with a quick fix. | [deprecated](./deprecated.md) |
 | `@c` | `struct` | Lay the struct out as C does, so it can cross a foreign call. | [Foreign functions](../../reference/declarations/foreign-functions.md) |
 | `@packed`, `@align(n)` | `@c struct`; `@align(n)` also on a field | Drop the padding, or raise the alignment to `n`. | [Foreign functions](../../reference/declarations/foreign-functions.md#packed-and-aligned-structs) |
 | `@union` | `@c struct` | Make the fields share the same bytes, as a C union does. | [Foreign functions](../../reference/declarations/foreign-functions.md#unions) |
@@ -45,7 +46,7 @@ fn main() {
 ```
 
 ```text
-main:1:2: error: unknown attribute `@bogus`; the attributes are `@assume`, `@c`, `@longdouble`, `@vector`, `@packed`, `@align`, `@union`, `@link`, `@symbol`, `@indirect`, `@export`, `@derive`, `@json`, `@regex`, `@checkfree`, `@inline_always`, `@leaf`, `@noalloc`, `@meta_limit`
+main:1:2: error: unknown attribute `@bogus`; the attributes are `@assume`, `@c`, `@longdouble`, `@vector`, `@packed`, `@align`, `@union`, `@link`, `@symbol`, `@indirect`, `@export`, `@derive`, `@json`, `@regex`, `@checkfree`, `@inline_always`, `@leaf`, `@noalloc`, `@meta_limit`, `@deprecated`
 ```
 
 ```pelago error
