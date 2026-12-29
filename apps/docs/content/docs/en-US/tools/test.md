@@ -16,22 +16,17 @@ Tests live in a `tests/` folder, at any level of the package. There are two ways
 **A `test` block** is a named group of checks in a file of that folder. The name is a string. A block without a name is allowed, and is listed by its line number. Test blocks are written at the top level of a file.
 
 ```pelago frag
-/// math.pel
-pub fn add(a: int, b: int) -> int = a + b
-```
-
-```pelago frag
 /// tests/math.pel
-import { add } = ..math
+fn double(x: int) -> int = x * 2
 
-test "adds" {
-    assert(add(1, 2) == 3)
+test "doubles" {
+    assert(double(2) == 4)
 }
 ```
 
 `pelago test` does not run a block that is written anywhere else, such as beside the code it checks. `pelago check`, `run` and `build` still type check such a block, and never run it.
 
-A test file imports the code it checks, so what it uses has to be `pub`.
+A test file imports the code it checks, so what it uses has to be `pub`. For a `math.pel` at the root of the package, `tests/math.pel` starts with `import { add } = ..math`.
 
 **A file in a `tests/` folder** is a test as a whole: its `main` is the test, and the file passes when `main` ends. This applies to a file without `test` blocks. Use this form for tests that need their own set-up, or that should read like a program. The file may import the rest of the package like any other module.
 
