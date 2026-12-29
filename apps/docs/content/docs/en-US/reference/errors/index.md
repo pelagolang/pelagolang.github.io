@@ -133,11 +133,11 @@ pelago explain E0201
 | --- | --- |
 | [E0501](./E0501.md) | a value used after it was moved |
 | [E0502](./E0502.md) | a view used after its source changed or moved |
-| [E0503](./E0503.md) | a borrow that would outlive what it points to |
+| [E0503](./E0503.md) | a view that would outlive what it points to |
 | [E0504](./E0504.md) | a `linear` value that is not consumed |
 | [E0505](./E0505.md) | a `linear` value where it cannot be |
 | [E0506](./E0506.md) | a list changed while a loop goes over it |
-| [E0507](./E0507.md) | moving out a value that is only borrowed |
+| [E0507](./E0507.md) | moving out a value that is not owned here |
 | [E0508](./E0508.md) | changing something that is read-only |
 | [E0509](./E0509.md) | a closure that needs a different capture |
 | [E0510](./E0510.md) | a once-only closure used where it could run twice |
