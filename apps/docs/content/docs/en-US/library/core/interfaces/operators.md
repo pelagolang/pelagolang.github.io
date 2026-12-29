@@ -83,7 +83,31 @@ fn main() {
 
 A type may have several impls of one operator; the checker picks by the type on the right, and says which types it takes when none fits. The same-type form can sit next to them. The method must match the written arguments, or the impl is an error.
 
-A generic bound such as `T: mul` means the same type on both sides, so only an impl without arguments satisfies it. A bound with arguments (`T: mul<int, T>`) is not supported yet.
+A generic bound such as `T: mul` means the same type on both sides, so only an impl without arguments satisfies it. A bound with arguments names the right-hand type and the result, as an impl does: `T: mul<int, T>` is any `T` that can be multiplied by an `int` to give a `T`.
+
+```pelago
+struct metres { n: int }
+
+impl mul<int> for metres {
+    fn mul(self, k: int) -> metres = metres { n: self.n * k }
+}
+
+fn scale<T: mul<int, T>>(a: T, k: int) -> T {
+    a * k
+}
+
+fn main() {
+    print(scale(metres { n: 3 }, 4).n)
+    print(scale(7, 6))
+}
+```
+
+```text
+12
+42
+```
+
+The bound gives that one operator and nothing more: under `T: mul<int, T>`, `a * a` is an error, and `T` cannot be passed where `T: mul` is asked for. List each form the function needs: `where T: mul<int> + mul<float, int>`.
 
 The wrapping operators `+% -% *%`, the bit operators and `**` have no interface: they work on integers only.
 
