@@ -53,6 +53,11 @@ jobs:
         env:
           PELAGO_SRC: ${{ github.workspace }}/pelago
           PELAGO: ${{ github.workspace }}/pelago/target/release/pelago
+      # A deprecated std name must say so on its page (see apps/docs/scripts/check-std-deprecated.mjs).
+      - run: node apps/docs/scripts/check-std-deprecated.mjs
+        env:
+          PELAGO_SRC: ${{ github.workspace }}/pelago
+          PELAGO: ${{ github.workspace }}/pelago/target/release/pelago
 
   # The Fumadocs app in apps/docs is its own project (its own package.json and lockfile).
   docs:
