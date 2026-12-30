@@ -109,6 +109,7 @@ pelago explain E0201
 | [E0341](./E0341.md) | a type that contains itself without a `box` |
 | [E0342](./E0342.md) | a type that cannot be worked out |
 | [E0343](./E0343.md) | a built-in or generic type written wrongly |
+| [E0344](./E0344.md) | a file that cannot be embedded |
 
 ## Interfaces and switch
 
@@ -158,6 +159,8 @@ pelago explain E0201
 | [E0602](./E0602.md) | a `@checkfree` function that keeps an index test |
 | [E0603](./E0603.md) | an `@inline_always` function with a call left to it |
 | [E0604](./E0604.md) | a `@noalloc` function that can allocate or free |
+| [E0605](./E0605.md) | a `@nowait` function that can sleep, block or yield |
+| [E0606](./E0606.md) | a `@pure` function that reaches the outside world or shared state |
 
 ## Packages and compile-time code
 

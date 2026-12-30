@@ -1,4 +1,4 @@
 {
   "title": "Attributes",
-  "pages": ["index", "derive", "checkfree", "inline-always", "leaf", "meta-limit", "deprecated"]
+  "pages": ["index", "derive", "checkfree", "inline-always", "leaf", "promises", "meta-limit", "deprecated"]
 }

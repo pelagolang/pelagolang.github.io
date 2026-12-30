@@ -233,7 +233,7 @@ fn ascending(a: ptr, b: ptr) -> int32 {
 }
 
 fn main() {
-    const xs = rtAlloc(16)
+    const xs = unsafe { rtAlloc(16) }
     var i = 0
     for v in [3, 1, 4, 2] {
         unsafe { ffi.write<int32>(xs, i * 4, v to int32) }
