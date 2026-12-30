@@ -110,6 +110,7 @@ pelago explain E0201
 | [E0342](./E0342.md) | a type that cannot be worked out |
 | [E0343](./E0343.md) | a built-in or generic type written wrongly |
 | [E0344](./E0344.md) | a file that cannot be embedded |
+| [E0345](./E0345.md) | a mistake in an `asm` block |
 
 ## Interfaces and switch
 
