@@ -162,13 +162,13 @@ fn main() {
 - `_: uint32 : 3` is padding with no name. `_: uint32 : 0` moves what follows to the next `uint32` boundary.
 - A value that does not fit stops the program, like any other overflow. A signed field of 5 bits holds -16 to 15.
 - A bit field has no address, so it cannot be passed by `inout`. Copy it to a variable and assign it back.
-- A struct with bit fields crosses to C by address, as below.
+- A struct with bit fields crosses to C like any other struct.
 
 GCC and Clang on one side and Microsoft's compiler on the other place bit fields differently when neighbouring fields have types of different sizes. Pelago follows the one for the system you build for, so the same declaration can have another size on Windows.
 
-### These cross by address
+### By value
 
-A `@packed`, `@align` or `@union` struct, one with bit fields, or a struct that holds any of these, is not passed to or returned from C by value, since platforms disagree on how that is done. Take it with `inout`, which gives C its address:
+A `@packed`, `@align` or `@union` struct, one with bit fields, or a struct that holds any of these, is passed to C and returned from it by value like any other, by the rules of the target. An `inout` parameter still gives C its address:
 
 ```pelago frag
 @c @packed struct head {
@@ -176,8 +176,11 @@ A `@packed`, `@align` or `@union` struct, one with bit fields, or a struct that 
     len: uint32
 }
 
+ext "C" fn packed_value(h: head) -> head
 ext "C" fn packed_step(inout p: head)
 ```
+
+A function that Pelago [exports](exported-functions.md) takes and gives these by address only.
 
 ## Global variables
 

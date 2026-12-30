@@ -47,6 +47,8 @@ The names read like the C header and stay right on every target.
 | Function | Result | Notes |
 | --- | --- | --- |
 | `ffi.nullPtr()` | `ptr` | C's `NULL`. |
+| `ffi.nullFn<T>()` | `T` | `unsafe fn`. C's `NULL` where a function pointer goes; `T` is the C function pointer type. |
+| `ffi.address(x!)` | `ptr` | `unsafe fn`. The address of a variable, such as an `ext "C" var`. |
 | `ffi.isNull(p)` | `bool` | Check what a foreign function gives before you read through it. |
 | `ffi.offset(p, bytes)` | `ptr` | `unsafe fn`. The address `bytes` past `p`, or before it when negative. Nothing checks it. |
 | `ffi.data(xs)` | `ptr` | `unsafe fn`. The first element of a list or slice, for C to read. Valid while the list lives and does not grow. |
@@ -55,6 +57,18 @@ The names read like the C header and stay right on every target.
 | `b.ptr()`, `b.len()` | `ptr`, `int` | The address and size of a buffer. |
 
 Inside `unsafe`, operators do the same as `ffi.offset`: `p + n` and `p - n` move a `ptr` by `n` bytes, `+=` and `-=` move a `var`, and `p - q` is the number of bytes between two pointers. A `ptr` has no element type, so the count is always in bytes. `n + p` is not accepted.
+
+## Atomics
+
+| Function | Result | Notes |
+| --- | --- | --- |
+| `ffi.atomicLoad<T>(p)` | `T` | `unsafe fn`. Reads the number at `p`. |
+| `ffi.atomicStore<T>(p, value)` | `void` | `unsafe fn`. Stores `value`. |
+| `ffi.atomicSwap<T>(p, value)` | `T` | `unsafe fn`. Stores `value` and gives what was there. |
+| `ffi.atomicCas<T>(p, expected, desired)` | `T` | `unsafe fn`. Stores `desired` only when the number equals `expected`; gives what was there. |
+| `ffi.atomicAdd<T>(p, delta)` | `T` | `unsafe fn`. Adds, wrapping around, and gives what was there. |
+
+`T` is an integer of 1, 2, 4 or 8 bytes, and `p` is a multiple of its size. All are sequentially consistent. They work with C's `_Atomic` numbers, also while C threads use them.
 
 ## The error number
 
