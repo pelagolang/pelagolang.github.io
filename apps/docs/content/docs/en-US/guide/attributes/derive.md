@@ -33,6 +33,7 @@ point { x: 1, y: 2 } true true true
 | `hash` | Use as a map key or set member; needs `eq` too. | [hash](../../library/core/interfaces/hash.md) |
 | `clone` | `copy x` and `.clone()` for an `obj`. | [clone](../../library/core/interfaces/clone.md) |
 | `fromJson`, `toJson` | Typed JSON reading and writing; needs `import std.json`. | [typed JSON](../../library/std/data/json-typed.md) |
+| `arbitrary` | Generated values of the type in property tests (`struct` and `enum` only, not generic; needs `import std.gen`). | [Testing](../../tools/test.md#your-own-types) |
 
 A plain `struct` or `enum` made of comparable, copyable fields already supports `==` and `copy`; derive what you need beyond that. An `obj` has none of them until you derive or write the `impl`.
 

@@ -17,6 +17,8 @@ fn sum(xs: [int]) -> int { 0 }
 | --- | --- | --- | --- |
 | `@derive(show, eq, order, hash, clone)` | `struct`, `enum`, `obj` | Generate the interface implementations. | [derive](./derive.md) |
 | `@derive(fromJson, toJson)` | `struct`, `enum` | Generate JSON reading and writing; needs `import std.json`. | [derive](./derive.md), [typed JSON](../../library/std/data/json-typed.md) |
+| `@derive(arbitrary)` | `struct`, `enum` | Generate values of the type for property tests; needs `import std.gen`. | [Testing](../../tools/test.md#your-own-types) |
+| `@cases(n)`, `@replay("token")` | `test` with parameters | Set how many cases run, or run a kept failure first. | [Testing](../../tools/test.md#keeping-a-failure) |
 | `@json("key")`, `@json(strict)` | field, `struct`, `enum` | Rename a JSON key; refuse unknown keys. | [typed JSON](../../library/std/data/json-typed.md) |
 | `@checkfree` | `fn` | The build fails if an index test is left in the optimised function. | [checkfree](./checkfree.md) |
 | `@inline_always` | `fn` | The function is copied into every call; the build fails if a call is left. | [inline_always](./inline-always.md) |
@@ -48,7 +50,7 @@ fn main() {
 ```
 
 ```text
-main:1:2: error: unknown attribute `@bogus`; the attributes are `@assume`, `@c`, `@longdouble`, `@vector`, `@packed`, `@align`, `@union`, `@link`, `@symbol`, `@indirect`, `@export`, `@derive`, `@json`, `@regex`, `@checkfree`, `@inline_always`, `@leaf`, `@noalloc`, `@nowait`, `@pure`, `@meta_limit`, `@deprecated`
+main:1:2: error: unknown attribute `@bogus`; the attributes are `@assume`, `@c`, `@longdouble`, `@vector`, `@packed`, `@align`, `@union`, `@link`, `@symbol`, `@indirect`, `@export`, `@derive`, `@json`, `@regex`, `@checkfree`, `@inline_always`, `@leaf`, `@noalloc`, `@nowait`, `@pure`, `@meta_limit`, `@deprecated`, `@cases`, `@replay`
 ```
 
 ```pelago error
@@ -59,7 +61,7 @@ fn main() {}
 ```
 
 ```text
-main:1:9: error: `nothing` cannot be derived; the derivable words are clone, debug, eq, hash, order, show, fromJson, toJson
+main:1:9: error: `nothing` cannot be derived; the derivable words are clone, debug, eq, hash, order, show, fromJson, toJson, arbitrary
 ```
 
 ## The promises are checked on the optimised code
