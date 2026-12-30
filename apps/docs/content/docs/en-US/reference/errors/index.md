@@ -111,6 +111,7 @@ pelago explain E0201
 | [E0343](./E0343.md) | a built-in or generic type written wrongly |
 | [E0344](./E0344.md) | a file that cannot be embedded |
 | [E0345](./E0345.md) | a mistake in an `asm` block |
+| [E0346](./E0346.md) | a `lanes` type or operation that does not exist |
 
 ## Interfaces and switch
 
