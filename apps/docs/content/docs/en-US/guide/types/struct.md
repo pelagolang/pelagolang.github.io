@@ -124,6 +124,8 @@ fn main() {
 3.5 0
 ```
 
+The type can be written with its arguments, as in `stack<int>.empty()`. The same call works through a type alias, a generic parameter (`T.make(...)`) and a built-in type that has such a function from an `impl`.
+
 ## Custom construction with init
 
 An `init` can check its arguments. Its result type says it may fail, and calling the type like a function runs it.

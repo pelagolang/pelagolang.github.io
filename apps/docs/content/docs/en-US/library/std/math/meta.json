@@ -2,7 +2,8 @@
   "title": "Math",
   "pages": [
     "index",
-    "big"
+    "big",
+    "simd"
   ],
   "defaultOpen": false
 }

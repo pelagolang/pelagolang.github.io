@@ -141,3 +141,4 @@ Numbers beyond the built-in types. [Group overview](./math/index.md).
 | Module | Purpose |
 | --- | --- |
 | [`std.big`](./math/big.md) | Integers of any size. |
+| [`std.simd`](./math/simd.md) | Several numbers operated on together with vector instructions. |
