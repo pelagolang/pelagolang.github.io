@@ -1,12 +1,13 @@
 ---
 title: Testing
-description: "pelago test: test blocks, tests/ folders, filters, JSON output, how a test passes or fails, and the editor integrations."
+description: "pelago test: test blocks, tests/ folders, property tests, filters, JSON output, how a test passes or fails, and the editor integrations."
 ---
 
 `pelago test <path>` runs the tests of a file or a package and reports which ones stopped. A test passes when it ends and fails when the program stops: a failed `assert`, a `panic`, or a trap such as an arithmetic overflow or an index out of range.
 
 ```text
-pelago test [--filter text] [--list] [--json] [--interp | --native | --compare] [--no-opt] <path>
+pelago test [--filter text] [--list] [--json] [--interp | --native | --compare] [--no-opt]
+            [--cases n] [--seed n|random] [--replay token] <path>
 ```
 
 ## Writing tests
@@ -42,6 +43,50 @@ fn main() {
 ok
 ```
 
+## Property tests
+
+A `test` block can take parameters. `pelago test` then runs it many times with generated values, so the block states something that holds for every input.
+
+```pelago frag
+/// tests/lists.pel
+fn largest(xs: [int]) -> int {
+    var best = 0
+    for x of xs {
+        if x > best { best = x }
+    }
+    best
+}
+
+test "the largest is in the list" (xs: [int]) {
+    assume(xs.len() > 0)
+    assert(xs.contains(largest(xs)))
+}
+```
+
+`largest` is wrong for a list of negative numbers. The run finds such a list and then shrinks it to a small one:
+
+```text
+FAIL  tests.lists: the largest is in the list  (after 2 cases, shrunk 97 times)
+      assertion failed at ./tests/lists.pel:11
+         11 |     assert(xs.contains(largest(xs)))
+      xs = [-1]
+      replay: pelago test . --replay b9aae52a-1.1.0
+```
+
+Values are generated for every integer type, `bool`, `float`, `char`, `string`, and lists, optional values and tuples of these. Ends of ranges and numbers near zero are drawn often, and floats include the infinities and NaN.
+
+`from` narrows a parameter to a range or to the values of a list:
+
+```pelago frag
+test "percentages stay in range" (part: int from 0..=100, unit: string from ["%", "pc"]) {
+    assert(part <= 100)
+}
+```
+
+`assume(condition)` throws the current case away when the condition is false. A test fails when more than nine in ten cases are thrown away; narrow the values with `from` instead.
+
+The values of a test depend only on its label and the seed, so two runs of unchanged code try the same cases. The printed `--replay` token runs the failing case again. A token stops matching when the parameters of its test change, and the report says so.
+
 ## Running
 
 ```sh
@@ -72,6 +117,9 @@ A package is checked only when it contains at least one test. A path with no tes
 | --- | --- |
 | `--filter text` | Run only the tests whose label contains `text`. `--filter adds` runs `tests.math: adds`; `--filter tests.smoke` runs that file. |
 | `--list` | Print the labels of the tests and run none. |
+| `--cases n` | Run each property test on `n` cases instead of 100. |
+| `--seed n` | Generate the values from this seed; `--seed random` takes one from the clock. |
+| `--replay token` | Run a property test on the values that a failure reported. |
 | `--json` | Print the results as one JSON array. With `--list`, the tests without results. |
 
 ## Native and interpreted runs
@@ -104,6 +152,8 @@ A test that ends the program with `os.exit` and a status other than 0 fails.
 | `outcome` | `passed` or `failed`. |
 | `message` | Why it failed, with the line of the failure; empty when it passed. |
 | `output` | Everything the test printed, standard output and the panic message included. |
+
+A failed property test has three more fields: `cases`, the number of cases run up to the failure, `inputs`, a list of `name` and `value` pairs, and `replay`, the token.
 
 Editors and CI use this form. With `--list`, each object has only `name`, `module`, `file` and `line`.
 

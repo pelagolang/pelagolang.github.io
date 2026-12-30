@@ -14,6 +14,19 @@ test "addition works" {
 
 `assert(condition)` is in the prelude and stops the program when the condition is false.
 
+## Parameters
+
+A block with parameters is a property test. `pelago test` runs it with many generated values and shrinks a failure to a small case:
+
+```pelago frag
+/// tests/sums.pel
+test "addition commutes" (a: int from -100..=100, b: int from -100..=100) {
+    assert(a + b == b + a)
+}
+```
+
+See [Property tests](../../tools/test.md#property-tests).
+
 ## Running tests
 
 `pelago test <path>` runs every `test` block in the `tests/` folders of a package, each on its own, and a test passes when it ends. A block anywhere else is type checked but never run. The options, the output and the whole-file form are in [Testing](../../tools/test.md).

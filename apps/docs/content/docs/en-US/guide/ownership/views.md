@@ -7,12 +7,27 @@ A few values do not own what they use: a `str` view, a [window](../../library/co
 
 ## A view follows its text
 
-Once the text a view points into is reassigned, changed or moved, the view cannot be used.
+A `const` that holds a `str` keeps the text it was given. If the text it points into is reassigned, changed or moved while the `const` is still used later, it gets its own copy when it is made.
+
+```pelago
+fn main() {
+    var name = "Ada" + " Lovelace"
+    const first = name[0..3]
+    name = "Grace"
+    print(first, name)
+}
+```
+
+```text
+Ada Grace
+```
+
+The copy takes heap memory, so a `@noalloc` function reports it. Other views are not copied: a `var`, a list, a window or an iterator cannot be used once what it points into has changed.
 
 ```pelago error
 fn main() {
     var name = "Ada" + " Lovelace"
-    const first = name[0..3]
+    var first = name[0..3]
     name = "Grace"
     print(first)
 }
@@ -22,20 +37,7 @@ fn main() {
 main:5:11: error: `first` points into `name`, which was changed or moved on line 4; use `first` before that, or keep a copy of your own (`to string` for text, `.toList()` for a strand)
 ```
 
-Use the view before the change, or keep a `string` of your own.
-
-```pelago
-fn main() {
-    var name = "Ada" + " Lovelace"
-    const first = name[0..3] to string
-    name = "Grace"
-    print(first, name)
-}
-```
-
-```text
-Ada Grace
-```
+Use the view before the change, or keep a `string` of your own with `name[0..3] to string`.
 
 ## Whatever holds a view
 

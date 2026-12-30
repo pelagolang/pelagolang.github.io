@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "random",
-    "csprng"
+    "csprng",
+    "gen"
   ]
 }
