@@ -95,11 +95,11 @@ fn main() {
 }
 ```
 
-`std.ffi` has `sizeOf<T>()` and `alignOf<T>()`, and `read<T>` reads a whole struct that C keeps behind a pointer. A C variadic function takes no struct by value.
+`std.ffi` has `sizeOf<T>()`, `alignOf<T>()` and `offsetOf<T>("field")`, which is where a field starts, as C's `offsetof` says. The name is a plain text literal, `T` is a struct written out, and a bit field has no offset. All three are known while compiling. `read<T>` reads a whole struct that C keeps behind a pointer. A C variadic function takes no struct by value.
 
 ### Packed and aligned structs
 
-`@packed` on a `@c struct` leaves out the padding, so each field starts where the one before it ends. `@align(n)`, where `n` is 1, 2, 4, 8 or 16, raises the alignment of the whole struct to at least `n` and rounds its size up to match. The two can be combined, as for a C struct declared both `packed` and `aligned`. `@align(n)` on a field raises the alignment of that field, as C's `aligned` does on a member. A `@c struct` with a field aligned to 16 behaves like an `@align(16)` struct. On Windows a bit field takes no alignment of its own, as with Microsoft's compiler. The compiler refuses any other number in `@align(n)`, on a field as on a struct, and refuses `@packed` on a single field: it goes on a `@c struct`, where it packs every field.
+`@packed` on a `@c struct` leaves out the padding, so each field starts where the one before it ends. `@align(n)`, where `n` is 1, 2, 4, 8 or 16, raises the alignment of the whole struct to at least `n` and rounds its size up to match. The two can be combined, as for a C struct declared both `packed` and `aligned`. `@align(n)` on a field of a struct or an `obj` raises the alignment of that field, as C's `aligned` does on a member. A field passed to C by `inout` is copied first, and the copy has the field's alignment. A `@c struct` with a field aligned to 16 behaves like an `@align(16)` struct. On Windows a bit field takes no alignment of its own, as with Microsoft's compiler. The compiler refuses any other number in `@align(n)`, on a field as on a struct, and refuses `@packed` on a single field: it goes on a `@c struct`, where it packs every field.
 
 ```pelago
 import std.ffi
@@ -116,6 +116,7 @@ import std.ffi
 fn main() {
     print(ffi.sizeOf<head>(), ffi.alignOf<head>())     /// 5 1
     print(ffi.sizeOf<block>(), ffi.alignOf<block>())   /// 16 16
+    print(ffi.offsetOf<head>("len"))                   /// 1
 }
 ```
 

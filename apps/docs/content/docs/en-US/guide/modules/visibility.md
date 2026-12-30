@@ -1,6 +1,6 @@
 ---
 title: Visibility with pub and priv
-description: "pub and priv: what other modules can see, public and private fields, and the errors for using a private name."
+description: "pub, pub pkg and priv: what other modules can see, public and private fields, and the errors for using a private name."
 ---
 
 Names are private to their module unless marked `pub`. `pub` goes in front of a function, constant, type, field or method. `priv` states the default explicitly.
@@ -107,6 +107,24 @@ main:5:13: error: the field `y` of `point` is private
 ```
 
 Keeping a field private lets the module change how a type is stored without breaking its users, and lets `init` guarantee what the fields contain.
+
+## Package-wide names
+
+A package is the whole tree of modules next to its manifest, the unit that [Islet](./packages.md) versions and that other packages depend on. `pub pkg` marks a name that every module in your package can use, but that a package depending on yours cannot:
+
+```pelago frag
+pub struct cache {
+    pub pkg hits: int
+}
+
+pub pkg fn reset(inout c: cache) {
+    c.hits = 0
+}
+
+pub fn hitCount(c: cache) -> int = c.hits
+```
+
+Use it for helpers that your modules share and that you do not want to promise to anyone else. `pkg` is only special right after `pub`, so you can still use it as a name.
 
 ## Within a module
 

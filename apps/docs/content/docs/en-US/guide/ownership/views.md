@@ -39,6 +39,45 @@ main:5:11: error: `first` points into `name`, which was changed or moved on line
 
 Use the view before the change, or keep a `string` of your own with `name[0..3] to string`.
 
+## A call that changes its source
+
+A `str` argument may point into something the same call changes or gives away. It gets a copy for the length of the call, as long as the function has nowhere to keep it.
+
+```pelago
+fn replace(old: str, inout s: string) {
+    s = "Grace"
+    print(old, s)
+}
+
+fn main() {
+    var name = "Ada" + " Lovelace"
+    replace(name, name!)
+}
+```
+
+```text
+Ada Lovelace Grace
+```
+
+## A view that outlives its block
+
+A `string`, or a list of plain values, is kept as long as a variable outside its block still holds a view of it. Nothing is copied. Inside a loop this does not apply, since each pass would need its own.
+
+```pelago
+fn main() {
+    var head: str = ""
+    {
+        var name = "Ada" + " Lovelace"
+        head = name[0..3]
+    }
+    print(head)
+}
+```
+
+```text
+Ada
+```
+
 ## Whatever holds a view
 
 A list, a tuple or a struct that holds a view points where the view does. A view returned by a call may point into any argument that was not given with `sink`.
@@ -59,7 +98,7 @@ fn main() {
 main:8:11: error: `seen` points into `name`, which was changed or moved on line 7; use `seen` before that, or keep a copy of your own (`to string` for text, `.toList()` for a strand)
 ```
 
-For the same reason a view cannot be returned or stored further out than what it points into, and cannot be kept when it points into a temporary value. An iterator follows the same rule: what a generator was made from must not change while a loop goes over it.
+For the same reason a view cannot be returned, and apart from the case above cannot be stored further out than what it points into, and cannot be kept when it points into a temporary value. An iterator follows the same rule: what a generator was made from must not change while a loop goes over it.
 
 ## Scope tasks
 
