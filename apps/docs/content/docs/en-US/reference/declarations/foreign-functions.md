@@ -195,7 +195,13 @@ fn firstArgument() -> int32 = unsafe { optind }
 - The type is one that C understands, including a `@c struct`, a fixed array and a C function pointer. There is no initial value.
 - Reading or writing it needs `unsafe`, because C may change it at any time and nothing stops two threads from doing so at once.
 - A variable that C declares `const` is declared with `var` too. Writing to it is a fault.
-- A variable that C keeps per thread, such as `errno`, cannot be declared this way. For `errno` use [`std.ffi`](../../library/std/system/ffi.md).
+- A variable that C keeps per thread (`__thread` or `_Thread_local`) is declared with `@threadLocal`, and each use reaches the calling thread's copy. It must be in a shared library on Linux or macOS: a Windows DLL cannot export one. `errno` is not such a variable to C programs either; use [`std.ffi`](../../library/std/system/ffi.md).
+
+```pelago
+@link("counters")
+@threadLocal
+ext "C" var requests: int32
+```
 
 ## 128-bit numbers, vectors and `long double`
 
