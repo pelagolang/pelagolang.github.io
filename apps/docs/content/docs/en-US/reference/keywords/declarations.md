@@ -15,7 +15,7 @@ description: "var, const, fn, struct, enum, interface, impl, obj, type, mod, imp
 | `obj` | hard | A heap object with inheritance, `obj dog : animal`. | [Objects](../../guide/types/obj.md) |
 | `type` | soft | Gives a new name to an existing type. Special only where a declaration starts. | [Type aliases](../../guide/types/aliases.md) |
 | `mod` | hard | A module, usually one file. | [Modules](../../guide/modules/index.md) |
-| `pkg` | hard | Reserved: a bundle of modules that is built and shared together. Packages come from [Islet](../../guide/modules/packages.md). | |
+| `pkg` | soft | Only in `pub pkg`: visible everywhere in the package, but not to packages that depend on it. An ordinary name elsewhere. | [Visibility](../../guide/modules/visibility.md#package-wide-names) |
 | `import` | hard | Brings names from another module into scope. | [Imports](../../guide/modules/imports.md) |
 | `use` | hard | Alternative spelling of `import`. | [Imports](../../guide/modules/imports.md) |
 | `export` | hard | Alternative spelling of `pub` for re-exports. | [Re-exports](../../guide/modules/reexport.md) |
