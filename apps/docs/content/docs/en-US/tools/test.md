@@ -87,6 +87,70 @@ test "percentages stay in range" (part: int from 0..=100, unit: string from ["%"
 
 The values of a test depend only on its label and the seed, so two runs of unchanged code try the same cases. The printed `--replay` token runs the failing case again. A token stops matching when the parameters of its test change, and the report says so.
 
+### Your own types
+
+`@derive(arbitrary)` lets a `struct` or an `enum` be the type of a parameter. It writes a function named after the type, `pointArbitrary` for `point`, so the module imports `std.gen`. A test that imports the type with `import { point } = ..geo` gets the function with it. A generic type cannot derive it.
+
+```pelago
+import std.gen
+
+@derive(arbitrary)
+struct point {
+    pub x: int8
+    pub y: int8
+}
+
+fn main() {
+    print("ok")
+}
+```
+
+```text
+ok
+```
+
+`from` also takes a generator function, for values that must follow a rule. It draws from the `tape` it is given:
+
+```pelago frag
+import std.gen
+
+fn digit(inout t: gen.tape) -> int = t.between!(0, 9)
+
+fn sortedDigits(inout t: gen.tape) -> [int] {
+    var xs = t.list!(0, 20, digit)
+    xs.sort!()
+    xs
+}
+
+test "the first is the smallest" (xs: [int] from sortedDigits) {
+    assume(xs.len() > 0)
+    for x of xs { assert(xs[0] <= x) }
+}
+```
+
+A generator needs no code for shrinking, and a shrunk value still follows its rules.
+
+| Call on a `tape` | Gives |
+| --- | --- |
+| `below!(n)` | A number from 0 up to, not including, `n`. |
+| `between!(lo, hi)` | A number from `lo` to `hi`, both included. |
+| `whole!()`, `real!()`, `boolean!()`, `letter!()`, `text!()` | Any `int`, `float`, `bool`, `char` or `string`. |
+| `oneOf!(xs)` | One of the values of a list. |
+| `weighted!(weights)` | An index, chosen in proportion to the weights. |
+| `list!(lo, hi, item)` | A list of `lo` to `hi` values made by the function `item`. |
+
+### Keeping a failure
+
+`@replay` runs a failure that was found before the generated cases, so it stays tested. `@cases` sets how many cases a test runs; `--cases` wins over it.
+
+```pelago frag
+@cases(500)
+@replay("20842931-7d0")
+test "small" (n: int) {
+    assert(n < 1000 || n > 1000)
+}
+```
+
 ## Running
 
 ```sh
