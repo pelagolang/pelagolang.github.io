@@ -20,6 +20,8 @@ The names read like the C header and stay right on every target.
 | `cshort`, `cushort` | `int16`, `uint16` | |
 | `clonglong`, `culonglong` | `int64`, `uint64` | |
 | `clong`, `culong` | 32 bits on Windows, 64 bits on Linux and macOS | The one that differs between systems. |
+| `clongdouble` | depends on the target | `long double`, with `toLongDouble` and `fromLongDouble`. See [Foreign functions](../../../reference/declarations/foreign-functions.md#128-bit-numbers-vectors-and-long-double). |
+| `mingwlongdouble` | x86-64 Windows only | MinGW's 80-bit `long double`, with `toMingwLongDouble` and `fromMingwLongDouble`. |
 | `csize`, `cssize` | `uint64`, `int64` | `size_t` and `ssize_t` (the targets have 64-bit addresses). |
 
 ## Text for C
@@ -51,6 +53,8 @@ The names read like the C header and stay right on every target.
 | `ffi.dataMut(xs!)` | `ptr` | `unsafe fn`. The same, for C to write. C must stay inside `xs.len()` elements. |
 | `ffi.buffer(size)` | `buffer` | A zeroed block of `size` bytes, freed when it goes out of scope. |
 | `b.ptr()`, `b.len()` | `ptr`, `int` | The address and size of a buffer. |
+
+Inside `unsafe`, operators do the same as `ffi.offset`: `p + n` and `p - n` move a `ptr` by `n` bytes, `+=` and `-=` move a `var`, and `p - q` is the number of bytes between two pointers. A `ptr` has no element type, so the count is always in bytes. `n + p` is not accepted.
 
 ## The error number
 

@@ -134,9 +134,28 @@ What a generic body may use:
 | `+ - * / %`, `op=`, comparisons, `print` | yes | yes |
 | unary `-`, `math.abs`, `math.signum` | yes | no, `T` may be unsigned |
 | literals | float literals, rounded to `T` | `0` to `127`, which fits every width |
-| conversions | `n to T` from an integer | none |
+| `& \| ^ ~ << >>` and `+% -% *%` | no | yes |
+| conversions | `n to T` from an integer | `to` to and from any integer, and to any float |
 
-Both are built into the number types, so your own types cannot implement them. A single operator bound such as `T: mul` also works on numbers, but takes no literals. The bit operators, shifts, `**` and the wrapping operators are not available on a generic `T`.
+Both are built into the number types, so your own types cannot implement them. A single operator bound such as `T: mul` also works on numbers, but takes no literals. `**` is not available on a generic `T`.
+
+### Bits and conversions
+
+A `T: integer` has the bit operators, shifts and wrapping operators, and converts with `to`. The compiler knows the widths in each instance. Where a value does not fit the target, `to` stops the program with `stopped: arithmetic overflow`, like any other overflow. Outside generic code, `to` still only accepts conversions that cannot lose a value.
+
+```pelago
+fn pack<T: integer, U: integer>(high: T, low: T) -> U = (high to U) << 8 | (low to U)
+
+fn main() {
+    var two: uint8 = 2
+    var port: uint16 = pack(two, two)
+    print(port)
+}
+```
+
+```text
+514
+```
 
 ## where clauses
 

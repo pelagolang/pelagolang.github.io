@@ -95,7 +95,7 @@ fn main() {
 | `toArray()` | An array, when all slots have one type. |
 | `asPairs()`, `asSlots()` | Convert between `(A, B; 2N)` and `[(A, B); N]` (copies). |
 
-For a cycle of three types the methods are `first`, `second` and `third`, with `rounds` and `asRounds` in place of `pairs` and `asPairs`. Cycles of four, five and six types work the same way, with `fourth`, `fifth` and `sixth`, a strand view for each slot (`fourthStrand`, `fourthStrandMut`) and `asRounds` for an array of four-, five- or six-slot rounds.
+For a cycle of three types the methods are `first`, `second` and `third`, with `rounds` and `asRounds` in place of `pairs` and `asPairs`. Longer cycles, up to 99 types, work the same way: `fourth`, `fifth`, `sixth`, `seventh` and so on, a strand view for each slot (`fourthStrand`, `fourthStrandMut`) and `asRounds` for an array of whole rounds.
 
 ```pelago
 fn main() {
@@ -140,4 +140,4 @@ With `@derive(fromJson)` and `@derive(toJson)`, a braid is one flat JSON array w
 
 ## Not available yet
 
-Cycles of seven or more types have the type, literals and slot access but not the round methods. A strand cannot be used after its braid has been moved; keep a copy with `.toList()` if you need one. Reading a braid while a mutable strand of it is still going to be used is a compile error, so finish with the strand first or take it again. Writing a slot in place (`b[0] = x`) is allowed.
+A strand cannot be used after its braid has been moved; keep a copy with `.toList()` if you need one. Reading a braid while a mutable strand of it is still going to be used is a compile error, so finish with the strand first or take it again. Writing a slot in place (`b[0] = x`) is allowed.

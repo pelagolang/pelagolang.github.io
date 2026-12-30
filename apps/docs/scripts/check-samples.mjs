@@ -7,6 +7,7 @@
 //   ```pelago error    a program that must fail to check; the next ```text block names the message it must contain
 //   ```pelago exit     like a program, but it may end with a non-zero status
 //   ```pelago frag     a fragment: only checked for syntax by wrapping it in a file with no `main` (must parse, names must resolve)
+//   ```pelago nocheck  needs files that are not on the page (embedding): never checked
 //   ```sh, ```text     never run
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -53,7 +54,7 @@ for (const file of files(root)) {
   const bs = blocks(readFileSync(file, "utf8"));
   bs.forEach((b, i) => {
     const [lang, kind] = b.info.split(/\s+/);
-    if (lang !== "pelago") return;
+    if (lang !== "pelago" || kind === "nocheck") return;
     const next = bs[i + 1] && bs[i + 1].info === "text" ? bs[i + 1] : null;
     const src = join(tmp, `sample${n++}.pel`);
     writeFileSync(src, b.code);
