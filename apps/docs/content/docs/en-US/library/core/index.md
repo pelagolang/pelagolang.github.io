@@ -49,6 +49,7 @@ These interfaces are declared in `core` itself. Other types and the language use
 | --- | --- | --- |
 | `print` | `fn print(...values: any show)` | Writes the values to standard output with a line end. |
 | `assert` | `fn assert(condition: bool)` | Stops the program when the condition is false. |
+| `assume` | `fn assume(condition: bool)` | In a property test, throws the case away when the condition is false. Elsewhere it is the same as `assert`. |
 | `panic` | `fn panic(message: string) -> never` | Stops the program with the message. |
 | `todo` | `fn todo() -> never` | Marks code not written yet; stops when reached. |
 | `unreachable` | `fn unreachable() -> never` | Marks a place that must not be reached; stops when reached. |
