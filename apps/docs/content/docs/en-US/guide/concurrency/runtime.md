@@ -5,7 +5,27 @@ description: "How tasks run: stacks, parking and deadlock reports, workers and p
 
 ## Stacks
 
-Every task, and every coroutine, runs on its own stack of 256 KiB, taken from a pool and reused. A page that cannot be accessed sits below each stack, so a task that recurses too deeply stops the program instead of overwriting other memory.
+Every task, and every coroutine, runs on its own stack of 256 KiB. Only the memory it uses is taken from the system, on Windows too. A page that cannot be accessed sits below each stack, so a task that recurses too deeply stops the program instead of overwriting other memory.
+
+A task that needs more says so when it starts, with `stack:` and a size in bytes. It works on `spawn` and on a scope's `spawn`:
+
+```pelago
+fn depth(n: int) -> int {
+    if n == 0 { return 0 }
+    const below = depth(n - 1)
+    below + 1
+}
+
+fn main() {
+    print(spawn(~> depth(15000), stack: 4 << 20).join!!())
+}
+```
+
+```text
+15000
+```
+
+The size is rounded up to 64 KiB. Stacks of 256 KiB are kept in a pool and reused; other sizes are given back when the task ends. The interpreter (`pelago run --interp` and `pelago test`) stops a task at 20,000 calls deep, whatever its stack size.
 
 ## Parking and deadlocks
 
