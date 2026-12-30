@@ -62,7 +62,7 @@ The closure's last value is the task's result, and `join!!()` returns it. Return
 
 - A task that is never joined is abandoned when `main` returns; see [The runtime](./runtime.md).
 - Joining waits for the task to finish. If the task can never finish, the program stops with `deadlock: waiting for a task to finish that nobody can provide`.
-- Every task runs on its own 256 KiB stack.
+- Every task runs on its own stack of 256 KiB; `stack:` chooses another size. See [The runtime](./runtime.md).
 
 ## Related
 
