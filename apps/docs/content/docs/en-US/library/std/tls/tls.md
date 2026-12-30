@@ -73,7 +73,7 @@ fn configs(id: tls.identity, clientId: tls.identity, roots: x509.roots, privateR
 
 ## Resumption
 
-A server with a `ticketKey` (32 secret random bytes) lets a client come back without the certificates being sent again. The client keeps what `session()` gives, once something has been read, and passes it as `client_config.session` next time. Resumption works under TLS 1.3 only, and a server that asks for client certificates never resumes.
+A server with a `ticketKey` (32 secret random bytes) lets a client come back without the certificates being sent again. The client keeps what `session()` gives, once something has been read, and passes it as `client_config.session` next time. It works under TLS 1.3 and TLS 1.2. A server that asks for client certificates never resumes, and nothing is resumed with Encrypted Client Hello.
 
 ```pelago frag
 import std.tls
@@ -82,6 +82,67 @@ import std.x509
 fn next(c: tls.stream, roots: x509.roots) -> tls.client_config =
     tls.client_config { roots: copy roots, alpn: [], session: c.session() }
 ```
+
+## Early data (0-RTT)
+
+With a resumed session, a client can send `earlyData` together with its hello, before the server has answered. **An attacker can capture those bytes and send them again**, so send only what is harmless to run twice. A server takes early data only when `server_config.earlyData` is set, and hands it out through `takeEarlyData!()`, apart from what `read!` gives.
+
+```pelago frag
+import std.time
+import std.tls
+import std.x509
+
+fn configs(id: tls.identity, key: [byte], startedAt: int, roots: x509.roots, kept: tls.session) {
+    const server = tls.server_config { identity: copy id, alpn: [], ticketKey: copy key, earlyData: tls.earlyData(16384, time.fromUnix(startedAt)) }
+    const client = tls.client_config { roots: copy roots, alpn: [], session: copy kept, earlyData: "GET / HTTP/1.1\r\nHost: example.com\r\n\r\n".bytes().toList() }
+}
+```
+
+Early data is dropped unless `earlyDataAccepted()` is true after the handshake; sending it again is then the program's choice. One `tls.earlyData` value has to serve every connection, and it guards only one process against replays.
+
+## Encrypted Client Hello
+
+Encrypted Client Hello (RFC 9849) hides the server name and the rest of the hello. A server makes a key with `tls.echKey`, sets it in `server_config.echKeys` and publishes `tls.echConfigList` of its keys in the DNS. A client passes that list as `client_config.ech`, and then only TLS 1.3 is offered. When the server does not take it, the error is `echRequired` and `retryConfigs` holds the configurations to try once more.
+
+```pelago frag
+import std.csprng
+import std.tls
+
+fn published(secretKey: [byte]) -> [byte] ! tls.tls_error {
+    const key = tls.echKey(1, "public.example.com", secretKey)?
+    ok(tls.echConfigList([key]))
+}
+```
+
+## Choosing the key exchange
+
+`groups` on either config limits the key exchanges: `x25519mlkem768`, `x25519`, `p256` and `p384`. Empty means all of them, and leaving one out turns it off.
+
+```pelago frag
+import std.tls
+import std.x509
+
+fn modern(roots: x509.roots) -> tls.client_config =
+    tls.client_config { roots: copy roots, alpn: [], groups: [.x25519mlkem768, .x25519, .p384] }
+```
+
+## Old TLS 1.2 peers
+
+ECDHE with AES-CBC is offered to TLS 1.2 peers, after every AEAD suite, with encrypt-then-MAC when both sides have it. Finite-field Diffie-Hellman (DHE) and RSA key exchange are **off** unless `finiteFieldExchange` or `rsaKeyExchange` is set. RFC 10015 forbids both, and RSA key exchange has no forward secrecy.
+
+```pelago frag
+import std.tls
+import std.x509
+
+fn old(roots: x509.roots) -> tls.client_config =
+    tls.client_config { roots: copy roots, alpn: [], finiteFieldExchange: true, rsaKeyExchange: true }
+```
+
+A peer without the extended master secret is accepted, without resumption or exporters for that connection.
+
+## Key log and exporters
+
+`logKeys` on a config keeps the connection's secrets, and `keyLog()` gives them in the `SSLKEYLOGFILE` form Wireshark reads. Use it for debugging only. `exportKey(label, context, length)` gives bytes that only the two ends of the connection can compute.
 
 ## Several names on one server
 
@@ -93,8 +154,8 @@ fn next(c: tls.stream, roots: x509.roots) -> tls.client_config =
 
 ## What is there, and what is not
 
-TLS 1.3, and TLS 1.2 for peers that need it, with ChaCha20-Poly1305 or AES-GCM. The key exchange is the post-quantum hybrid X25519MLKEM768 (TLS 1.3), X25519 or P-256. Signatures are Ed25519, ECDSA and RSA-PSS, plus PKCS#1 v1.5 in TLS 1.2. SNI and ALPN work in both versions. Server keys may be Ed25519, P-256 or RSA.
+TLS 1.3, and TLS 1.2 for peers that need it, with ChaCha20-Poly1305 or AES-GCM, and AES-CBC in TLS 1.2 only. The key exchange is the post-quantum hybrid X25519MLKEM768 (TLS 1.3), X25519, P-256 or P-384. Signatures are Ed25519, ECDSA and RSA-PSS, plus PKCS#1 v1.5 in TLS 1.2. SNI and ALPN work in both versions. Server keys may be Ed25519, P-256 or RSA.
 
-In TLS 1.2 only the ECDHE suites with authenticated encryption are spoken, the extended master secret is required and renegotiation is refused. SSL 3, TLS 1.0 and TLS 1.1 are not supported.
+Renegotiation is refused. **SSL 3, TLS 1.0 and TLS 1.1 are not supported**, so a peer that speaks nothing newer cannot be reached. RC4, 3DES, NULL and export suites are not there at all. Everything on this page is unaudited and experimental.
 
 Revocation is checked only against the lists added to the roots and what a server staples. **Nothing is fetched.**
