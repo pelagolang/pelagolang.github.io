@@ -22,7 +22,7 @@ A keyword is a word the language gives a meaning to. There are two kinds.
 
 ## Reserved for later
 
-Some words name constructs that are not built yet, or are held back so programs written today keep working later. Each group page marks them. They cannot be used as names even though they do nothing yet.
+Some words name constructs that are not built yet, or are held back so programs written today keep working later. Each group page marks them. Unless a word is marked soft, it cannot be used as a name even though it does nothing yet, and the compiler says that it is reserved.
 
 ## Words that are not in Pelago
 
