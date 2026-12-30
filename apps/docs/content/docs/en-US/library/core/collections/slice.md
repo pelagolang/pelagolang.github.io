@@ -55,7 +55,7 @@ A window can be indexed, measured with `len()`, iterated, and, through an `inout
 
 ## Rules
 
-- **A window cannot be kept.** It cannot be stored in a variable of type `[T]`, put in a struct, or returned (`a window cannot be returned ... return a list (copy w)`). Take an owned list with `copy w`.
+- **A window cannot be kept.** It cannot be stored in a variable of type `[T]`, put in a struct, or returned. Take an owned list with `copy w`. The one exception: a function declared to return `[byte..]` may return data that lives as long as the program, such as an [embedded file](../../../guide/meta/embed.md).
 - **A window cannot grow.** `push!`, `pop!`, `insert!`, `remove!`, `clear!`, `extend!`, `retain!`, `truncate!`, `dedup!` and `reserve!` on `xs[a..b]` or on a `[T..]` parameter are compile errors: a window only borrows part of a list, so it has no right to change the list's length. Changing elements (`sort!`, `reverse!`, `swap!`, `w[i] = v`) is fine.
 - **A window cannot go to a growing parameter.** Passing `xs[1..3]!` or a `[T..]` value to a parameter declared `xs!: [T]` is an error, because that function may call `push!`. Declare the parameter as `[T..]`, or pass the whole list.
 - **No `sink`.** A window does not own what it covers, so `w!!: [T..]` is rejected.

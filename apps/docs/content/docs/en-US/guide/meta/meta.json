@@ -1,4 +1,4 @@
 {
   "title": "Compile-time code",
-  "pages": ["index", "meta", "test", "reserved"]
+  "pages": ["index", "meta", "embed", "test", "reserved"]
 }
