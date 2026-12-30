@@ -29,6 +29,10 @@ lanes[11, 12, 13, 14] lanes[3, 6, 9, 12] lanes[99, 98, 97, 96] 3
 lanes[10, 10, 3, 4] true 2
 ```
 
+## Not there yet
+
+Lanes have a fixed width `N`: there is no scalable `lanes<T>` yet. A function that takes or returns lanes passes them like any struct, not in vector registers. Vectors cannot be split, joined or widened.
+
 ## Making and reading
 
 | Written | Result |
